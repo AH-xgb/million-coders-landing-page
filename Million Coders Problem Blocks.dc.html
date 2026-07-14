@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Baloo+Bhaijaan+2:wght@500;600;700;800&amp;family=Nunito:wght@500;600;700;800&amp;family=Cairo:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito','Cairo',sans-serif;background:#f2fbfb;color:#123a3f}
+a{color:#0d8f8f;text-decoration:none}a:hover{color:#0a6f6f}
+@keyframes mc-pop{0%{transform:scale(.97);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes mc-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</helmet>
+
+<!-- ===== app nav (Lina · Explorers Gr2) ===== -->
+<header style="position:sticky;top:0;z-index:50;background:rgba(242,251,251,.94);backdrop-filter:blur(8px);border-bottom:2px solid #d5efef">
+  <div style="max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="Million Coders Home.dc.html" style="display:flex;align-items:center;gap:10px;color:#123a3f">
+      <div style="width:38px;height:38px;background:#0fa3a3;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 19px 'Baloo 2','Baloo Bhaijaan 2',cursive;transform:rotate(-6deg);box-shadow:0 3px 0 #0a6f6f">M</div>
+      <div style="display:flex;flex-direction:column">
+        <span style="font:800 19px/1.1 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.brand }}</span>
+        <span style="font:800 9.5px 'Nunito','Cairo',sans-serif;color:#BF5D00;letter-spacing:.08em;text-transform:uppercase">{{ t.byAtast }}</span>
+      </div>
+    </a>
+    <nav style="display:flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px">
+      <a href="Million Coders Dashboard.dc.html" style="padding:8px 16px;border-radius:999px;color:#3b6367">{{ t.navDash }}</a>
+      <a href="Million Coders Training.dc.html" style="padding:8px 16px;border-radius:999px;color:#3b6367">{{ t.navTraining }}</a>
+      <a href="Million Coders Problems.dc.html" style="padding:8px 16px;border-radius:999px;background:#0fa3a3;color:#fff">{{ t.navProblems }}</a>
+      <a href="Million Coders Calendar.dc.html" style="padding:8px 16px;border-radius:999px;color:#3b6367">{{ t.navCalendar }}</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="background:#ffe9d1;color:#BF5D00;border-radius:999px;padding:5px 13px;font:800 13px 'Nunito','Cairo',sans-serif">⚡ 45 XP</span>
+      <button onClick="{{ toggleLang }}" style="border:2px solid #0fa3a3;background:#fff;color:#0d8f8f;border-radius:999px;padding:5px 12px;font:700 13px 'Nunito','Cairo',sans-serif;cursor:pointer">{{ langLabel }}</button>
+      <div style="width:36px;height:36px;border-radius:50%;background:#ffe9d1;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #FFAB4D">🐰</div>
+    </div>
+  </div>
+</header>
+
+<main style="max-width:1240px;margin:0 auto;padding:26px 24px 72px">
+
+  <a href="Million Coders Problems.dc.html" style="font:800 14.5px 'Nunito','Cairo',sans-serif;text-decoration:underline">{{ t.back }}</a>
+
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0 8px">
+    <h1 style="margin:0;font:800 32px 'Baloo 2','Baloo Bhaijaan 2',cursive">🦊 {{ t.probTitle }}</h1>
+    <span style="background:#ffe9d1;color:#BF5D00;border-radius:999px;padding:4px 12px;font:800 12px 'Nunito','Cairo',sans-serif">{{ t.blocksTag }}</span>
+    <span style="font-size:15px;letter-spacing:2px;color:#BF5D00">★☆☆</span>
+  </div>
+
+  <!-- voice-over note -->
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:22px">
+    <button onClick="{{ noop }}" style="border:2px solid #0fa3a3;background:#fff;color:#0d8f8f;border-radius:999px;padding:8px 16px;font:800 14px 'Nunito','Cairo',sans-serif;cursor:pointer" style-hover="background:#e6f6f6">🔊 {{ t.listen }}</button>
+    <span style="font-size:14.5px;font-weight:700;color:#3b6367">{{ t.instruction }}</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;animation:mc-pop .25s ease">
+
+    <!-- maze -->
+    <div style="background:#fff;border:2.5px solid #d5efef;border-radius:26px;padding:20px;direction:ltr">
+      <div style="display:grid;grid-template-columns:repeat(5,72px);grid-auto-rows:72px;gap:6px">
+        <sc-for list="{{ cells }}" as="c" hint-placeholder-count="25">
+          <div style="background:{{ c.bg }};border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:36px;border:{{ c.border }}">
+            <span style="animation:{{ c.anim }}">{{ c.icon }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- program builder -->
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:#fff;border:2.5px solid #d5efef;border-radius:22px;padding:18px 22px">
+        <span style="font:800 15px 'Nunito','Cairo',sans-serif;display:block;margin-bottom:12px">1️⃣ {{ t.paletteH }}</span>
+        <div style="display:flex;gap:10px;direction:ltr;justify-content:flex-start">
+          <sc-for list="{{ palette }}" as="b" hint-placeholder-count="4">
+            <button onClick="{{ b.add }}" style="width:60px;height:60px;border:none;background:#0fa3a3;color:#fff;border-radius:16px;font-size:28px;cursor:pointer;box-shadow:0 4px 0 #0a6f6f" style-hover="transform:translateY(2px);box-shadow:0 2px 0 #0a6f6f">{{ b.icon }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:2.5px solid #FFAB4D;border-radius:22px;padding:18px 22px;min-height:96px">
+        <span style="font:800 15px 'Nunito','Cairo',sans-serif;display:block;margin-bottom:12px">2️⃣ {{ t.programH }}</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;direction:ltr;justify-content:flex-start;min-height:48px">
+          <sc-if value="{{ programEmpty }}" hint-placeholder-val="{{ true }}">
+            <span style="font-size:14px;font-weight:700;color:#8aa4a7;align-self:center">{{ t.programEmpty }}</span>
+          </sc-if>
+          <sc-for list="{{ program }}" as="b" hint-placeholder-count="0">
+            <button onClick="{{ b.remove }}" title="{{ t.removeTip }}" style="width:48px;height:48px;border:none;background:{{ b.bg }};color:#fff;border-radius:13px;font-size:22px;cursor:pointer">{{ b.icon }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px">
+        <button onClick="{{ run }}" style="flex:1;border:none;background:#FFAB4D;color:#123a3f;border-radius:999px;padding:14px;font:800 17px 'Nunito','Cairo',sans-serif;cursor:pointer;box-shadow:0 5px 0 #d98a2b" style-hover="transform:translateY(2px);box-shadow:0 3px 0 #d98a2b">▶ {{ t.run }}</button>
+        <button onClick="{{ reset }}" style="border:2px solid #0fa3a3;background:#fff;color:#0d8f8f;border-radius:999px;padding:14px 26px;font:800 16px 'Nunito','Cairo',sans-serif;cursor:pointer" style-hover="background:#e6f6f6">↺ {{ t.reset }}</button>
+      </div>
+
+      <!-- result -->
+      <sc-if value="{{ showResult }}" hint-placeholder-val="{{ false }}">
+        <div style="background:{{ resultBg }};border:2.5px solid {{ resultBorder }};border-radius:22px;padding:20px 24px;display:flex;align-items:center;gap:16px;animation:mc-pop .25s ease">
+          <span style="font-size:38px;flex:none">{{ resultIcon }}</span>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <span style="font:800 20px 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ resultTitle }}</span>
+            <span style="font-size:14px;font-weight:700;color:#3b6367">{{ resultSub }}</span>
+            <span style="font-size:22px;letter-spacing:3px;color:#BF5D00">{{ resultStars }}</span>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    lang: localStorage.getItem('mc-lang') || 'en',
+    program: [],           // array of 'up'|'down'|'left'|'right'
+    pos: { x: 0, y: 4 },
+    running: false,
+    result: null,          // null | 'win' | 'bump' | 'lost'
+    stars: 0,
+  };
+  START = { x: 0, y: 4 };
+  CHEESE = { x: 4, y: 0 };
+  WALLS = ['1,3', '2,3', '1,1', '3,1'];
+  componentWillUnmount() { clearInterval(this._timer); }
+  applyLang() {
+    document.documentElement.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = this.state.lang;
+  }
+  componentDidMount() { this.applyLang(); }
+  componentDidUpdate() { this.applyLang(); }
+  runProgram() {
+    if (this.state.running || this.state.program.length === 0) return;
+    clearInterval(this._timer);
+    this.setState({ running: true, result: null, pos: { ...this.START } });
+    const moves = this.state.program.slice();
+    let i = 0;
+    this._timer = setInterval(() => {
+      if (i >= moves.length) {
+        clearInterval(this._timer);
+        const p = this.state.pos;
+        const win = p.x === this.CHEESE.x && p.y === this.CHEESE.y;
+        const n = moves.length;
+        this.setState({ running: false, result: win ? 'win' : 'lost', stars: win ? (n <= 8 ? 3 : n <= 10 ? 2 : 1) : 0 });
+        return;
+      }
+      const d = moves[i++];
+      const p = this.state.pos;
+      const nx = p.x + (d === 'right' ? 1 : d === 'left' ? -1 : 0);
+      const ny = p.y + (d === 'down' ? 1 : d === 'up' ? -1 : 0);
+      if (nx < 0 || nx > 4 || ny < 0 || ny > 4 || this.WALLS.includes(nx + ',' + ny)) {
+        clearInterval(this._timer);
+        this.setState({ running: false, result: 'bump', stars: 0 });
+        return;
+      }
+      this.setState({ pos: { x: nx, y: ny } });
+    }, 350);
+  }
+  renderVals() {
+    const ar = this.state.lang === 'ar';
+    const t = ar ? {
+      brand: 'مليون مبرمج', byAtast: 'برنامج من ATAST',
+      navDash: 'لوحتي', navTraining: 'التدريب', navProblems: 'المسائل', navCalendar: 'الرزنامة',
+      back: '→ كل المسائل', probTitle: 'ساعد الثعلب ليصل إلى الجبن', blocksTag: 'مكعبات',
+      listen: 'استمع للتعليمات', instruction: 'رتّب مكعبات الأسهم ليمشي الثعلب إلى الجبن 🧀 — انتبه للصخور!',
+      paletteH: 'اختر المكعبات', programH: 'برنامجك', programEmpty: 'انقر على الأسهم في الأعلى لبناء برنامجك…',
+      removeTip: 'انقر للحذف', run: 'شغّل', reset: 'من جديد',
+      win: 'رائع يا لينا! 🎉', winSub: 'وصل الثعلب إلى الجبن!',
+      bump: 'آي! اصطدم الثعلب 🙈', bumpSub: 'جرّب طريقًا آخر حول الصخور.',
+      lost: 'لم يصل بعد…', lostSub: 'الثعلب توقف قبل الجبن. أضف مكعبات أخرى!',
+    } : {
+      brand: 'Million Coders', byAtast: 'An ATAST program',
+      navDash: 'Dashboard', navTraining: 'Training', navProblems: 'Problems', navCalendar: 'Calendar',
+      back: '← All problems', probTitle: 'Help the fox reach the cheese', blocksTag: 'Block puzzle',
+      listen: 'Listen to instructions', instruction: 'Line up arrow blocks so the fox walks to the cheese 🧀 — watch out for rocks!',
+      paletteH: 'Pick your blocks', programH: 'Your program', programEmpty: 'Tap the arrows above to build your program…',
+      removeTip: 'Tap to remove', run: 'Run', reset: 'Start over',
+      win: 'Amazing, Lina! 🎉', winSub: 'The fox reached the cheese!',
+      bump: 'Oops! The fox bumped 🙈', bumpSub: 'Try another way around the rocks.',
+      lost: 'Not there yet…', lostSub: 'The fox stopped before the cheese. Add more blocks!',
+    };
+    const icons = { up: '⬆️', down: '⬇️', left: '⬅️', right: '➡️' };
+    const addBlock = d => () => {
+      if (this.state.running) return;
+      if (this.state.program.length >= 14) return;
+      this.setState({ program: [...this.state.program, d], result: null, pos: { ...this.START } });
+    };
+    const palette = ['up', 'down', 'left', 'right'].map(d => ({ icon: icons[d], add: addBlock(d) }));
+    const program = this.state.program.map((d, i) => ({
+      icon: icons[d],
+      bg: '#0fa3a3',
+      remove: () => {
+        if (this.state.running) return;
+        const p = this.state.program.slice(); p.splice(i, 1);
+        this.setState({ program: p, result: null, pos: { ...this.START } });
+      },
+    }));
+    const cells = [];
+    for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+      const isFox = this.state.pos.x === x && this.state.pos.y === y;
+      const isCheese = this.CHEESE.x === x && this.CHEESE.y === y;
+      const isWall = this.WALLS.includes(x + ',' + y);
+      cells.push({
+        icon: isFox ? '🦊' : isCheese ? '🧀' : isWall ? '🪨' : '',
+        bg: isWall ? '#dbe7e8' : (x + y) % 2 === 0 ? '#e6f6f6' : '#f2fbfb',
+        border: isCheese ? '2.5px dashed #FFAB4D' : '2.5px solid transparent',
+        anim: isFox && this.state.running ? 'mc-bounce .35s ease infinite' : 'none',
+      });
+    }
+    const r = this.state.result;
+    const map = {
+      win: { icon: '🏆', title: t.win, sub: t.winSub, bg: '#e6f6f6', border: '#0fa3a3' },
+      bump: { icon: '🪨', title: t.bump, sub: t.bumpSub, bg: '#fff2f0', border: '#e0442c' },
+      lost: { icon: '🤔', title: t.lost, sub: t.lostSub, bg: '#fffbe8', border: '#FFAB4D' },
+    };
+    const rd = r ? map[r] : null;
+    return {
+      t,
+      langLabel: ar ? 'ع | EN' : 'EN | ع',
+      toggleLang: () => { const lang = ar ? 'en' : 'ar'; localStorage.setItem('mc-lang', lang); this.setState({ lang }); },
+      noop: () => {},
+      palette, program, cells,
+      programEmpty: this.state.program.length === 0,
+      run: () => this.runProgram(),
+      reset: () => { clearInterval(this._timer); this.setState({ program: [], running: false, result: null, pos: { ...this.START }, stars: 0 }); },
+      showResult: !!rd,
+      resultIcon: rd ? rd.icon : '', resultTitle: rd ? rd.title : '', resultSub: rd ? rd.sub : '',
+      resultBg: rd ? rd.bg : '#fff', resultBorder: rd ? rd.border : '#d5efef',
+      resultStars: r === 'win' ? '★'.repeat(this.state.stars) + '☆'.repeat(3 - this.state.stars) : '',
+    };
+  }
+}
+</script>
+</body>
+</html>

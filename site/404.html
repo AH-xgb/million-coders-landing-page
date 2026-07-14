@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Million Coders</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/mc.css">
+</head>
+<body>
+<div class="auth-wrap" style="background:radial-gradient(900px 500px at 50% -10%,#cdf1f1 0%,#f2fbfb 60%)">
+  <header class="auth-hdr">
+    <a href="index.html" class="mc-logo"><div class="mc-logo-tile" style="width:36px;height:36px;font-size:18px">M</div><span class="mc-logo-name" style="font-size:20px" id="brand"></span></a>
+    <button class="lang-btn" onclick="MC.toggleLang()" id="langBtn"></button>
+  </header>
+  <main class="auth-main">
+    <div class="pop" style="width:min(520px,100%);display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center" id="main"></div>
+  </main>
+  <footer class="auth-foot" id="foot"></footer>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var ar = MC.ar;
+  var t = ar ? {
+    title: '٤٠٤ — الصفحة ضاعت!', sub: 'يبدو أن الثعلب أخذ منعطفًا خاطئًا في المتاهة… هذه الصفحة غير موجودة.',
+    home: 'الرئيسية ←', dash: 'لوحتي ←'
+  } : {
+    title: '404 — page lost!', sub: 'Looks like the fox took a wrong turn in the maze… this page doesn’t exist.',
+    home: '← Back home', dash: 'My dashboard →'
+  };
+  document.getElementById('brand').textContent = MC.tr(MC.T.brand);
+  document.getElementById('langBtn').textContent = ar ? 'ع | EN' : 'EN | ع';
+  document.getElementById('foot').textContent = MC.tr(MC.T.footerOrg);
+  var signedIn = !!MC.currentUser();
+  document.getElementById('main').innerHTML =
+    '<div style="font:800 96px/1 var(--display);color:var(--teal)" dir="ltr">4🦊4</div>' +
+    '<h1 style="margin:0;font:800 34px var(--display)">' + t.title + '</h1>' +
+    '<p style="margin:0;font-size:16px;font-weight:600;color:var(--muted);max-width:400px">' + t.sub + '</p>' +
+    '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">' +
+    '<a href="index.html" class="btn btn-teal" style="padding:13px 26px;font-size:16px">' + t.home + '</a>' +
+    (signedIn ? '<a href="dashboard.html" class="btn btn-orange" style="padding:13px 26px;font-size:16px">' + t.dash + '</a>' : '') +
+    '</div>';
+})();
+</script>
+</body>
+</html>

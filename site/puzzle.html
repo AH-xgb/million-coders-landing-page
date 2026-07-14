@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block puzzle — Million Coders</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/mc.css">
+<style>
+.puzzle-grid{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}
+@media (max-width:900px){.puzzle-grid{grid-template-columns:1fr}}
+.block-btn{width:60px;height:60px;border:none;background:var(--teal);color:#fff;border-radius:16px;font-size:28px;cursor:pointer;box-shadow:0 4px 0 var(--teal-dark)}
+.block-btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--teal-dark)}
+.prog-btn{width:48px;height:48px;border:none;background:var(--teal);color:#fff;border-radius:13px;font-size:22px;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="mc-hdr" id="hdr"></header>
+<main class="page wide" style="padding-top:26px" id="main"></main>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/data.js"></script>
+<script>
+(function () {
+  MC.requireAuth();
+  MC.touchActivity();
+  document.getElementById('hdr').innerHTML = MC.appHeader('problems', true);
+
+  var ar = MC.ar, tr = MC.tr;
+  var id = new URLSearchParams(location.search).get('id');
+  var prob = id && MC_HELP.findProblem(id);
+  if (!prob || prob.kind !== 'blocks') { location.replace('404.html'); return; }
+  var MZ = prob.maze;
+
+  var t = ar ? {
+    back: '→ كل المسائل', blocksTag: 'مكعبات', listen: 'استمع للتعليمات',
+    paletteH: 'اختر المكعبات', programH: 'برنامجك',
+    programEmpty: 'انقر على الأسهم في الأعلى لبناء برنامجك…', removeTip: 'انقر للحذف',
+    run: 'شغّل', reset: 'من جديد',
+    win: 'رائع! 🎉', winSub: 'وصل الثعلب إلى الجبن!',
+    bump: 'آي! اصطدم الثعلب 🙈', bumpSub: 'جرّب طريقًا آخر حول الصخور.',
+    lost: 'لم يصل بعد…', lostSub: 'الثعلب توقف قبل الجبن. أضف مكعبات أخرى!',
+    speech: 'رتّب مكعبات الأسهم ليمشي الثعلب إلى الجبن. انتبه للصخور!',
+    already: '(محلولة سابقًا)', xpWord: 'XP'
+  } : {
+    back: '← All problems', blocksTag: 'Block puzzle', listen: 'Listen to instructions',
+    paletteH: 'Pick your blocks', programH: 'Your program',
+    programEmpty: 'Tap the arrows above to build your program…', removeTip: 'Tap to remove',
+    run: 'Run', reset: 'Start over',
+    win: 'Amazing! 🎉', winSub: 'The fox reached the cheese!',
+    bump: 'Oops! The fox bumped 🙈', bumpSub: 'Try another way around the rocks.',
+    lost: 'Not there yet…', lostSub: 'The fox stopped before the cheese. Add more blocks!',
+    speech: 'Line up arrow blocks so the fox walks to the cheese. Watch out for rocks!',
+    already: '(already solved)', xpWord: 'XP'
+  };
+  var ICONS = { up: '⬆️', down: '⬇️', left: '⬅️', right: '➡️' };
+  var s = { program: [], pos: { x: MZ.start.x, y: MZ.start.y }, running: false, result: null, stars: 0 };
+  var timer = null;
+
+  document.getElementById('main').innerHTML =
+    '<a href="problems.html" style="font:800 14.5px var(--body);text-decoration:underline">' + t.back + '</a>' +
+    '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0 8px">' +
+    '<h1 style="margin:0;font:800 32px var(--display)">🦊 ' + tr(prob.title) + '</h1>' +
+    '<span class="tag tag-orange">' + t.blocksTag + '</span>' +
+    '<span class="stars" style="font-size:15px">' + '★'.repeat(prob.diff) + '☆'.repeat(3 - prob.diff) + '</span></div>' +
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:22px">' +
+    '<button id="listenBtn" class="btn btn-outline" style="padding:8px 16px;font-size:14px">🔊 ' + t.listen + '</button>' +
+    '<span style="font-size:14.5px;font-weight:700;color:var(--muted)">' + tr(prob.instruction) + '</span></div>' +
+    '<div class="puzzle-grid pop">' +
+    '<div class="card" style="border-radius:26px;padding:20px;direction:ltr"><div id="maze" style="display:grid;grid-template-columns:repeat(' + MZ.w + ',64px);grid-auto-rows:64px;gap:6px"></div></div>' +
+    '<div style="display:flex;flex-direction:column;gap:16px">' +
+      '<div class="card" style="padding:18px 22px"><span style="font:800 15px var(--body);display:block;margin-bottom:12px">1️⃣ ' + t.paletteH + '</span>' +
+      '<div id="palette" style="display:flex;gap:10px;direction:ltr;justify-content:flex-start"></div></div>' +
+      '<div style="background:#fff;border:2.5px solid var(--orange);border-radius:22px;padding:18px 22px;min-height:96px">' +
+      '<span style="font:800 15px var(--body);display:block;margin-bottom:12px">2️⃣ ' + t.programH + '</span>' +
+      '<div id="program" style="display:flex;gap:8px;flex-wrap:wrap;direction:ltr;justify-content:flex-start;min-height:48px"></div></div>' +
+      '<div style="display:flex;gap:12px">' +
+      '<button id="runBtn" class="btn btn-orange" style="flex:1;padding:14px;font-size:17px;box-shadow:0 5px 0 var(--orange-shadow)">▶ ' + t.run + '</button>' +
+      '<button id="resetBtn" class="btn btn-outline" style="padding:14px 26px;font-size:16px">↺ ' + t.reset + '</button></div>' +
+      '<div id="result" style="display:none" class="pop"></div>' +
+    '</div></div>';
+
+  // voice-over: browser speech synthesis (free, offline)
+  document.getElementById('listenBtn').onclick = function () {
+    try {
+      var u = new SpeechSynthesisUtterance(t.speech);
+      u.lang = ar ? 'ar' : 'en';
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } catch (e) { /* not supported — button is just a nicety */ }
+  };
+
+  function drawMaze() {
+    var html = '';
+    for (var y = 0; y < MZ.h; y++) for (var x = 0; x < MZ.w; x++) {
+      var isFox = s.pos.x === x && s.pos.y === y;
+      var isGoal = MZ.goal.x === x && MZ.goal.y === y;
+      var isWall = MZ.walls.indexOf(x + ',' + y) >= 0;
+      html += '<div style="background:' + (isWall ? 'var(--grey)' : (x + y) % 2 === 0 ? 'var(--teal-tint)' : 'var(--bg)') +
+        ';border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:32px;border:' +
+        (isGoal ? '2.5px dashed var(--orange)' : '2.5px solid transparent') + '">' +
+        '<span style="animation:' + (isFox && s.running ? 'mc-bounce .35s ease infinite' : 'none') + '">' +
+        (isFox ? '🦊' : isGoal ? '🧀' : isWall ? '🪨' : '') + '</span></div>';
+    }
+    document.getElementById('maze').innerHTML = html;
+  }
+  function drawPalette() {
+    document.getElementById('palette').innerHTML = ['up', 'down', 'left', 'right'].map(function (d) {
+      return '<button class="block-btn" onclick="addBlock(\'' + d + '\')">' + ICONS[d] + '</button>';
+    }).join('');
+  }
+  function drawProgram() {
+    var box = document.getElementById('program');
+    if (!s.program.length) {
+      box.innerHTML = '<span style="font-size:14px;font-weight:700;color:var(--faint);align-self:center">' + t.programEmpty + '</span>';
+      return;
+    }
+    box.innerHTML = s.program.map(function (d, i) {
+      return '<button class="prog-btn" title="' + t.removeTip + '" onclick="removeBlock(' + i + ')">' + ICONS[d] + '</button>';
+    }).join('');
+  }
+  function drawResult() {
+    var box = document.getElementById('result');
+    if (!s.result) { box.style.display = 'none'; return; }
+    var map = {
+      win: ['🏆', t.win, t.winSub, 'var(--teal-tint)', 'var(--teal)'],
+      bump: ['🪨', t.bump, t.bumpSub, 'var(--red-tint)', 'var(--red)'],
+      lost: ['🤔', t.lost, t.lostSub, 'var(--yellow-tint)', 'var(--orange)']
+    };
+    var r = map[s.result];
+    var stars = s.result === 'win' ? '<span style="font-size:22px;letter-spacing:3px;color:var(--orange-text)">' + '★'.repeat(s.stars) + '☆'.repeat(3 - s.stars) + '</span>' : '';
+    var xpNote = '';
+    if (s.result === 'win') {
+      var was = MC.isSolved(prob.id);
+      MC.markSolved(prob.id, prob.xp, s.stars);
+      xpNote = '<span style="font-size:13px;font-weight:800;color:var(--teal-dark)">' + (was ? t.already : '+' + prob.xp + ' ' + t.xpWord) + '</span>';
+      var chip = document.querySelector('.xp-chip');
+      if (chip) chip.textContent = '⚡ ' + MC.xp() + ' XP';
+    }
+    box.style.display = 'block';
+    box.innerHTML = '<div style="background:' + r[3] + ';border:2.5px solid ' + r[4] + ';border-radius:22px;padding:20px 24px;display:flex;align-items:center;gap:16px">' +
+      '<span style="font-size:38px;flex:none">' + r[0] + '</span>' +
+      '<div style="display:flex;flex-direction:column;gap:3px">' +
+      '<span style="font:800 20px var(--display)">' + r[1] + '</span>' +
+      '<span style="font-size:14px;font-weight:700;color:var(--muted)">' + r[2] + '</span>' + stars + xpNote + '</div></div>';
+  }
+  function drawAll() { drawMaze(); drawProgram(); drawResult(); }
+
+  window.addBlock = function (d) {
+    if (s.running || s.program.length >= 20) return;
+    s.program.push(d); s.result = null; s.pos = { x: MZ.start.x, y: MZ.start.y };
+    drawAll();
+  };
+  window.removeBlock = function (i) {
+    if (s.running) return;
+    s.program.splice(i, 1); s.result = null; s.pos = { x: MZ.start.x, y: MZ.start.y };
+    drawAll();
+  };
+
+  document.getElementById('resetBtn').onclick = function () {
+    clearInterval(timer);
+    s = { program: [], pos: { x: MZ.start.x, y: MZ.start.y }, running: false, result: null, stars: 0 };
+    drawAll();
+  };
+  document.getElementById('runBtn').onclick = function () {
+    if (s.running || !s.program.length) return;
+    clearInterval(timer);
+    s.running = true; s.result = null; s.pos = { x: MZ.start.x, y: MZ.start.y };
+    drawAll();
+    var moves = s.program.slice(), i = 0;
+    timer = setInterval(function () {
+      if (i >= moves.length) {
+        clearInterval(timer);
+        var win = s.pos.x === MZ.goal.x && s.pos.y === MZ.goal.y;
+        var n = moves.length;
+        s.running = false;
+        s.result = win ? 'win' : 'lost';
+        s.stars = win ? (n <= MZ.star3 ? 3 : n <= MZ.star2 ? 2 : 1) : 0;
+        drawAll();
+        return;
+      }
+      var d = moves[i++];
+      var nx = s.pos.x + (d === 'right' ? 1 : d === 'left' ? -1 : 0);
+      var ny = s.pos.y + (d === 'down' ? 1 : d === 'up' ? -1 : 0);
+      if (nx < 0 || nx >= MZ.w || ny < 0 || ny >= MZ.h || MZ.walls.indexOf(nx + ',' + ny) >= 0) {
+        clearInterval(timer);
+        s.running = false; s.result = 'bump'; s.stars = 0;
+        drawAll();
+        return;
+      }
+      s.pos = { x: nx, y: ny };
+      drawMaze();
+    }, 350);
+  };
+
+  drawPalette();
+  drawAll();
+})();
+</script>
+</body>
+</html>

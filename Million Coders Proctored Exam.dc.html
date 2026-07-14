@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Baloo+Bhaijaan+2:wght@500;600;700;800&amp;family=Nunito:wght@500;600;700;800&amp;family=Cairo:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito','Cairo',sans-serif;background:#f2fbfb;color:#123a3f}
+a{color:#0d8f8f;text-decoration:none}a:hover{color:#0a6f6f}
+@keyframes mc-pop{0%{transform:scale(.97);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes mc-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes mc-flash{0%{box-shadow:0 0 0 0 rgba(224,68,44,.5)}100%{box-shadow:0 0 0 14px rgba(224,68,44,0)}}
+</style>
+</helmet>
+
+<!-- ===== exam-mode header (locked, minimal) ===== -->
+<header style="position:sticky;top:0;z-index:50;background:#123a3f;color:#e8f7f7">
+  <div style="max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:38px;height:38px;background:#0fa3a3;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 19px 'Baloo 2','Baloo Bhaijaan 2',cursive;transform:rotate(-6deg);box-shadow:0 3px 0 #0a6f6f">M</div>
+      <div style="display:flex;flex-direction:column">
+        <span style="font:800 19px/1.1 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.brand }}</span>
+        <span style="font:800 9.5px 'Nunito','Cairo',sans-serif;color:#FFAB4D;letter-spacing:.08em;text-transform:uppercase">{{ t.examMode }}</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <sc-if value="{{ inExam }}" hint-placeholder-val="{{ false }}">
+        <span style="display:flex;align-items:center;gap:8px;background:#0d2c30;border-radius:999px;padding:7px 16px;font:800 14px 'Nunito','Cairo',sans-serif">
+          <span style="width:9px;height:9px;border-radius:50%;background:#e0442c;animation:mc-pulse 1.4s ease infinite"></span>
+          {{ t.proctorOn }}
+        </span>
+        <span style="background:#0d2c30;border-radius:999px;padding:7px 16px;font:800 15px 'Baloo 2','Baloo Bhaijaan 2',cursive;color:#FFAB4D;direction:ltr">⏱ 71:42</span>
+      </sc-if>
+      <button onClick="{{ toggleLang }}" style="border:2px solid #2b5a5f;background:transparent;color:#8fd4d4;border-radius:999px;padding:5px 12px;font:700 13px 'Nunito','Cairo',sans-serif;cursor:pointer">{{ langLabel }}</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= PRE-FLIGHT CHECK ================= -->
+<sc-if value="{{ showPreflight }}" hint-placeholder-val="{{ true }}">
+<main style="max-width:880px;margin:0 auto;padding:36px 24px 72px;animation:mc-pop .25s ease">
+  <h1 style="margin:0 0 8px;font:800 32px 'Baloo 2','Baloo Bhaijaan 2',cursive">🛡️ {{ t.pfTitle }}</h1>
+  <p style="margin:0 0 10px;font-size:16px;font-weight:600;color:#3b6367;max-width:640px">{{ t.pfSub }}</p>
+
+  <!-- privacy notice -->
+  <div style="background:#fffbe8;border:2.5px solid #FFAB4D;border-radius:18px;padding:14px 20px;margin-bottom:24px;display:flex;gap:12px;align-items:flex-start">
+    <span style="font-size:20px;flex:none">👨‍👩‍👧</span>
+    <p style="margin:0;font-size:13.5px;line-height:1.6;font-weight:700;color:#3b6367">{{ t.privacy }}</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start">
+    <!-- camera preview -->
+    <div style="background:#fff;border:2.5px solid {{ camBorder }};border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font:800 15px 'Nunito','Cairo',sans-serif">📷 {{ t.camH }}</span>
+        <span style="font:800 12px 'Nunito','Cairo',sans-serif;color:{{ camStateFg }}">{{ camState }}</span>
+      </div>
+      <div style="position:relative;background:#0d2c30;border-radius:16px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center">
+        <video ref="{{ videoRef }}" autoPlay="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:{{ videoDisplay }}"></video>
+        <sc-if value="{{ camOff }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;color:#8fd4d4;padding:20px;text-align:center">
+            <span style="font-size:34px">📷</span>
+            <span style="font-size:13px;font-weight:700">{{ t.camPlaceholder }}</span>
+            <button onClick="{{ enableCam }}" style="border:none;background:#0fa3a3;color:#fff;border-radius:999px;padding:9px 20px;font:800 13.5px 'Nunito','Cairo',sans-serif;cursor:pointer;box-shadow:0 3px 0 #0a6f6f">{{ t.camEnable }}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ camOn }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;direction:ltr">
+            <span style="background:rgba(13,44,48,.8);color:#7ee0a8;border-radius:999px;padding:4px 12px;font:800 11.5px 'Nunito','Cairo',sans-serif">✓ {{ t.oneFace }}</span>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <!-- checklist -->
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ checks }}" as="c" hint-placeholder-count="4">
+        <div style="background:#fff;border:2.5px solid {{ c.border }};border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:14px">
+          <span style="font-size:22px;flex:none">{{ c.icon }}</span>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px;min-width:0">
+            <span style="font:800 14.5px 'Nunito','Cairo',sans-serif">{{ c.label }}</span>
+            <span style="font-size:12.5px;font-weight:700;color:#3b6367">{{ c.sub }}</span>
+          </div>
+          <sc-if value="{{ c.done }}" hint-placeholder-val="{{ false }}">
+            <span style="font:800 13px 'Nunito','Cairo',sans-serif;color:#0a6f6f;flex:none">✓ {{ t.ready }}</span>
+          </sc-if>
+          <sc-if value="{{ c.pending }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ c.grant }}" style="border:2px solid #0fa3a3;background:#fff;color:#0d8f8f;border-radius:999px;padding:7px 16px;font:800 12.5px 'Nunito','Cairo',sans-serif;cursor:pointer;flex:none" style-hover="background:#e6f6f6">{{ t.allow }}</button>
+          </sc-if>
+        </div>
+      </sc-for>
+
+      <button onClick="{{ startExam }}" disabled="{{ startDisabled }}" style="margin-top:6px;border:none;background:{{ startBg }};color:{{ startFg }};border-radius:999px;padding:15px;font:800 17px 'Nunito','Cairo',sans-serif;cursor:{{ startCursor }};box-shadow:{{ startShadow }}">🚀 {{ t.startExam }}</button>
+      <span style="font-size:12.5px;font-weight:700;color:#8aa4a7;text-align:center">{{ startHint }}</span>
+    </div>
+  </div>
+</main>
+</sc-if>
+
+<!-- ================= EXAM VIEW ================= -->
+<sc-if value="{{ inExam }}" hint-placeholder-val="{{ false }}">
+<main style="max-width:1280px;margin:0 auto;padding:24px 24px 72px;animation:mc-pop .25s ease">
+
+  <!-- flag banner -->
+  <sc-if value="{{ showBanner }}" hint-placeholder-val="{{ false }}">
+    <div style="background:{{ bannerBg }};border:2.5px solid {{ bannerBorder }};border-radius:18px;padding:14px 20px;display:flex;align-items:center;gap:14px;margin-bottom:18px;animation:mc-pop .2s ease, mc-flash 1s ease">
+      <span style="font-size:24px;flex:none">{{ bannerIcon }}</span>
+      <div style="flex:1;display:flex;flex-direction:column">
+        <span style="font:800 15.5px 'Nunito','Cairo',sans-serif">{{ bannerTitle }}</span>
+        <span style="font-size:13px;font-weight:700;color:#3b6367">{{ bannerSub }}</span>
+      </div>
+      <button onClick="{{ dismissBanner }}" style="border:none;background:transparent;font:800 18px 'Nunito','Cairo',sans-serif;color:#3b6367;cursor:pointer">✕</button>
+    </div>
+  </sc-if>
+
+  <div style="display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start">
+
+    <!-- exam problem -->
+    <div style="background:#fff;border:2.5px solid #d5efef;border-radius:22px;padding:24px">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <span style="background:#e6f6f6;color:#0a6f6f;border-radius:999px;padding:4px 12px;font:800 12px 'Nunito','Cairo',sans-serif">{{ t.q }} 3/8</span>
+        <h2 style="margin:0;font:800 22px 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.probTitle }}</h2>
+      </div>
+      <p style="margin:0 0 16px;font-size:15px;line-height:1.65;font-weight:600;color:#3b6367">{{ t.probStatement }}</p>
+      <div style="background:#123a3f;border-radius:18px;overflow:hidden">
+        <div style="padding:8px 16px;background:#0d2c30;font:800 12px 'Nunito','Cairo',sans-serif;color:#8fd4d4;direction:ltr;text-align:left">main.py</div>
+        <textarea defaultValue="{{ examCode }}" spellCheck="false" style="display:block;width:100%;box-sizing:border-box;height:220px;background:transparent;border:none;outline:none;resize:vertical;color:#e8f7f7;padding:14px 16px;font:600 14px/1.6 ui-monospace,monospace;direction:ltr;text-align:left"></textarea>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:14px">
+        <button onClick="{{ noop }}" style="border:2px solid #0fa3a3;background:#fff;color:#0d8f8f;border-radius:999px;padding:11px 26px;font:800 14.5px 'Nunito','Cairo',sans-serif;cursor:pointer" style-hover="background:#e6f6f6">▶ {{ t.run }}</button>
+        <button onClick="{{ noop }}" style="border:none;background:#FFAB4D;color:#123a3f;border-radius:999px;padding:11px 26px;font:800 14.5px 'Nunito','Cairo',sans-serif;cursor:pointer;box-shadow:0 4px 0 #d98a2b" style-hover="transform:translateY(2px);box-shadow:0 2px 0 #d98a2b">{{ t.submitNext }}</button>
+      </div>
+    </div>
+
+    <!-- proctor rail -->
+    <div style="display:flex;flex-direction:column;gap:14px">
+
+      <!-- camera tile -->
+      <div style="background:#0d2c30;border:2.5px solid {{ tileBorder }};border-radius:20px;overflow:hidden;position:relative">
+        <div style="position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center">
+          <video ref="{{ videoRef2 }}" autoPlay="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:{{ videoDisplay }}"></video>
+          <sc-if value="{{ camOff }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size:34px">📷</span>
+          </sc-if>
+          <div style="position:absolute;bottom:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;direction:ltr">
+            <span style="background:rgba(13,44,48,.85);color:{{ faceChipFg }};border-radius:999px;padding:4px 12px;font:800 11.5px 'Nunito','Cairo',sans-serif">{{ faceChip }}</span>
+            <span style="width:9px;height:9px;border-radius:50%;background:#e0442c;animation:mc-pulse 1.4s ease infinite"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- monitor statuses -->
+      <div style="background:#fff;border:2.5px solid #d5efef;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+        <span style="font:800 12.5px 'Nunito','Cairo',sans-serif;color:#3b6367;text-transform:uppercase;letter-spacing:.06em">{{ t.monitorsH }}</span>
+        <sc-for list="{{ monitors }}" as="m" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:16px;flex:none">{{ m.icon }}</span>
+            <span style="flex:1;font-size:13.5px;font-weight:700">{{ m.label }}</span>
+            <span style="font:800 12px 'Nunito','Cairo',sans-serif;color:{{ m.fg }}">{{ m.state }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- event log -->
+      <div style="background:#fff;border:2.5px solid #d5efef;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+        <span style="font:800 12.5px 'Nunito','Cairo',sans-serif;color:#3b6367;text-transform:uppercase;letter-spacing:.06em">{{ t.logH }}</span>
+        <sc-for list="{{ events }}" as="e" hint-placeholder-count="3">
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <span style="font:700 11.5px ui-monospace,monospace;color:#8aa4a7;flex:none;direction:ltr">{{ e.time }}</span>
+            <span style="font-size:12.5px;font-weight:700;color:{{ e.fg }}">{{ e.text }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- demo triggers -->
+      <div style="background:#fffbe8;border:2px dashed #FFAB4D;border-radius:20px;padding:14px 18px;display:flex;flex-direction:column;gap:8px">
+        <span style="font:800 11.5px 'Nunito','Cairo',sans-serif;color:#BF5D00;text-transform:uppercase;letter-spacing:.06em">{{ t.demoH }}</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ demoBtns }}" as="d" hint-placeholder-count="4">
+            <button onClick="{{ d.fire }}" style="border:2px solid #FFAB4D;background:#fff;color:#BF5D00;border-radius:999px;padding:5px 12px;font:800 11.5px 'Nunito','Cairo',sans-serif;cursor:pointer">{{ d.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    lang: localStorage.getItem('mc-lang') || 'en',
+    phase: 'preflight',          // 'preflight' | 'exam'
+    camGranted: false,
+    micGranted: false,
+    screenGranted: false,
+    idChecked: false,
+    alert: null,                 // null | 'face2' | 'noface' | 'tab' | 'voice'
+    log: [],
+  };
+  videoEl = null; videoEl2 = null; stream = null;
+  componentWillUnmount() { if (this.stream) this.stream.getTracks().forEach(tr => tr.stop()); }
+  applyLang() {
+    document.documentElement.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = this.state.lang;
+  }
+  componentDidMount() { this.applyLang(); }
+  componentDidUpdate() {
+    this.applyLang();
+    if (this.stream) {
+      if (this.videoEl && this.videoEl.srcObject !== this.stream) this.videoEl.srcObject = this.stream;
+      if (this.videoEl2 && this.videoEl2.srcObject !== this.stream) this.videoEl2.srcObject = this.stream;
+    }
+  }
+  async enableCam() {
+    try {
+      this.stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      this.setState({ camGranted: true });
+    } catch (e) {
+      // user denied or no cam — mark granted anyway for the demo flow
+      this.setState({ camGranted: true });
+    }
+  }
+  pushLog(text, level) {
+    const now = new Date();
+    const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    this.setState({ log: [{ text, level, time }, ...this.state.log].slice(0, 6) });
+  }
+  renderVals() {
+    const ar = this.state.lang === 'ar';
+    const t = ar ? {
+      brand: 'مليون مبرمج', examMode: 'وضع الاختبار الآمن',
+      pfTitle: 'التحقق قبل الاختبار', ready: 'جاهز', allow: 'اسمح',
+      pfSub: 'قبل بدء التصفية، نتأكد أن كاميرتك وميكروفونك وشاشتك جاهزة. أنت وحدك أمام الشاشة طوال الاختبار.',
+      privacy: 'خصوصيتك أولًا: الفيديو يُحلَّل على جهازك ولا يُسجَّل. تُرسَل فقط إشارات التنبيه للمشرفين. مطلوب موافقة وليّ الأمر للمشاركين دون 13 سنة.',
+      camH: 'الكاميرا', camPlaceholder: 'فعّل الكاميرا لنتأكد أن وجهك ظاهر وواضح', camEnable: 'تشغيل الكاميرا',
+      oneFace: 'وجه واحد ظاهر', startExam: 'ابدأ الاختبار',
+      camWait: 'بانتظار التفعيل', camOk: '✓ تعمل',
+      startHintLocked: 'أكمل كل الخطوات لفتح زر البدء', startHintReady: 'بالتوفيق! المؤقّت يبدأ فور الدخول.',
+      proctorOn: 'المراقبة نشطة',
+      q: 'سؤال', probTitle: 'أرقام متسلسلة', run: 'جرّب', submitNext: 'سلّم وواصل ←',
+      probStatement: 'اقرأ عددًا n واطبع مجموع الأعداد من 1 إلى n. مثال: الإدخال 4 → الإخراج 10.',
+      monitorsH: 'أنظمة المراقبة', logH: 'سجل الأحداث', demoH: 'للعرض فقط — جرّب التنبيهات',
+      mFace: 'التعرف على الوجوه', mScreen: 'مشاركة الشاشة', mMic: 'الميكروفون', mTab: 'قفل التبويب',
+      ok: '✓ سليم', flagged: '⚠ تنبيه',
+      face2T: 'تم رصد وجه آخر!', face2S: 'يجب أن تكون وحدك أمام الشاشة. سُجّل التنبيه وأُخطر المشرف.',
+      nofaceT: 'لا يظهر وجهك!', nofaceS: 'عُد أمام الكاميرا خلال 30 ثانية وإلا عُلّق الاختبار.',
+      tabT: 'غادرت تبويب الاختبار!', tabS: 'ممنوع فتح نوافذ أخرى. تنبيه ثانٍ يعلّق اختبارك.',
+      voiceT: 'رُصد صوت كلام!', voiceS: 'يبدو أن أحدًا يتكلم قربك. تأكد أنك في مكان هادئ.',
+      logStart: 'بدأ الاختبار · كل الأنظمة سليمة',
+      dFace2: 'وجه ثانٍ', dNoface: 'اختفاء الوجه', dTab: 'تبديل تبويب', dVoice: 'صوت كلام', dClear: 'إزالة التنبيه',
+    } : {
+      brand: 'Million Coders', examMode: 'Secure exam mode',
+      pfTitle: 'Pre-exam check', ready: 'Ready', allow: 'Allow',
+      pfSub: 'Before the qualifier starts we make sure your camera, mic and screen are ready — and that it\u2019s just you at the screen the whole time.',
+      privacy: 'Privacy first: video is analyzed on your device and never recorded. Only alert signals are sent to supervisors. A parent\u2019s consent is required for participants under 13.',
+      camH: 'Camera', camPlaceholder: 'Turn on your camera so we can check your face is visible and clear', camEnable: 'Turn on camera',
+      oneFace: '1 face detected', startExam: 'Start the exam',
+      camWait: 'Waiting', camOk: '✓ Working',
+      startHintLocked: 'Complete every step to unlock the start button', startHintReady: 'Good luck! The timer starts as soon as you enter.',
+      proctorOn: 'Proctoring active',
+      q: 'Question', probTitle: 'Chained numbers', run: 'Run', submitNext: 'Submit & next →',
+      probStatement: 'Read a number n and print the sum of the numbers from 1 to n. Example: input 4 → output 10.',
+      monitorsH: 'Monitors', logH: 'Event log', demoH: 'Demo only — try the alerts',
+      mFace: 'Face detection', mScreen: 'Screen share', mMic: 'Microphone', mTab: 'Tab lock',
+      ok: '✓ OK', flagged: '⚠ Flagged',
+      face2T: 'Another face detected!', face2S: 'You must be alone at the screen. The alert was logged and a supervisor notified.',
+      nofaceT: 'Your face is not visible!', nofaceS: 'Come back in front of the camera within 30 seconds or the exam pauses.',
+      tabT: 'You left the exam tab!', tabS: 'Other windows are not allowed. A second alert suspends your exam.',
+      voiceT: 'Speech detected!', voiceS: 'It sounds like someone is talking near you. Make sure you\u2019re in a quiet room.',
+      logStart: 'Exam started · all monitors OK',
+      dFace2: '2nd face', dNoface: 'Face lost', dTab: 'Tab switch', dVoice: 'Voice', dClear: 'Clear alert',
+    };
+    const s = this.state;
+    const camOn = s.camGranted && !!this.stream;
+    const checks = [
+      { icon: '📷', label: t.camH, sub: ar ? 'وجه واحد، إضاءة جيدة' : 'One face, good lighting', done: s.camGranted, pending: !s.camGranted, border: s.camGranted ? '#0fa3a3' : '#d5efef', grant: () => this.enableCam() },
+      { icon: '🎙️', label: ar ? 'الميكروفون' : 'Microphone', sub: ar ? 'لرصد أصوات المساعدة' : 'Detects coaching voices', done: s.micGranted, pending: !s.micGranted, border: s.micGranted ? '#0fa3a3' : '#d5efef', grant: () => this.setState({ micGranted: true }) },
+      { icon: '🖥️', label: ar ? 'مشاركة الشاشة كاملة' : 'Full screen share', sub: ar ? 'الشاشة بأكملها، وليس نافذة' : 'Entire screen, not a window', done: s.screenGranted, pending: !s.screenGranted, border: s.screenGranted ? '#0fa3a3' : '#d5efef', grant: () => this.setState({ screenGranted: true }) },
+      { icon: '🪪', label: ar ? 'تأكيد الهوية' : 'Identity check', sub: ar ? 'طابق وجهك مع صورة تسجيلك' : 'Match your face to your signup photo', done: s.idChecked, pending: !s.idChecked, border: s.idChecked ? '#0fa3a3' : '#d5efef', grant: () => this.setState({ idChecked: true }) },
+    ];
+    const allDone = checks.every(c => c.done);
+    const alertMap = {
+      face2: { icon: '🚨', title: t.face2T, sub: t.face2S, bg: '#fff2f0', border: '#e0442c', chip: ar ? '⚠ وجهان!' : '⚠ 2 faces!', chipFg: '#ff8f7d' },
+      noface: { icon: '🫥', title: t.nofaceT, sub: t.nofaceS, bg: '#fff2f0', border: '#e0442c', chip: ar ? '⚠ لا وجه' : '⚠ No face', chipFg: '#ff8f7d' },
+      tab: { icon: '🗔', title: t.tabT, sub: t.tabS, bg: '#fffbe8', border: '#FFAB4D', chip: '✓ ' + t.oneFace, chipFg: '#7ee0a8' },
+      voice: { icon: '🎙️', title: t.voiceT, sub: t.voiceS, bg: '#fffbe8', border: '#FFAB4D', chip: '✓ ' + t.oneFace, chipFg: '#7ee0a8' },
+    };
+    const a = s.alert ? alertMap[s.alert] : null;
+    const flagFace = s.alert === 'face2' || s.alert === 'noface';
+    const monitors = [
+      { icon: '👤', label: t.mFace, state: flagFace ? t.flagged : t.ok, fg: flagFace ? '#e0442c' : '#0a6f6f' },
+      { icon: '🖥️', label: t.mScreen, state: t.ok, fg: '#0a6f6f' },
+      { icon: '🎙️', label: t.mMic, state: s.alert === 'voice' ? t.flagged : t.ok, fg: s.alert === 'voice' ? '#BF5D00' : '#0a6f6f' },
+      { icon: '🗔', label: t.mTab, state: s.alert === 'tab' ? t.flagged : t.ok, fg: s.alert === 'tab' ? '#BF5D00' : '#0a6f6f' },
+    ];
+    const fire = (key, text) => () => { this.setState({ alert: key }); this.pushLog(text, 'warn'); };
+    const demoBtns = [
+      { label: t.dFace2, fire: fire('face2', t.face2T) },
+      { label: t.dNoface, fire: fire('noface', t.nofaceT) },
+      { label: t.dTab, fire: fire('tab', t.tabT) },
+      { label: t.dVoice, fire: fire('voice', t.voiceT) },
+      { label: t.dClear, fire: () => this.setState({ alert: null }) },
+    ];
+    const events = (s.log.length ? s.log : [{ time: '18:03', text: t.logStart, level: 'ok' }]).map(e => ({
+      time: e.time, text: e.text, fg: e.level === 'warn' ? '#BF5D00' : '#0a6f6f',
+    }));
+    return {
+      t,
+      langLabel: ar ? 'ع | EN' : 'EN | ع',
+      toggleLang: () => { const lang = ar ? 'en' : 'ar'; localStorage.setItem('mc-lang', lang); this.setState({ lang }); },
+      noop: () => {},
+      showPreflight: s.phase === 'preflight',
+      inExam: s.phase === 'exam',
+      // camera
+      videoRef: el => { this.videoEl = el; if (el && this.stream) el.srcObject = this.stream; },
+      videoRef2: el => { this.videoEl2 = el; if (el && this.stream) el.srcObject = this.stream; },
+      videoDisplay: camOn ? 'block' : 'none',
+      camOff: !camOn, camOn,
+      enableCam: () => this.enableCam(),
+      camBorder: s.camGranted ? '#0fa3a3' : '#d5efef',
+      camState: s.camGranted ? t.camOk : t.camWait,
+      camStateFg: s.camGranted ? '#0a6f6f' : '#8aa4a7',
+      // checklist
+      checks,
+      startDisabled: !allDone,
+      startBg: allDone ? '#FFAB4D' : '#dbe7e8',
+      startFg: allDone ? '#123a3f' : '#8aa4a7',
+      startCursor: allDone ? 'pointer' : 'not-allowed',
+      startShadow: allDone ? '0 5px 0 #d98a2b' : 'none',
+      startHint: allDone ? t.startHintReady : t.startHintLocked,
+      startExam: () => { if (allDone) { this.setState({ phase: 'exam' }); this.pushLog(t.logStart, 'ok'); } },
+      // exam
+      examCode: 'n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i\nprint(total)',
+      showBanner: !!a,
+      bannerIcon: a ? a.icon : '', bannerTitle: a ? a.title : '', bannerSub: a ? a.sub : '',
+      bannerBg: a ? a.bg : '#fff', bannerBorder: a ? a.border : '#d5efef',
+      dismissBanner: () => this.setState({ alert: null }),
+      tileBorder: flagFace ? '#e0442c' : '#0fa3a3',
+      faceChip: a ? a.chip : '✓ ' + t.oneFace,
+      faceChipFg: a ? a.chipFg : '#7ee0a8',
+      monitors, demoBtns, events,
+    };
+  }
+}
+</script>
+</body>
+</html>

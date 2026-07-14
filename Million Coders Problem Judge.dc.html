@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Baloo+Bhaijaan+2:wght@500;600;700;800&amp;family=Nunito:wght@500;600;700;800&amp;family=Cairo:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito','Cairo',sans-serif;background:#f2fbfb;color:#123a3f}
+a{color:#0d8f8f;text-decoration:none}a:hover{color:#0a6f6f}
+@keyframes mc-pop{0%{transform:scale(.97);opacity:0}100%{transform:scale(1);opacity:1}}
+</style>
+</helmet>
+
+<!-- ===== app nav ===== -->
+<header style="position:sticky;top:0;z-index:50;background:rgba(242,251,251,.94);backdrop-filter:blur(8px);border-bottom:2px solid #d5efef">
+  <div style="max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="Million Coders Home.dc.html" style="display:flex;align-items:center;gap:10px;color:#123a3f">
+      <div style="width:38px;height:38px;background:#0fa3a3;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 19px 'Baloo 2','Baloo Bhaijaan 2',cursive;transform:rotate(-6deg);box-shadow:0 3px 0 #0a6f6f">M</div>
+      <div style="display:flex;flex-direction:column">
+        <span style="font:800 19px/1.1 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.brand }}</span>
+        <span style="font:800 9.5px 'Nunito','Cairo',sans-serif;color:#BF5D00;letter-spacing:.08em;text-transform:uppercase">{{ t.byAtast }}</span>
+      </div>
+    </a>
+    <nav style="display:flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px">
+      <a href="Million Coders Dashboard.dc.html" style="padding:8px 16px;border-radius:999px;color:#3b6367">{{ t.navDash }}</a>
+      <a href="Million Coders Training.dc.html" style="padding:8px 16px;border-radius:999px;color:#3b6367">{{ t.navTraining }}</a>
+      <a href="Million Coders Problems.dc.html" style="padding:8px 16px;border-radius:999px;background:#0fa3a3;color:#fff">{{ t.navProblems }}</a>
+      <a href="Million Coders Calendar.dc.html" style="padding:8px 16px;border-radius:999px;color:#3b6367">{{ t.navCalendar }}</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="background:#ffe9d1;color:#BF5D00;border-radius:999px;padding:5px 13px;font:800 13px 'Nunito','Cairo',sans-serif">⚡ 320 XP</span>
+      <button onClick="{{ toggleLang }}" style="border:2px solid #0fa3a3;background:#fff;color:#0d8f8f;border-radius:999px;padding:5px 12px;font:700 13px 'Nunito','Cairo',sans-serif;cursor:pointer">{{ langLabel }}</button>
+      <div style="width:36px;height:36px;border-radius:50%;background:#ffe9d1;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #FFAB4D">🦊</div>
+    </div>
+  </div>
+</header>
+
+<main style="max-width:1240px;margin:0 auto;padding:26px 24px 72px">
+
+  <a href="Million Coders Problems.dc.html" style="font:800 14.5px 'Nunito','Cairo',sans-serif;text-decoration:underline">{{ t.back }}</a>
+
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0 20px">
+    <h1 style="margin:0;font:800 30px 'Baloo 2','Baloo Bhaijaan 2',cursive">💻 {{ t.probTitle }}</h1>
+    <span style="background:#e6f6f6;color:#0a6f6f;border-radius:999px;padding:4px 12px;font:800 12px 'Nunito','Cairo',sans-serif">{{ t.judgeTag }}</span>
+    <span style="font-size:15px;letter-spacing:2px;color:#BF5D00">★★☆</span>
+    <span style="background:#dbe7e8;color:#123a3f;border-radius:999px;padding:4px 12px;font:800 12px 'Nunito','Cairo',sans-serif">Python · {{ t.module2 }}</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:5fr 6fr;gap:22px;align-items:start;animation:mc-pop .25s ease">
+
+    <!-- statement pane -->
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:#fff;border:2.5px solid #d5efef;border-radius:22px;padding:22px">
+        <h2 style="margin:0 0 10px;font:800 18px 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.statementH }}</h2>
+        <p style="margin:0 0 14px;font-size:15px;line-height:1.65;font-weight:600;color:#3b6367">{{ t.statement }}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font:800 12.5px 'Nunito','Cairo',sans-serif;color:#3b6367;text-transform:uppercase;letter-spacing:.06em">{{ t.inputH }}</span>
+            <pre style="margin:0;background:#e6f6f6;border-radius:12px;padding:12px 14px;font:700 14px ui-monospace,monospace;direction:ltr;text-align:left">5</pre>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font:800 12.5px 'Nunito','Cairo',sans-serif;color:#3b6367;text-transform:uppercase;letter-spacing:.06em">{{ t.outputH }}</span>
+            <pre style="margin:0;background:#e6f6f6;border-radius:12px;padding:12px 14px;font:700 14px ui-monospace,monospace;direction:ltr;text-align:left">1 2 3 4 5</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- hints -->
+      <div style="background:#fffbe8;border:2.5px solid #d5efef;border-radius:22px;padding:18px 22px;display:flex;flex-direction:column;gap:10px">
+        <span style="font:800 15px 'Nunito','Cairo',sans-serif">💡 {{ t.hintsH }}</span>
+        <sc-if value="{{ hintShown }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;font-size:14px;line-height:1.6;font-weight:600;color:#3b6367">{{ t.hint1 }}</p>
+        </sc-if>
+        <button onClick="{{ showHint }}" style="align-self:start;border:2px solid #FFAB4D;background:#fff;color:#BF5D00;border-radius:999px;padding:7px 16px;font:800 13px 'Nunito','Cairo',sans-serif;cursor:pointer">{{ hintBtnLabel }}</button>
+      </div>
+
+      <!-- AI coach -->
+      <sc-if value="{{ showCoach }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#e6f6f6;border:2.5px solid #0fa3a3;border-radius:22px;padding:18px 22px;display:flex;gap:12px;animation:mc-pop .25s ease">
+          <span style="font-size:24px;flex:none">🤖</span>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <span style="font:800 14px 'Nunito','Cairo',sans-serif;color:#0a6f6f">{{ t.coachH }}</span>
+            <p style="margin:0;font-size:14px;line-height:1.6;font-weight:600;color:#123a3f">{{ coachLine }}</p>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+    <!-- editor pane -->
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="background:#123a3f;border-radius:22px;overflow:hidden;box-shadow:0 5px 0 #0a2528">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:#0d2c30">
+          <span style="font:800 13px 'Nunito','Cairo',sans-serif;color:#8fd4d4">main.py</span>
+          <span style="font:700 12px 'Nunito','Cairo',sans-serif;color:#5f8f93">Python 3</span>
+        </div>
+        <textarea value="{{ code }}" onChange="{{ setCode }}" spellCheck="false" style="display:block;width:100%;box-sizing:border-box;height:280px;background:transparent;border:none;outline:none;resize:vertical;color:#e8f7f7;padding:16px 18px;font:600 14.5px/1.6 ui-monospace,monospace;direction:ltr;text-align:left"></textarea>
+      </div>
+      <div style="display:flex;gap:12px">
+        <button onClick="{{ run }}" style="flex:1;border:2px solid #0fa3a3;background:#fff;color:#0d8f8f;border-radius:999px;padding:12px;font:800 15px 'Nunito','Cairo',sans-serif;cursor:pointer" style-hover="background:#e6f6f6">▶ {{ t.run }}</button>
+        <button onClick="{{ submit }}" style="flex:1;border:none;background:#FFAB4D;color:#123a3f;border-radius:999px;padding:12px;font:800 15px 'Nunito','Cairo',sans-serif;cursor:pointer;box-shadow:0 4px 0 #d98a2b" style-hover="transform:translateY(2px);box-shadow:0 2px 0 #d98a2b">🚀 {{ t.submit }}</button>
+      </div>
+
+      <!-- verdict -->
+      <sc-if value="{{ showVerdict }}" hint-placeholder-val="{{ false }}">
+        <div style="background:{{ verdictBg }};border:2.5px solid {{ verdictBorder }};border-radius:22px;padding:18px 22px;display:flex;align-items:center;gap:14px;animation:mc-pop .25s ease">
+          <span style="font-size:30px;flex:none">{{ verdictIcon }}</span>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <span style="font:800 17px 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ verdictTitle }}</span>
+            <span style="font-size:13.5px;font-weight:700;color:#3b6367">{{ verdictSub }}</span>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    lang: localStorage.getItem('mc-lang') || 'en',
+    hintShown: false,
+    verdict: null, // null | 'run' | 'wrong' | 'accepted'
+    code: 'n = int(input())\nfor i in range(1, n + 1):\n    print(i, end=" ")',
+    attempts: 0,
+  };
+  applyLang() {
+    document.documentElement.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = this.state.lang;
+  }
+  componentDidMount() { this.applyLang(); }
+  componentDidUpdate() { this.applyLang(); }
+  renderVals() {
+    const ar = this.state.lang === 'ar';
+    const t = ar ? {
+      brand: 'مليون مبرمج', byAtast: 'برنامج من ATAST',
+      navDash: 'لوحتي', navTraining: 'التدريب', navProblems: 'المسائل', navCalendar: 'الرزنامة',
+      back: '→ كل المسائل', probTitle: 'روبوت العدّ', judgeTag: 'حكم آلي', module2: 'الوحدة 2',
+      statementH: 'المطلوب', statement: 'روبوتنا يتعلّم العدّ! اقرأ عددًا صحيحًا n ثم اطبع الأعداد من 1 إلى n في سطر واحد، مفصولة بفراغ.',
+      inputH: 'مثال إدخال', outputH: 'مثال إخراج',
+      hintsH: 'تلميحات', hint1: 'استعمل range(1, n + 1) — تذكّر أن range تتوقف قبل النهاية بواحد!',
+      hintShow: 'أظهر تلميحًا (يكلف 5 XP)', hintNext: 'التلميح ظاهر ✓',
+      coachH: 'المدرب الذكي', run: 'جرّب', submit: 'سلّم الحل',
+      runOk: 'تم التشغيل ✓', runOkSub: 'الإخراج على المثال: "1 2 3 4 5" — يطابق المتوقع. سلّم عندما تكون جاهزًا!',
+      wrong: 'ليس بعد… حاول مجددًا!', wrongSub: 'اختبار 3/5: الإخراج انتهى بفراغ زائد في سطر جديد.',
+      ok: 'مقبول! +20 XP 🎉', okSub: 'نجحت كل الاختبارات الخمسة · أفضل زمن: 0.03 ثا',
+      coachWrong: 'قريب جدًا! لاحظ ماذا يحدث في آخر عدد — هل يطبع برنامجك فراغًا إضافيًا بعده؟ جرّب print بذكاء.',
+      coachOk: 'ممتاز يا يوسف! استعملت الحلقة بشكل صحيح. جاهز لمسألة النجمتين التالية؟',
+    } : {
+      brand: 'Million Coders', byAtast: 'An ATAST program',
+      navDash: 'Dashboard', navTraining: 'Training', navProblems: 'Problems', navCalendar: 'Calendar',
+      back: '← All problems', probTitle: 'The counting robot', judgeTag: 'Code judge', module2: 'Module 2',
+      statementH: 'The task', statement: 'Our robot is learning to count! Read an integer n, then print the numbers from 1 to n on one line, separated by spaces.',
+      inputH: 'Sample input', outputH: 'Sample output',
+      hintsH: 'Hints', hint1: 'Use range(1, n + 1) — remember that range stops one before the end!',
+      hintShow: 'Show a hint (costs 5 XP)', hintNext: 'Hint shown ✓',
+      coachH: 'AI coach', run: 'Run', submit: 'Submit',
+      runOk: 'Run finished ✓', runOkSub: 'Output on the sample: "1 2 3 4 5" — matches the expected output. Submit when ready!',
+      wrong: 'Not yet… try again!', wrongSub: 'Test 3/5: your output ended with an extra space on a new line.',
+      ok: 'Accepted! +20 XP 🎉', okSub: 'All 5 tests passed · best time: 0.03s',
+      coachWrong: 'So close! Look at what happens after the last number — does your program print an extra space? Try being clever with print.',
+      coachOk: 'Great job, Youssef! You used the loop perfectly. Ready for the next two-star problem?',
+    };
+    const v = this.state.verdict;
+    const verdictMap = {
+      run: { icon: '🖥️', title: t.runOk, sub: t.runOkSub, bg: '#fff', border: '#d5efef' },
+      wrong: { icon: '🙈', title: t.wrong, sub: t.wrongSub, bg: '#fff2f0', border: '#e0442c' },
+      accepted: { icon: '🏆', title: t.ok, sub: t.okSub, bg: '#e6f6f6', border: '#0fa3a3' },
+    };
+    const vd = v ? verdictMap[v] : null;
+    return {
+      t,
+      langLabel: ar ? 'ع | EN' : 'EN | ع',
+      toggleLang: () => { const lang = ar ? 'en' : 'ar'; localStorage.setItem('mc-lang', lang); this.setState({ lang }); },
+      hintShown: this.state.hintShown,
+      hintBtnLabel: this.state.hintShown ? t.hintNext : t.hintShow,
+      showHint: () => this.setState({ hintShown: true }),
+      code: this.state.code,
+      setCode: (e) => this.setState({ code: e.target.value }),
+      run: () => this.setState({ verdict: 'run' }),
+      submit: () => {
+        const a = this.state.attempts + 1;
+        this.setState({ attempts: a, verdict: a === 1 ? 'wrong' : 'accepted' });
+      },
+      showVerdict: !!vd,
+      verdictIcon: vd ? vd.icon : '', verdictTitle: vd ? vd.title : '', verdictSub: vd ? vd.sub : '',
+      verdictBg: vd ? vd.bg : '#fff', verdictBorder: vd ? vd.border : '#d5efef',
+      showCoach: v === 'wrong' || v === 'accepted',
+      coachLine: v === 'accepted' ? t.coachOk : t.coachWrong,
+    };
+  }
+}
+</script>
+</body>
+</html>

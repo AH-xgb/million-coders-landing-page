@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Baloo+Bhaijaan+2:wght@500;600;700;800&amp;family=Nunito:wght@500;600;700;800&amp;family=Cairo:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito','Cairo',sans-serif;background:#f2fbfb;color:#123a3f;min-height:100vh}
+a{color:#0d8f8f;text-decoration:none}a:hover{color:#0a6f6f}
+@keyframes mc-pop{0%{transform:scale(.96);opacity:0}100%{transform:scale(1);opacity:1}}
+input::placeholder{color:#9bbcbe}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(900px 500px at 50% -10%,#cdf1f1 0%,#f2fbfb 60%)">
+
+  <header style="padding:18px 28px;display:flex;align-items:center;justify-content:space-between">
+    <a href="Million Coders Home.dc.html" style="display:flex;align-items:center;gap:10px;color:#123a3f">
+      <div style="width:36px;height:36px;background:#0fa3a3;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 18px 'Baloo 2','Baloo Bhaijaan 2',cursive;transform:rotate(-6deg);box-shadow:0 3px 0 #0a6f6f">M</div>
+      <span style="font:800 20px 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.brand }}</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button onClick="{{ toggleLang }}" style="border:2px solid #0fa3a3;background:#fff;color:#0d8f8f;border-radius:999px;padding:6px 14px;font:700 14px 'Nunito','Cairo',sans-serif;cursor:pointer">{{ langLabel }}</button>
+      <a href="Million Coders Home.dc.html" style="font-weight:800;font-size:14px">{{ t.backHome }}</a>
+    </div>
+  </header>
+
+  <main style="flex:1;display:flex;align-items:center;justify-content:center;padding:24px">
+    <div style="width:min(460px,100%);display:flex;flex-direction:column;gap:18px">
+
+      <div style="text-align:center;display:flex;flex-direction:column;gap:6px">
+        <h1 style="margin:0;font:800 34px 'Baloo 2','Baloo Bhaijaan 2',cursive;color:#123a3f">{{ heading }}</h1>
+        <p style="margin:0;font-size:16px;font-weight:600;color:#3b6367">{{ subheading }}</p>
+      </div>
+
+      <!-- ===== step 1: grade picker ===== -->
+      <sc-if value="{{ showPicker }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:12px;animation:mc-pop .25s ease">
+          <sc-for list="{{ gradeOptions }}" as="g" hint-placeholder-count="3">
+            <button onClick="{{ g.pick }}" style="display:flex;align-items:center;gap:16px;background:#fff;border:2.5px solid #d5efef;border-radius:22px;padding:18px 20px;cursor:pointer;text-align:start;font-family:'Nunito','Cairo',sans-serif" style-hover="border-color:#FFAB4D;transform:translateY(-2px);box-shadow:0 6px 0 #ffe9d1;transition:all .15s">
+              <div style="width:52px;height:52px;border-radius:50%;background:{{ g.bg }};display:flex;align-items:center;justify-content:center;font-size:26px;flex:none">{{ g.icon }}</div>
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <span style="font:800 19px 'Baloo 2','Baloo Bhaijaan 2',cursive;color:#123a3f">{{ g.label }}</span>
+                <span style="font-size:13.5px;font-weight:700;color:#3b6367">{{ g.hint }}</span>
+              </div>
+              <span style="margin-inline-start:auto;color:#BF5D00;font-size:22px;font-weight:800">{{ t.arrow }}</span>
+            </button>
+          </sc-for>
+          <div style="text-align:center;font-size:14.5px;font-weight:700;color:#3b6367;margin-top:6px">{{ t.newHere }} <a href="Million Coders Register.dc.html" style="text-decoration:underline;color:#BF5D00">{{ t.createAccount }}</a></div>
+        </div>
+      </sc-if>
+
+      <!-- ===== step 2a: picture code (Gr 1-2) ===== -->
+      <sc-if value="{{ showPictures }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border:2.5px solid #d5efef;border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:16px;animation:mc-pop .25s ease">
+          <label style="display:flex;flex-direction:column;gap:8px;font-weight:800;font-size:15px;color:#123a3f">{{ t.myUsername }}
+            <input placeholder="{{ t.usernamePh1 }}" style="border:2px solid #d5efef;border-radius:14px;padding:13px 16px;font:700 16px 'Nunito','Cairo',sans-serif;color:#123a3f;outline-color:#0fa3a3">
+          </label>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-weight:800;font-size:15px">{{ t.tapPictures }}</span>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+              <sc-for list="{{ pictures }}" as="p" hint-placeholder-count="8">
+                <button onClick="{{ p.tap }}" style="aspect-ratio:1;border:2.5px solid #d5efef;background:#f8fdfd;border-radius:16px;font-size:28px;cursor:pointer" style-hover="border-color:#FFAB4D;transform:scale(1.06);transition:all .12s">{{ p.emoji }}</button>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:6px;justify-content:center;margin-top:2px">
+              <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+                <div style="width:12px;height:12px;border-radius:50%;background:{{ d.fill }};border:2px solid #BF5D00"></div>
+              </sc-for>
+            </div>
+          </div>
+          <button onClick="{{ noop }}" style="background:#0fa3a3;color:#fff;border:none;border-radius:999px;padding:15px;font:800 18px 'Nunito','Cairo',sans-serif;cursor:pointer;box-shadow:0 5px 0 #0a6f6f" style-hover="transform:translateY(2px);box-shadow:0 3px 0 #0a6f6f">{{ t.letsGo }}</button>
+          <button onClick="{{ back }}" style="background:none;border:none;color:#3b6367;font:700 14px 'Nunito','Cairo',sans-serif;cursor:pointer;text-decoration:underline">{{ t.notMyGrade }}</button>
+        </div>
+      </sc-if>
+
+      <!-- ===== step 2b: username + PIN (Gr 3-6) ===== -->
+      <sc-if value="{{ showPin }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border:2.5px solid #d5efef;border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:16px;animation:mc-pop .25s ease">
+          <label style="display:flex;flex-direction:column;gap:8px;font-weight:800;font-size:15px;color:#123a3f">{{ t.username }}
+            <input placeholder="{{ t.usernamePh2 }}" style="border:2px solid #d5efef;border-radius:14px;padding:13px 16px;font:700 16px 'Nunito','Cairo',sans-serif;color:#123a3f;outline-color:#0fa3a3">
+          </label>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-weight:800;font-size:15px">{{ t.secretPin }}</span>
+            <div style="display:flex;gap:10px;justify-content:center" dir="ltr">
+              <input maxLength="1" style="width:52px;height:60px;border:2px solid #d5efef;border-radius:14px;text-align:center;font:800 24px 'Baloo 2',cursive;color:#123a3f;outline-color:#0fa3a3">
+              <input maxLength="1" style="width:52px;height:60px;border:2px solid #d5efef;border-radius:14px;text-align:center;font:800 24px 'Baloo 2',cursive;color:#123a3f;outline-color:#0fa3a3">
+              <input maxLength="1" style="width:52px;height:60px;border:2px solid #d5efef;border-radius:14px;text-align:center;font:800 24px 'Baloo 2',cursive;color:#123a3f;outline-color:#0fa3a3">
+              <input maxLength="1" style="width:52px;height:60px;border:2px solid #d5efef;border-radius:14px;text-align:center;font:800 24px 'Baloo 2',cursive;color:#123a3f;outline-color:#0fa3a3">
+            </div>
+          </div>
+          <button onClick="{{ noop }}" style="background:#0fa3a3;color:#fff;border:none;border-radius:999px;padding:15px;font:800 18px 'Nunito','Cairo',sans-serif;cursor:pointer;box-shadow:0 5px 0 #0a6f6f" style-hover="transform:translateY(2px);box-shadow:0 3px 0 #0a6f6f">{{ t.signInBtn }}</button>
+          <div style="text-align:center;font-size:13.5px;font-weight:700;color:#3b6367">{{ t.forgotPin }} <a href="#" style="text-decoration:underline">{{ t.resetRecovery }}</a></div>
+          <button onClick="{{ back }}" style="background:none;border:none;color:#3b6367;font:700 14px 'Nunito','Cairo',sans-serif;cursor:pointer;text-decoration:underline">{{ t.notMyGrade }}</button>
+        </div>
+      </sc-if>
+
+      <!-- ===== step 2c: email + password (Gr 7-9) ===== -->
+      <sc-if value="{{ showEmail }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border:2.5px solid #d5efef;border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:16px;animation:mc-pop .25s ease">
+          <label style="display:flex;flex-direction:column;gap:8px;font-weight:800;font-size:15px;color:#123a3f">{{ t.email }}
+            <input type="email" placeholder="you@example.com" style="border:2px solid #d5efef;border-radius:14px;padding:13px 16px;font:700 16px 'Nunito','Cairo',sans-serif;color:#123a3f;outline-color:#0fa3a3">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px;font-weight:800;font-size:15px;color:#123a3f">{{ t.password }}
+            <input type="password" placeholder="••••••••" style="border:2px solid #d5efef;border-radius:14px;padding:13px 16px;font:700 16px 'Nunito','Cairo',sans-serif;color:#123a3f;outline-color:#0fa3a3">
+          </label>
+          <button onClick="{{ noop }}" style="background:#0fa3a3;color:#fff;border:none;border-radius:999px;padding:15px;font:800 18px 'Nunito','Cairo',sans-serif;cursor:pointer;box-shadow:0 5px 0 #0a6f6f" style-hover="transform:translateY(2px);box-shadow:0 3px 0 #0a6f6f">{{ t.signInBtn }}</button>
+          <div style="text-align:center;font-size:13.5px;font-weight:700;color:#3b6367"><a href="#" style="text-decoration:underline">{{ t.forgotPassword }}</a> · <a href="Million Coders Register.dc.html" style="text-decoration:underline;color:#BF5D00">{{ t.createAccount }}</a></div>
+          <button onClick="{{ back }}" style="background:none;border:none;color:#3b6367;font:700 14px 'Nunito','Cairo',sans-serif;cursor:pointer;text-decoration:underline">{{ t.notMyGrade }}</button>
+        </div>
+      </sc-if>
+
+    </div>
+  </main>
+
+  <footer style="padding:18px;text-align:center;font-size:13px;font-weight:700;color:#3b6367">{{ t.footerOrg }}</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:800}}">
+class Component extends DCLogic {
+  state = { step: 'picker', taps: 0, lang: localStorage.getItem('mc-lang') || 'en' };
+  applyLang() {
+    document.documentElement.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = this.state.lang;
+  }
+  componentDidMount() { this.applyLang(); }
+  componentDidUpdate() { this.applyLang(); }
+  renderVals() {
+    const s = this.state;
+    const ar = s.lang === 'ar';
+    const go = (step) => () => this.setState({ step, taps: 0 });
+    const t = ar ? {
+      brand: 'مليون مبرمج', backHome: 'الرئيسية →', arrow: '←',
+      newHere: 'جديد هنا؟', createAccount: 'أنشئ حسابًا مجانيًا',
+      myUsername: 'اسم المستخدم', usernamePh1: 'مثال: آية-الخارقة', usernamePh2: 'مثال: نينجا-الكود-7',
+      tapPictures: 'اضغط على صورك السرية الثلاث 🤫', letsGo: 'هيا بنا! 🚀', notMyGrade: 'ليست سنتي →',
+      username: 'اسم المستخدم', secretPin: 'الرمز السري', signInBtn: 'تسجيل الدخول',
+      forgotPin: 'نسيت رمزك؟', resetRecovery: 'استرجعه برمز الاسترداد',
+      email: 'البريد الإلكتروني', password: 'كلمة المرور', forgotPassword: 'نسيت كلمة المرور؟',
+      footerOrg: 'تنظيم ATAST · تونس 🇹🇳',
+    } : {
+      brand: 'Million Coders', backHome: '← Back home', arrow: '→',
+      newHere: 'New here?', createAccount: 'Create a free account',
+      myUsername: 'My username', usernamePh1: 'e.g. super-aya', usernamePh2: 'e.g. code-ninja-7',
+      tapPictures: 'Tap your 3 secret pictures 🤫', letsGo: 'Let\u2019s go! 🚀', notMyGrade: '← Not my grade',
+      username: 'Username', secretPin: 'Secret PIN', signInBtn: 'Sign in',
+      forgotPin: 'Forgot your PIN?', resetRecovery: 'Reset with your recovery code',
+      email: 'Email', password: 'Password', forgotPassword: 'Forgot password?',
+      footerOrg: 'Organized by ATAST · Tunisia 🇹🇳',
+    };
+    const headings = ar ? {
+      picker: ['مستعد للبرمجة؟', 'اختر سنتك الدراسية لتسجيل الدخول'],
+      pictures: ['أهلًا أيها المستكشف الصغير! 🐣', 'سجّل الدخول بصورك السرية'],
+      pin: ['مرحبًا بعودتك أيها المبرمج! 👾', 'اسم المستخدم والرمز السري'],
+      email: ['مرحبًا بعودتك أيها البطل! 🚀', 'سجّل الدخول ببريدك الإلكتروني'],
+    } : {
+      picker: ['Ready to code?', 'Pick your grade to sign in'],
+      pictures: ['Hi, little explorer! 🐣', 'Sign in with your secret pictures'],
+      pin: ['Welcome back, coder! 👾', 'Username and secret PIN'],
+      email: ['Welcome back, champion! 🚀', 'Sign in with your email'],
+    };
+    const picEmojis = ['🐱','🚀','🍕','⚽','🎈','🐸','🌟','🎮'];
+    return {
+      t,
+      langLabel: ar ? 'ع | EN' : 'EN | ع',
+      toggleLang: () => {
+        const lang = ar ? 'en' : 'ar';
+        localStorage.setItem('mc-lang', lang);
+        this.setState({ lang });
+      },
+      heading: headings[s.step][0],
+      subheading: headings[s.step][1],
+      showPicker: s.step === 'picker',
+      showPictures: s.step === 'pictures',
+      showPin: s.step === 'pin',
+      showEmail: s.step === 'email',
+      back: go('picker'),
+      noop: () => {},
+      gradeOptions: [
+        { icon: '🐣', label: ar ? 'السنوات 1–2' : 'Grades 1–2', hint: ar ? 'رمز بالصور — دون كتابة' : 'Picture code — no typing needed', bg: '#ffe9d1', pick: go('pictures') },
+        { icon: '👾', label: ar ? 'السنوات 3–6' : 'Grades 3–6', hint: ar ? 'اسم مستخدم + رمز سري' : 'Username + secret PIN', bg: '#e6f6f6', pick: go('pin') },
+        { icon: '🚀', label: ar ? 'السنوات 7–9' : 'Grades 7–9', hint: ar ? 'بريد إلكتروني + كلمة مرور' : 'Email + password', bg: '#dbe7e8', pick: go('email') },
+      ],
+      pictures: picEmojis.map((emoji) => ({ emoji, tap: () => this.setState(p => ({ taps: Math.min(3, p.taps + 1) })) })),
+      dots: [0, 1, 2].map(i => ({ fill: i < s.taps ? '#BF5D00' : '#fff' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

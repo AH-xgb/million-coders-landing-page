@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f2fbfb;font-family:'Nunito',sans-serif;color:#123a3f}a{color:#0d8f8f}a:hover{color:#0a6f6f}</style>
+</helmet>
+
+<div style="max-width:880px;margin:0 auto;padding:56px 32px 80px;display:flex;flex-direction:column;gap:36px">
+
+  <header style="display:flex;flex-direction:column;gap:8px;border-bottom:3px solid #0fa3a3;padding-bottom:20px">
+    <div style="font:800 12px 'Nunito',sans-serif;color:#BF5D00;letter-spacing:.1em;text-transform:uppercase">Million Coders · An ATAST program</div>
+    <h1 style="margin:0;font:800 40px 'Baloo 2',cursive">Technical Plan — from design to a working platform</h1>
+    <p style="margin:0;font-size:16px;font-weight:600;color:#3b6367">Planning document only — nothing here is implemented yet. Covers content, judging, live sessions, robot visualization, PDFs, calendar, and the qualification model.</p>
+  </header>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2 style="margin:0;font:800 26px 'Baloo 2',cursive;color:#0a6f6f">1 · Architecture overview</h2>
+    <ul style="margin:0;padding-inline-start:22px;font-size:15.5px;line-height:1.7;font-weight:600;color:#265055">
+      <li><b>Frontend:</b> one web app (e.g. Next.js/React), bilingual EN/AR with RTL, per-league theming. Age-tiered auth (picture code / PIN / email).</li>
+      <li><b>Backend:</b> Postgres + an API layer (Supabase or NestJS). Tables: users, leagues, tracks, modules, lessons, problems, submissions, events, badges, progress.</li>
+      <li><b>CMS for content:</b> a headless CMS (Strapi/Directus) so trainers — not developers — author lessons, quizzes, problems and PDFs, each with EN + AR fields.</li>
+      <li><b>Judge service:</b> isolated sandboxed runner, separate from the main API (see §3).</li>
+      <li><b>Object storage + CDN</b> for PDFs and images; a video platform for lessons (see §2).</li>
+    </ul>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2 style="margin:0;font:800 26px 'Baloo 2',cursive;color:#0a6f6f">2 · Course &amp; video content</h2>
+    <ul style="margin:0;padding-inline-start:22px;font-size:15.5px;line-height:1.7;font-weight:600;color:#265055">
+      <li><b>Videos:</b> host on Bunny Stream or Vimeo Pro (clean player, no recommendations — important for kids). YouTube unlisted is a free fallback but shows suggested videos. Track watch-progress events to feed the progress system.</li>
+      <li><b>Structure:</b> League → Track (language) → Module → Lesson. Each lesson = video + PDF + quick-check quiz. A self-test closes each set of modules. All progress-gated.</li>
+      <li><b>PDFs:</b> generated from CMS content so EN/AR stay in sync. Three kinds: (a) lesson companions, (b) <b>parent guides for lower leagues</b> — how to sit with the child, what to expect, answers to "why is Robo stuck?" — and (c) <b>platform usage guides</b>: how to log in with pictures, how to join a live meet, how to submit. Ship the usage guide as the first "Module 0" of every track.</li>
+      <li><b>Problem sources:</b> an internal problem bank authored by ATAST trainers + adapted classics (maze logic, ad-hoc math, string/array staples). Every problem carries league, language, difficulty, module-tag and EN/AR statement. Target ~40–60 problems per league per season, 10× that for practice via generated variants (templates with randomized numbers).</li>
+    </ul>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2 style="margin:0;font:800 26px 'Baloo 2',cursive;color:#0a6f6f">3 · Judging &amp; grading</h2>
+    <ul style="margin:0;padding-inline-start:22px;font-size:15.5px;line-height:1.7;font-weight:600;color:#265055">
+      <li><b>Code judge (Python, C/C++, Python-blocks output):</b> self-hosted <b>Judge0</b> (open source, Docker, sandboxed) — battle-tested and cheap. Hidden test cases with partial scoring per test group.</li>
+      <li><b>Block puzzles (Gr 1–4):</b> graded client-side by simulation result (did Robo reach the star? how many blocks?), then the solution JSON is verified server-side by re-running the same simulator — no trust in the client.</li>
+      <li><b>MCQ / quick checks:</b> trivially auto-graded; randomize option order and draw from question pools.</li>
+      <li><b>Web (HTML/CSS/JS) exercises:</b> auto-check DOM assertions in a headless browser; for open-ended pages, <b>AI judging</b> (Claude with a rubric) produces a score + kid-friendly feedback, flagging low-confidence cases for trainer review.</li>
+      <li><b>AI coach:</b> after a failed submission, an AI hint ("check the empty input!") — never full solutions; rate-limited per problem.</li>
+      <li><b>Anti-cheat (for anything that counts):</b> randomized test data per user, submission similarity checks (MOSS-style), time-boxed windows, and IP/session sanity checks.</li>
+    </ul>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2 style="margin:0;font:800 26px 'Baloo 2',cursive;color:#0a6f6f">4 · Robot visualization (block puzzles)</h2>
+    <ul style="margin:0;padding-inline-start:22px;font-size:15.5px;line-height:1.7;font-weight:600;color:#265055">
+      <li>Use <b>Google Blockly</b> for the block editor (free, embeddable, Arabic support) with a custom minimal block set per league.</li>
+      <li>The maze/robot renderer is a small custom canvas layer (grid, robot sprite, star, step-by-step animation). Keeping it in-house means one visual language with the brand and full RTL/voice-over control.</li>
+      <li><b>Python-blocks / low-level Python:</b> Blockly's Python generator shows the equivalent Python code live next to the blocks — the bridge from Creators to Champions.</li>
+      <li><b>Arduino sims:</b> embed <b>Wokwi</b> (free tier) for middle school; lower leagues get circuit-picture quizzes instead of a real sim.</li>
+    </ul>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2 style="margin:0;font:800 26px 'Baloo 2',cursive;color:#0a6f6f">5 · Live meetings</h2>
+    <ul style="margin:0;padding-inline-start:22px;font-size:15.5px;line-height:1.7;font-weight:600;color:#265055">
+      <li><b>Gr 7–9 (Champions):</b> Google Meet is fine — link on the calendar, attendance tracked by a check-in click. Interactive Q&amp;A works at this age.</li>
+      <li><b>Gr 1–6:</b> avoid open video rooms (camera/mic exposure, chaos of 200 kids unmuting). Better: a <b>one-way live stream</b> (YouTube Live unlisted or Meet broadcast mode) embedded in the site with a moderated question box. Kids watch inside the platform; only trainers appear on camera.</li>
+      <li>Regional kickoffs = the same model, one event per region on the calendar, each with its own stream/room link.</li>
+      <li>Every live session is recorded and attached to the track as a lesson afterwards.</li>
+    </ul>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2 style="margin:0;font:800 26px 'Baloo 2',cursive;color:#0a6f6f">6 · Calendar</h2>
+    <ul style="margin:0;padding-inline-start:22px;font-size:15.5px;line-height:1.7;font-weight:600;color:#265055">
+      <li>One events table drives the in-app calendar page: live meets (league/region-filtered), quiz &amp; self-test windows, selection rounds, finals.</li>
+      <li>Per-user filtered <b>ICS feed</b> + "Add to Google Calendar" per event; email/in-app reminders 24h and 1h before.</li>
+    </ul>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2 style="margin:0;font:800 26px 'Baloo 2',cursive;color:#0a6f6f">7 · Qualification model — the honest comparison</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="background:#fff;border:2px solid #d5efef;border-radius:18px;padding:20px">
+        <h3 style="margin:0 0 8px;font:800 18px 'Baloo 2',cursive">A · Leaderboard top-X</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.65;font-weight:600;color:#265055"><b>+</b> rewards consistency all season; keeps kids engaged weekly; no single scary day.<br><b>−</b> grindable (quantity over skill), easier to cheat at home, penalizes late joiners, and parents "helping" is invisible.</p>
+      </div>
+      <div style="background:#fff;border:2px solid #d5efef;border-radius:18px;padding:20px">
+        <h3 style="margin:0 0 8px;font:800 18px 'Baloo 2',cursive">B · Olympiad qualifier rounds</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.65;font-weight:600;color:#265055"><b>+</b> fair snapshot, same problems same window, proctorable, matches the finals format.<br><b>−</b> one bad day eliminates a good coder; stressful for 7-year-olds; needs serious anti-cheat for the online round.</p>
+      </div>
+    </div>
+    <div style="background:#ffe9d1;border:2px solid #FFAB4D;border-radius:18px;padding:20px">
+      <h3 style="margin:0 0 8px;font:800 18px 'Baloo 2',cursive;color:#7a4200">Recommended: hybrid funnel</h3>
+      <p style="margin:0;font-size:15px;line-height:1.7;font-weight:700;color:#7a4200">1) <b>Eligibility gate</b> — finish the track's core modules + a minimum practice score (keeps training meaningful, filters no-shows). 2) <b>Online qualifier round</b> per league — olympiad style, time-boxed, randomized variants; leaderboard points act as tie-breaker, not selector. 3) <b>Regional/national finals</b> onsite (or supervised centers) where cheating is impossible. For Gr 1–2, soften round 2 into a "challenge week" they complete at their own pace.</p>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2 style="margin:0;font:800 26px 'Baloo 2',cursive;color:#0a6f6f">8 · Rollout phases</h2>
+    <ol style="margin:0;padding-inline-start:22px;font-size:15.5px;line-height:1.7;font-weight:600;color:#265055">
+      <li><b>MVP (8–10 wks):</b> auth tiers, CMS, video lessons, MCQ quizzes, progress, calendar, one league end-to-end (Creators).</li>
+      <li><b>Judge (4–6 wks):</b> Judge0 + Python problems, submissions, practice leaderboard.</li>
+      <li><b>Young leagues (4–6 wks):</b> Blockly + robot canvas, picture-code auth, parent-guide PDFs.</li>
+      <li><b>Competition (4 wks):</b> qualifier-round mode, anti-cheat, proctoring dashboards, finals ops.</li>
+      <li><b>Polish:</b> AI coach, Wokwi embeds, badges/streaks, regional streams.</li>
+    </ol>
+  </section>
+
+  <footer style="border-top:2px solid #d5efef;padding-top:16px;font-size:13px;font-weight:700;color:#3b6367">Million Coders · An ATAST program · Planning document — not yet implemented</footer>
+</div>
+</x-dc>
+</body>
+</html>

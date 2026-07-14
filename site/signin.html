@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Million Coders</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/mc.css">
+</head>
+<body>
+<div class="auth-wrap" style="background:radial-gradient(900px 500px at 50% -10%,#cdf1f1 0%,#f2fbfb 60%)">
+  <header class="auth-hdr">
+    <a href="index.html" class="mc-logo"><div class="mc-logo-tile" style="width:36px;height:36px;font-size:18px">M</div><span class="mc-logo-name" style="font-size:20px" id="brand"></span></a>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="lang-btn" onclick="MC.toggleLang()" id="langBtn"></button>
+      <a href="index.html" style="font-weight:800;font-size:14px" id="backHome"></a>
+    </div>
+  </header>
+  <main class="auth-main">
+    <div style="width:min(460px,100%);display:flex;flex-direction:column;gap:18px">
+      <div style="text-align:center;display:flex;flex-direction:column;gap:6px">
+        <h1 style="margin:0;font:800 34px var(--display)" id="heading"></h1>
+        <p style="margin:0;font-size:16px;font-weight:600;color:var(--muted)" id="subheading"></p>
+      </div>
+      <div id="stepBox"></div>
+    </div>
+  </main>
+  <footer class="auth-foot" id="foot"></footer>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var ar = MC.ar;
+  var t = ar ? {
+    backHome: 'الرئيسية →', arrow: '←', newHere: 'جديد هنا؟', createAccount: 'أنشئ حسابًا مجانيًا',
+    myUsername: 'اسم المستخدم', usernamePh1: 'مثال: آية-الخارقة', usernamePh2: 'مثال: نينجا-الكود-7',
+    tapPictures: 'اضغط على صورك السرية الثلاث 🤫', letsGo: 'هيا بنا! 🚀', notMyGrade: 'ليست سنتي →',
+    username: 'اسم المستخدم', secretPin: 'الرمز السري', signInBtn: 'تسجيل الدخول',
+    email: 'البريد الإلكتروني', password: 'كلمة المرور',
+    errNoUser: 'لم نجد هذا الحساب — تأكد من المعطيات أو أنشئ حسابًا جديدًا.',
+    errWrongSecret: 'المعطيات غير صحيحة. حاول مجددًا!',
+    headings: {
+      picker: ['مستعد للبرمجة؟', 'اختر سنتك الدراسية لتسجيل الدخول'],
+      pictures: ['أهلًا أيها المستكشف الصغير! 🐣', 'سجّل الدخول بصورك السرية'],
+      pin: ['مرحبًا بعودتك أيها المبرمج! 👾', 'اسم المستخدم والرمز السري'],
+      email: ['مرحبًا بعودتك أيها البطل! 🚀', 'سجّل الدخول ببريدك الإلكتروني']
+    },
+    grades: [
+      ['🐣', 'السنوات 1–2', 'رمز بالصور — دون كتابة', '#ffe9d1', 'pictures'],
+      ['👾', 'السنوات 3–6', 'اسم مستخدم + رمز سري', '#e6f6f6', 'pin'],
+      ['🚀', 'السنوات 7–9', 'بريد إلكتروني + كلمة مرور', '#dbe7e8', 'email']
+    ]
+  } : {
+    backHome: '← Back home', arrow: '→', newHere: 'New here?', createAccount: 'Create a free account',
+    myUsername: 'My username', usernamePh1: 'e.g. super-aya', usernamePh2: 'e.g. code-ninja-7',
+    tapPictures: 'Tap your 3 secret pictures 🤫', letsGo: 'Let’s go! 🚀', notMyGrade: '← Not my grade',
+    username: 'Username', secretPin: 'Secret PIN', signInBtn: 'Sign in',
+    email: 'Email', password: 'Password',
+    errNoUser: 'We couldn’t find that account — check the details or create a new one.',
+    errWrongSecret: 'Those details don’t match. Try again!',
+    headings: {
+      picker: ['Ready to code?', 'Pick your grade to sign in'],
+      pictures: ['Hi, little explorer! 🐣', 'Sign in with your secret pictures'],
+      pin: ['Welcome back, coder! 👾', 'Username and secret PIN'],
+      email: ['Welcome back, champion! 🚀', 'Sign in with your email']
+    },
+    grades: [
+      ['🐣', 'Grades 1–2', 'Picture code — no typing needed', '#ffe9d1', 'pictures'],
+      ['👾', 'Grades 3–6', 'Username + secret PIN', '#e6f6f6', 'pin'],
+      ['🚀', 'Grades 7–9', 'Email + password', '#dbe7e8', 'email']
+    ]
+  };
+  var PICS = ['🐱', '🚀', '🍕', '⚽', '🎈', '🐸', '🌟', '🎮'];
+  var step = 'picker';
+  var picks = [];
+
+  document.getElementById('brand').textContent = MC.tr(MC.T.brand);
+  document.getElementById('langBtn').textContent = ar ? 'ع | EN' : 'EN | ع';
+  document.getElementById('backHome').textContent = t.backHome;
+  document.getElementById('foot').textContent = MC.tr(MC.T.footerOrg);
+
+  function err(msg) {
+    var box = document.getElementById('err');
+    box.textContent = msg; box.style.display = 'block';
+  }
+  function finish(account) {
+    MC.signIn(account);
+    MC.touchActivity();
+    location.href = 'dashboard.html';
+  }
+
+  window.pickGrade = function (s) { step = s; picks = []; render(); };
+  window.backToPicker = function () { step = 'picker'; render(); };
+
+  window.tapPic = function (i) {
+    var e = PICS[i];
+    var at = picks.indexOf(e);
+    if (at >= 0) picks.splice(at, 1);
+    else if (picks.length < 3) picks.push(e);
+    render();
+  };
+  window.doPictures = function () {
+    var u = document.getElementById('inpUser').value.trim();
+    var acc = MC.findAccount(function (a) { return a.tier === 'young' && a.username === u; });
+    if (!acc) return err(t.errNoUser);
+    var ok = acc.pics.length === picks.length && acc.pics.every(function (p) { return picks.indexOf(p) >= 0; });
+    if (!ok) return err(t.errWrongSecret);
+    finish(acc);
+  };
+  window.doPin = function () {
+    var u = document.getElementById('inpUser').value.trim();
+    var pin = ['p0', 'p1', 'p2', 'p3'].map(function (id) { return document.getElementById(id).value; }).join('');
+    var acc = MC.findAccount(function (a) { return a.tier === 'mid' && a.username === u; });
+    if (!acc) return err(t.errNoUser);
+    if (acc.pin !== pin) return err(t.errWrongSecret);
+    finish(acc);
+  };
+  window.doEmail = function () {
+    var e = document.getElementById('inpEmail').value.trim().toLowerCase();
+    var pw = document.getElementById('inpPw').value;
+    var acc = MC.findAccount(function (a) { return a.tier === 'older' && a.email === e; });
+    if (!acc) return err(t.errNoUser);
+    if (acc.password !== pw) return err(t.errWrongSecret);
+    finish(acc);
+  };
+  window.pinKey = function (el, i) {
+    if (el.value.length === 1 && i < 3) document.getElementById('p' + (i + 1)).focus();
+  };
+
+  function pinBoxes() {
+    return '<div style="display:flex;gap:10px;justify-content:center" dir="ltr">' +
+      [0, 1, 2, 3].map(function (i) {
+        return '<input id="p' + i + '" maxlength="1" inputmode="numeric" class="pin-box" oninput="pinKey(this,' + i + ')">';
+      }).join('') + '</div>';
+  }
+
+  function render() {
+    // preserve typed values across re-renders (e.g. tapping pictures re-draws the form)
+    var keep = {};
+    ['inpUser', 'inpEmail', 'inpPw', 'p0', 'p1', 'p2', 'p3'].forEach(function (id) {
+      var el = document.getElementById(id); if (el) keep[id] = el.value;
+    });
+    var h = t.headings[step];
+    document.getElementById('heading').textContent = h[0];
+    document.getElementById('subheading').textContent = h[1];
+    var box = document.getElementById('stepBox');
+    var back = '<button class="btn-ghost" onclick="backToPicker()">' + t.notMyGrade + '</button>';
+    var errBox = '<div id="err" class="form-err" style="display:none"></div>';
+
+    if (step === 'picker') {
+      box.innerHTML = '<div class="pop" style="display:flex;flex-direction:column;gap:12px">' +
+        t.grades.map(function (g) {
+          return '<button class="grade-opt" onclick="pickGrade(\'' + g[4] + '\')">' +
+            '<div style="width:52px;height:52px;border-radius:50%;background:' + g[3] + ';display:flex;align-items:center;justify-content:center;font-size:26px;flex:none">' + g[0] + '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:2px"><span style="font:800 19px var(--display)">' + g[1] + '</span><span style="font-size:13.5px;font-weight:700;color:var(--muted)">' + g[2] + '</span></div>' +
+            '<span style="margin-inline-start:auto;color:#BF5D00;font-size:22px;font-weight:800">' + t.arrow + '</span></button>';
+        }).join('') +
+        '<div style="text-align:center;font-size:14.5px;font-weight:700;color:var(--muted);margin-top:6px">' + t.newHere + ' <a href="register.html" style="text-decoration:underline;color:#BF5D00">' + t.createAccount + '</a></div></div>';
+    } else if (step === 'pictures') {
+      box.innerHTML = '<div class="auth-card pop">' +
+        '<label class="field">' + t.myUsername + '<input id="inpUser" class="mc-input" placeholder="' + t.usernamePh1 + '"></label>' +
+        '<div style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:800;font-size:15px">' + t.tapPictures + '</span>' +
+        '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">' +
+        PICS.map(function (e, i) {
+          return '<button class="pic-btn' + (picks.indexOf(e) >= 0 ? ' on' : '') + '" onclick="tapPic(' + i + ')">' + e + '</button>';
+        }).join('') + '</div>' +
+        '<div style="display:flex;gap:6px;justify-content:center;margin-top:2px">' +
+        [0, 1, 2].map(function (i) {
+          return '<div style="width:12px;height:12px;border-radius:50%;border:2px solid #BF5D00;background:' + (i < picks.length ? '#BF5D00' : '#fff') + '"></div>';
+        }).join('') + '</div></div>' + errBox +
+        '<button class="btn btn-teal" style="padding:15px;font-size:18px;box-shadow:0 5px 0 var(--teal-dark)" onclick="doPictures()">' + t.letsGo + '</button>' + back + '</div>';
+    } else if (step === 'pin') {
+      box.innerHTML = '<div class="auth-card pop">' +
+        '<label class="field">' + t.username + '<input id="inpUser" class="mc-input" placeholder="' + t.usernamePh2 + '"></label>' +
+        '<div style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:800;font-size:15px">' + t.secretPin + '</span>' + pinBoxes() + '</div>' + errBox +
+        '<button class="btn btn-teal" style="padding:15px;font-size:18px;box-shadow:0 5px 0 var(--teal-dark)" onclick="doPin()">' + t.signInBtn + '</button>' + back + '</div>';
+    } else {
+      box.innerHTML = '<div class="auth-card pop">' +
+        '<label class="field">' + t.email + '<input id="inpEmail" type="email" class="mc-input" placeholder="you@example.com"></label>' +
+        '<label class="field">' + t.password + '<input id="inpPw" type="password" class="mc-input" placeholder="••••••••"></label>' + errBox +
+        '<button class="btn btn-teal" style="padding:15px;font-size:18px;box-shadow:0 5px 0 var(--teal-dark)" onclick="doEmail()">' + t.signInBtn + '</button>' +
+        '<div style="text-align:center;font-size:13.5px;font-weight:700;color:var(--muted)"><a href="register.html" style="text-decoration:underline;color:#BF5D00">' + t.createAccount + '</a></div>' + back + '</div>';
+    }
+    Object.keys(keep).forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.value = keep[id];
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

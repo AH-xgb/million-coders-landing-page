@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Million Coders</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/mc.css">
+<style>.dash-cols{display:grid;grid-template-columns:7fr 5fr;gap:20px;align-items:start}
+@media (max-width:900px){.dash-cols{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header class="mc-hdr" id="hdr"></header>
+<main class="page pop" id="main"></main>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/data.js"></script>
+<script>
+(function () {
+  var user = MC.requireAuth();
+  MC.touchActivity();
+  document.getElementById('hdr').innerHTML = MC.appHeader('dashboard');
+
+  var ar = MC.ar, tr = MC.tr;
+  var league = MC.leagueOf(user.grade);
+  var p = MC.progress();
+  var firstName = user.name.split(' ')[0];
+
+  var t = ar ? {
+    hello: 'أهلًا ' + firstName + '! 👋',
+    sub: 'أنت على الطريق الصحيح — واصل حتى جولة الاختيار!',
+    xp: 'XP', streakL: 'أيام متتالية', solvedL: 'مسألة محلولة', badgesL: 'شارات',
+    liveTitle: 'لقاء مباشر — السبت 18:00', liveSub: 'حسب فئتك وجهتك · التفاصيل في الرزنامة', liveCta: 'التفاصيل',
+    continueH: 'واصل من حيث توقفت', continueCta: 'واصل', startCta: 'ابدأ',
+    allDone: 'أكملت كل الدروس المتاحة! 🎉 جرّب المسائل.',
+    selfTestTitle: 'الاختبار الذاتي · الوحدات 1–3', selfTestSubLocked: 'يُفتح بعد إكمال الوحدتين 1 و2',
+    selfTestSubOpen: '45 دقيقة · يحسب في تأهلك', selfTestCta: 'المسائل',
+    badgesH: 'شاراتي', countdownH: 'جولة الاختيار الوطنية', countdownTitle: 'التصفية عبر الإنترنت',
+    countdownSub: 'أكمل التدريب والاختبار الذاتي قبل هذا الموعد لتضمن مشاركتك.',
+    d: 'يوم', h: 'ساعة', m: 'دق', checklistH: 'شروط التأهل', selfTestItem: 'الاختبار الذاتي · الوحدات 1–3'
+  } : {
+    hello: 'Hi ' + firstName + '! 👋',
+    sub: 'You’re on track — keep going until the selection round!',
+    xp: 'XP', streakL: 'day streak', solvedL: 'problems solved', badgesL: 'badges',
+    liveTitle: 'LIVE meeting — Sat 18:00', liveSub: 'By league & region · details on the calendar', liveCta: 'Details',
+    continueH: 'Continue where you left off', continueCta: 'Continue', startCta: 'Start',
+    allDone: 'You finished every available lesson! 🎉 Try the problems.',
+    selfTestTitle: 'Self-test · Modules 1–3', selfTestSubLocked: 'Unlocks after finishing Modules 1 & 2',
+    selfTestSubOpen: '45 min · counts toward qualification', selfTestCta: 'Problems',
+    badgesH: 'My badges', countdownH: 'National selection round', countdownTitle: 'Online qualifier',
+    countdownSub: 'Finish your training and self-test before this date to secure your spot.',
+    d: 'days', h: 'hrs', m: 'min', checklistH: 'Qualification checklist', selfTestItem: 'Self-test · Modules 1–3'
+  };
+
+  var track = MC_HELP.findTrack('py1');
+  var all = MC_HELP.allLessons(track);
+  var next = all.find(function (x) { return !MC.isLessonDone(x.lesson.id); });
+  var pct = MC_HELP.trackPct(track);
+  var solvedCount = Object.keys(MC.solved()).length;
+  var earned = MC_DATA.badges.filter(function (b) { return b.test(p); });
+
+  var stats = [
+    ['⚡', MC.xp(), t.xp], ['🔥', MC.streak(), t.streakL],
+    ['✅', solvedCount, t.solvedL], ['🎖️', earned.length, t.badgesL]
+  ];
+
+  // countdown to qualifier (Aug 8, 2026 10:00)
+  var qual = new Date('2026-08-08T10:00:00');
+  var ms = Math.max(0, qual - new Date());
+  var cd = [
+    [String(Math.floor(ms / 864e5)), t.d],
+    [('0' + Math.floor(ms % 864e5 / 36e5)).slice(-2), t.h],
+    [('0' + Math.floor(ms % 36e5 / 6e4)).slice(-2), t.m]
+  ];
+
+  var m1done = MC_HELP.moduleDone(track.modules[0]);
+  var m2done = MC_HELP.moduleDone(track.modules[1]);
+  var selfTestOpen = m1done && m2done;
+
+  var checklist = [
+    ['✅', ar ? 'التسجيل في المنصة' : 'Platform registration', '100%', 'var(--ink)'],
+    [pct >= 100 ? '✅' : pct > 0 ? '🟠' : '⬜', tr(track.name), pct + '%', 'var(--ink)'],
+    [selfTestOpen ? '🟠' : '⬜', t.selfTestItem, '—', selfTestOpen ? 'var(--ink)' : 'var(--faint)']
+  ];
+
+  var continueCard;
+  if (next) {
+    continueCard =
+      '<div style="display:flex;align-items:center;gap:16px">' +
+      '<span style="font-size:34px;flex:none">🐍</span>' +
+      '<div style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0">' +
+      '<span style="font:800 19px var(--display)">' + tr(track.name) + ' · ' + tr(next.mod.title) + '</span>' +
+      '<span style="font-size:13.5px;font-weight:700;color:var(--muted)">' + tr(next.lesson.title) + '</span>' +
+      '<div class="progress-bar" style="margin-top:4px"><div style="width:' + pct + '%"></div></div></div>' +
+      '<a href="lesson.html?id=' + next.lesson.id + '" class="btn btn-orange" style="padding:11px 24px;flex:none">▶ ' + (pct > 0 ? t.continueCta : t.startCta) + '</a></div>';
+  } else {
+    continueCard = '<div style="font-weight:700;color:var(--muted)">' + t.allDone + ' <a href="problems.html" style="text-decoration:underline;color:#BF5D00">' + tr(MC.T.navProblems) + ' →</a></div>';
+  }
+
+  document.getElementById('main').innerHTML =
+    '<div class="title-row"><h1 class="page-title">' + t.hello + '</h1>' +
+    '<span class="league-chip">' + league.icon + ' ' + tr(league.name) + '</span></div>' +
+    '<p class="page-sub" style="margin-bottom:26px">' + t.sub + '</p>' +
+
+    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px" class="grid-4">' +
+    stats.map(function (s) {
+      return '<div class="card" style="border-radius:20px;padding:16px 20px;display:flex;align-items:center;gap:14px">' +
+        '<span style="font-size:28px;flex:none">' + s[0] + '</span>' +
+        '<div style="display:flex;flex-direction:column"><span style="font:800 22px var(--display);color:var(--teal-dark)">' + s[1] + '</span>' +
+        '<span style="font-size:12.5px;font-weight:800;color:var(--muted)">' + s[2] + '</span></div></div>';
+    }).join('') + '</div>' +
+
+    '<div class="dash-cols">' +
+    '<div style="display:flex;flex-direction:column;gap:18px">' +
+
+      '<div class="banner" style="margin-bottom:0"><span class="live-dot"></span>' +
+      '<div style="flex:1;display:flex;flex-direction:column"><span style="font:800 16px var(--body)">' + t.liveTitle + '</span>' +
+      '<span style="font-size:13.5px;font-weight:700;color:var(--muted)">' + t.liveSub + '</span></div>' +
+      '<a href="calendar.html" class="btn btn-teal" style="padding:10px 22px;font-size:14.5px;flex:none">' + t.liveCta + '</a></div>' +
+
+      '<div class="card" style="display:flex;flex-direction:column;gap:12px">' +
+      '<span style="font:800 13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em">' + t.continueH + '</span>' +
+      continueCard + '</div>' +
+
+      '<div class="card" style="background:var(--yellow-tint);display:flex;align-items:center;gap:16px;padding:18px 22px">' +
+      '<span style="font-size:28px;flex:none">🧪</span>' +
+      '<div style="flex:1;display:flex;flex-direction:column"><span style="font:800 16px var(--body)">' + t.selfTestTitle + (selfTestOpen ? ' 🔓' : ' 🔒') + '</span>' +
+      '<span style="font-size:13.5px;font-weight:700;color:var(--muted)">' + (selfTestOpen ? t.selfTestSubOpen : t.selfTestSubLocked) + '</span></div>' +
+      (selfTestOpen ? '<a href="problems.html" class="btn btn-outline" style="flex:none">' + t.selfTestCta + '</a>' : '') + '</div>' +
+
+      '<div class="card"><span style="font:800 13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:14px">' + t.badgesH + '</span>' +
+      '<div style="display:flex;gap:14px;flex-wrap:wrap">' +
+      MC_DATA.badges.map(function (b, i) {
+        var on = b.test(p);
+        var bg = on ? (i % 2 ? '#ffe9d1' : '#e6f6f6') : '#eee';
+        var bd = on ? (i % 2 ? '#FFAB4D' : '#0fa3a3') : 'var(--border)';
+        var rot = on ? ((i % 2 ? 1 : -1) * (3 + i % 3)) + 'deg' : '0deg';
+        return '<div title="' + tr(b.name) + '" style="display:flex;flex-direction:column;align-items:center;gap:6px;width:86px;opacity:' + (on ? '1' : '.45') + '">' +
+          '<div style="width:58px;height:58px;border-radius:50%;background:' + bg + ';border:2.5px solid ' + bd + ';display:flex;align-items:center;justify-content:center;font-size:26px;transform:rotate(' + rot + ')">' + b.icon + '</div>' +
+          '<span style="font-size:11.5px;font-weight:800;color:var(--muted);text-align:center">' + tr(b.name) + '</span></div>';
+      }).join('') + '</div></div>' +
+    '</div>' +
+
+    '<div style="display:flex;flex-direction:column;gap:18px">' +
+      '<div style="background:var(--dark);border-radius:24px;padding:24px;color:var(--dark-fg);box-shadow:0 5px 0 var(--dark-shadow)">' +
+      '<span style="font:800 13px var(--body);color:var(--dark-muted);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:8px">🏁 ' + t.countdownH + '</span>' +
+      '<span style="font:800 22px var(--display);color:var(--dark-fg);display:block;margin-bottom:14px">' + t.countdownTitle + '</span>' +
+      '<div style="display:flex;gap:10px;direction:ltr;justify-content:center">' +
+      cd.map(function (c) {
+        return '<div style="background:var(--dark2);border-radius:14px;padding:10px 0;width:74px;display:flex;flex-direction:column;align-items:center;gap:2px">' +
+          '<span style="font:800 26px var(--display);color:var(--orange)">' + c[0] + '</span>' +
+          '<span style="font-size:11px;font-weight:800;color:var(--dark-muted)">' + c[1] + '</span></div>';
+      }).join('') + '</div>' +
+      '<p style="margin:14px 0 0;font-size:13px;line-height:1.6;font-weight:600;color:var(--dark-muted);text-align:center">' + t.countdownSub + '</p></div>' +
+
+      '<div class="card"><span style="font:800 13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:14px">' + t.checklistH + '</span>' +
+      '<div style="display:flex;flex-direction:column;gap:10px">' +
+      checklist.map(function (c) {
+        return '<div style="display:flex;align-items:center;gap:10px"><span style="font-size:17px;flex:none">' + c[0] + '</span>' +
+          '<span style="flex:1;font-size:14px;font-weight:700;color:' + c[3] + '">' + c[1] + '</span>' +
+          '<span style="font:800 12px var(--body);color:var(--teal-dark)">' + c[2] + '</span></div>';
+      }).join('') + '</div></div>' +
+    '</div></div>';
+})();
+</script>
+</body>
+</html>

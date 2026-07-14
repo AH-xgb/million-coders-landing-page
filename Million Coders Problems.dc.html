@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Baloo+Bhaijaan+2:wght@500;600;700;800&amp;family=Nunito:wght@500;600;700;800&amp;family=Cairo:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito','Cairo',sans-serif;background:#f2fbfb;color:#123a3f}
+a{color:#0d8f8f;text-decoration:none}a:hover{color:#0a6f6f}
+@keyframes mc-pop{0%{transform:scale(.97);opacity:0}100%{transform:scale(1);opacity:1}}
+</style>
+</helmet>
+
+<!-- ===== app nav ===== -->
+<header style="position:sticky;top:0;z-index:50;background:rgba(242,251,251,.94);backdrop-filter:blur(8px);border-bottom:2px solid #d5efef">
+  <div style="max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="Million Coders Home.dc.html" style="display:flex;align-items:center;gap:10px;color:#123a3f">
+      <div style="width:38px;height:38px;background:#0fa3a3;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 19px 'Baloo 2','Baloo Bhaijaan 2',cursive;transform:rotate(-6deg);box-shadow:0 3px 0 #0a6f6f">M</div>
+      <div style="display:flex;flex-direction:column">
+        <span style="font:800 19px/1.1 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.brand }}</span>
+        <span style="font:800 9.5px 'Nunito','Cairo',sans-serif;color:#BF5D00;letter-spacing:.08em;text-transform:uppercase">{{ t.byAtast }}</span>
+      </div>
+    </a>
+    <nav style="display:flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px">
+      <a href="Million Coders Dashboard.dc.html" style="padding:8px 16px;border-radius:999px;color:#3b6367">{{ t.navDash }}</a>
+      <a href="Million Coders Training.dc.html" style="padding:8px 16px;border-radius:999px;color:#3b6367">{{ t.navTraining }}</a>
+      <a href="Million Coders Problems.dc.html" style="padding:8px 16px;border-radius:999px;background:#0fa3a3;color:#fff">{{ t.navProblems }}</a>
+      <a href="Million Coders Calendar.dc.html" style="padding:8px 16px;border-radius:999px;color:#3b6367">{{ t.navCalendar }}</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="background:#ffe9d1;color:#BF5D00;border-radius:999px;padding:5px 13px;font:800 13px 'Nunito','Cairo',sans-serif">⚡ 320 XP</span>
+      <button onClick="{{ toggleLang }}" style="border:2px solid #0fa3a3;background:#fff;color:#0d8f8f;border-radius:999px;padding:5px 12px;font:700 13px 'Nunito','Cairo',sans-serif;cursor:pointer">{{ langLabel }}</button>
+      <div style="width:36px;height:36px;border-radius:50%;background:#ffe9d1;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #FFAB4D">🦊</div>
+    </div>
+  </div>
+</header>
+
+<main style="max-width:1120px;margin:0 auto;padding:32px 24px 72px">
+
+  <!-- self-test banner -->
+  <div style="background:#fffbe8;border:2.5px solid #FFAB4D;border-radius:20px;padding:16px 22px;display:flex;align-items:center;gap:16px;margin-bottom:28px">
+    <span style="font-size:26px;flex:none">🧪</span>
+    <div style="flex:1;display:flex;flex-direction:column">
+      <span style="font:800 16px 'Nunito','Cairo',sans-serif">{{ t.selfTestTitle }}</span>
+      <span style="font-size:13.5px;font-weight:700;color:#3b6367">{{ t.selfTestSub }}</span>
+    </div>
+    <a href="Million Coders Training.dc.html" style="background:#FFAB4D;color:#123a3f;border-radius:999px;padding:10px 22px;font:800 14.5px 'Nunito','Cairo',sans-serif;box-shadow:0 4px 0 #d98a2b" style-hover="transform:translateY(2px);box-shadow:0 2px 0 #d98a2b;color:#123a3f">{{ t.selfTestCta }}</a>
+  </div>
+
+  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px">
+    <h1 style="margin:0;font:800 34px 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.title }}</h1>
+    <span style="background:#dbe7e8;color:#123a3f;border-radius:999px;padding:6px 16px;font:800 13.5px 'Nunito','Cairo',sans-serif">🚀 {{ t.myLeague }}</span>
+  </div>
+  <p style="margin:0 0 22px;font-size:16px;font-weight:600;color:#3b6367;max-width:640px">{{ t.sub }}</p>
+
+  <!-- filters -->
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:26px">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span style="font:800 13px 'Nunito','Cairo',sans-serif;color:#3b6367;min-width:80px">{{ t.langFilter }}</span>
+      <sc-for list="{{ langChips }}" as="c" hint-placeholder-count="4">
+        <button onClick="{{ c.pick }}" style="border:2px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};border-radius:999px;padding:7px 16px;font:800 13.5px 'Nunito','Cairo',sans-serif;cursor:pointer">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span style="font:800 13px 'Nunito','Cairo',sans-serif;color:#3b6367;min-width:80px">{{ t.diffFilter }}</span>
+      <sc-for list="{{ diffChips }}" as="c" hint-placeholder-count="4">
+        <button onClick="{{ c.pick }}" style="border:2px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};border-radius:999px;padding:7px 16px;font:800 13.5px 'Nunito','Cairo',sans-serif;cursor:pointer">{{ c.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- problems list -->
+  <div style="display:flex;flex-direction:column;gap:14px;animation:mc-pop .25s ease">
+    <sc-for list="{{ problems }}" as="p" hint-placeholder-count="7">
+      <a href="{{ p.href }}" style="background:{{ p.bg }};border:2.5px solid {{ p.border }};border-radius:22px;padding:16px 22px;display:flex;align-items:center;gap:16px;color:#123a3f;opacity:{{ p.opacity }};pointer-events:{{ p.pointer }}" style-hover="border-color:#FFAB4D;transform:translateY(-2px);transition:all .15s;color:#123a3f">
+        <span style="font-size:26px;flex:none">{{ p.icon }}</span>
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+          <span style="font:800 17px 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ p.title }}</span>
+          <span style="font-size:13px;font-weight:700;color:#3b6367">{{ p.meta }}</span>
+        </div>
+        <span style="background:{{ p.tagBg }};color:{{ p.tagFg }};border-radius:999px;padding:4px 12px;font:800 12px 'Nunito','Cairo',sans-serif;flex:none">{{ p.tag }}</span>
+        <span style="font-size:14px;letter-spacing:2px;flex:none;color:#BF5D00">{{ p.stars }}</span>
+        <span style="font:800 13.5px 'Nunito','Cairo',sans-serif;color:{{ p.stateFg }};flex:none;min-width:90px;text-align:end">{{ p.state }}</span>
+      </a>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+    <div style="text-align:center;padding:44px 0;color:#3b6367;font-weight:700">{{ t.empty }}</div>
+  </sc-if>
+
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { lang: localStorage.getItem('mc-lang') || 'en', langF: 'all', diffF: 'all' };
+  applyLang() {
+    document.documentElement.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = this.state.lang;
+  }
+  componentDidMount() { this.applyLang(); }
+  componentDidUpdate() { this.applyLang(); }
+  renderVals() {
+    const ar = this.state.lang === 'ar';
+    const t = ar ? {
+      brand: 'مليون مبرمج', byAtast: 'برنامج من ATAST',
+      navDash: 'لوحتي', navTraining: 'التدريب', navProblems: 'المسائل', navCalendar: 'الرزنامة',
+      selfTestTitle: 'الاختبار الذاتي · الوحدات 1–3 مفتوح!', selfTestSub: 'نقطة تفتيش مصححة آليًا · 45 دقيقة · تحسب في تأهلك',
+      selfTestCta: 'ابدأ الاختبار',
+      title: 'المسائل', myLeague: 'الأبطال · السنوات 7–9',
+      sub: 'تمارين مصححة آليًا. بعض المسائل تُفتح بتقدمك في التدريب.',
+      langFilter: 'اللغة', diffFilter: 'الصعوبة', empty: 'لا توجد مسائل بهذه التصفية — جرّب تصفية أخرى!',
+      all: 'الكل', locked: '🔒 مقفلة', solved: '✓ محلولة', tries: 'محاولة', open: 'افتح',
+    } : {
+      brand: 'Million Coders', byAtast: 'An ATAST program',
+      navDash: 'Dashboard', navTraining: 'Training', navProblems: 'Problems', navCalendar: 'Calendar',
+      selfTestTitle: 'Self-test · Modules 1–3 is unlocked!', selfTestSub: 'Auto-graded checkpoint · 45 min · counts toward qualification',
+      selfTestCta: 'Start self-test',
+      title: 'Problems', myLeague: 'Champions · Grades 7–9',
+      sub: 'Auto-graded exercises. Some problems unlock as you progress in training.',
+      langFilter: 'Language', diffFilter: 'Difficulty', empty: 'No problems match these filters — try another combo!',
+      all: 'All', locked: '🔒 Locked', solved: '✓ Solved', tries: 'attempts', open: 'Open',
+    };
+    const mkChips = (opts, cur, key) => opts.map(o => {
+      const on = cur === o.v;
+      return { label: o.label, pick: () => this.setState({ [key]: o.v }),
+        border: on ? '#0fa3a3' : '#d5efef', bg: on ? '#0fa3a3' : '#fff', fg: on ? '#fff' : '#3b6367' };
+    });
+    const langChips = mkChips([
+      { v: 'all', label: t.all }, { v: 'python', label: 'Python' }, { v: 'blocks', label: ar ? 'مكعبات' : 'Blocks' },
+      { v: 'web', label: ar ? 'ويب' : 'Web' }, { v: 'cpp', label: 'C/C++' },
+    ], this.state.langF, 'langF');
+    const diffChips = mkChips([
+      { v: 'all', label: t.all }, { v: 1, label: '★' }, { v: 2, label: '★★' }, { v: 3, label: '★★★' },
+    ], this.state.diffF, 'diffF');
+
+    const data = [
+      { icon: '💻', lang: 'python', diff: 1, kind: 'judge', solved: true,
+        en: ['Sum of two numbers', 'Read two numbers, print their sum · Module 1'], arr: ['مجموع عددين', 'اقرأ عددين واطبع مجموعهما · الوحدة 1'] },
+      { icon: '💻', lang: 'python', diff: 1, kind: 'judge', solved: true,
+        en: ['Even or odd?', 'If/else practice · Module 1'], arr: ['زوجي أم فردي؟', 'تمرين if/else · الوحدة 1'] },
+      { icon: '💻', lang: 'python', diff: 2, kind: 'judge', current: true,
+        en: ['The counting robot', 'Loops: print a pattern · Module 2'], arr: ['روبوت العدّ', 'الحلقات: اطبع نمطًا · الوحدة 2'] },
+      { icon: '🧩', lang: 'blocks', diff: 1, kind: 'blocks', solved: true,
+        en: ['Help the fox reach the cheese', 'Maze · move & turn blocks'], arr: ['ساعد الثعلب ليصل إلى الجبن', 'متاهة · مكعبات التحرك والدوران'] },
+      { icon: '🧩', lang: 'blocks', diff: 2, kind: 'blocks',
+        en: ['Loop the loop', 'Maze · repeat blocks save clicks'], arr: ['كرّر الحركة', 'متاهة · مكعبات التكرار توفر النقرات'] },
+      { icon: '🌐', lang: 'web', diff: 2, kind: 'mcq',
+        en: ['Tags quiz: build a page skeleton', '8 questions · HTML basics'], arr: ['اختبار الوسوم: هيكل صفحة', '8 أسئلة · أساسيات HTML'] },
+      { icon: '💻', lang: 'python', diff: 3, kind: 'judge', locked: true,
+        en: ['Secret message decoder', 'Strings & loops · unlocks at Module 3'], arr: ['فك الرسالة السرية', 'السلاسل والحلقات · تُفتح مع الوحدة 3'] },
+      { icon: '⚙️', lang: 'cpp', diff: 3, kind: 'judge', locked: true,
+        en: ['Fast sums (C++)', 'Unlocks after Python L1'], arr: ['مجاميع سريعة (++C)', 'تُفتح بعد بايثون م1'] },
+    ];
+    const kindTag = k => k === 'judge' ? (ar ? 'حكم آلي' : 'Code judge') : k === 'blocks' ? (ar ? 'مكعبات' : 'Block puzzle') : (ar ? 'أسئلة' : 'Quiz');
+    const problems = data
+      .filter(d => (this.state.langF === 'all' || d.lang === this.state.langF) && (this.state.diffF === 'all' || d.diff === this.state.diffF))
+      .map(d => {
+        const locked = !!d.locked;
+        return {
+          icon: d.icon,
+          title: ar ? d.arr[0] : d.en[0],
+          meta: ar ? d.arr[1] : d.en[1],
+          stars: '★'.repeat(d.diff) + '☆'.repeat(3 - d.diff),
+          tag: kindTag(d.kind),
+          tagBg: d.kind === 'blocks' ? '#ffe9d1' : '#e6f6f6',
+          tagFg: d.kind === 'blocks' ? '#BF5D00' : '#0a6f6f',
+          state: locked ? t.locked : d.solved ? t.solved : d.current ? (ar ? '▶ واصل' : '▶ Continue') : t.open,
+          stateFg: locked ? '#8aa4a7' : d.solved ? '#0a6f6f' : '#BF5D00',
+          bg: d.current ? '#fff' : d.solved ? '#e6f6f6' : '#fff',
+          border: d.current ? '#FFAB4D' : d.solved ? '#0fa3a3' : '#d5efef',
+          opacity: locked ? '.55' : '1',
+          pointer: locked ? 'none' : 'auto',
+          href: d.kind === 'blocks' ? 'Million Coders Problem Blocks.dc.html' : 'Million Coders Problem Judge.dc.html',
+        };
+      });
+    return {
+      t,
+      langLabel: ar ? 'ع | EN' : 'EN | ع',
+      toggleLang: () => { const lang = ar ? 'en' : 'ar'; localStorage.setItem('mc-lang', lang); this.setState({ lang }); },
+      langChips, diffChips, problems,
+      isEmpty: problems.length === 0,
+    };
+  }
+}
+</script>
+</body>
+</html>

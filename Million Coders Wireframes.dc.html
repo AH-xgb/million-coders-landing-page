@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&amp;family=Gochi+Hand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f0eee9;font-family:system-ui,sans-serif}
+a{color:var(--wf-acd,#0d8f8f)}a:hover{color:#0a6f6f}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}
+.dv-opts{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)}
+.dv-card{max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+.dv-opt:target .dv-oid{background:var(--wf-acd,#0d8f8f);color:#fff}
+.dv-next{margin:22px 0 0;font:12px/1.5 system-ui,sans-serif;color:rgba(0,0,0,.5)}
+/* wireframe primitives */
+.wf{font-family:'Patrick Hand',cursive;color:#333;font-size:14px;line-height:1.3}
+.wf-img{background:repeating-linear-gradient(45deg,#f3f3f3,#f3f3f3 8px,#e7e7e7 8px,#e7e7e7 16px);border:1.5px dashed #bbb;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#999;font:11px ui-monospace,Menlo,monospace;text-align:center;padding:6px}
+.wf-line{height:7px;background:#ddd;border-radius:4px}
+.wf-line.d{background:#bbb}
+.wf-btn{display:inline-block;background:#333;color:#fff;border-radius:16px;padding:5px 14px;font-size:13px;text-align:center;white-space:nowrap;flex:none}
+.wf-btn.ac{background:var(--wf-ac,#0fa3a3)}
+.wf-btn.gh{background:#fff;color:#333;border:1.5px solid #333}
+.wf-note{display:var(--wf-note-d,block);font-family:'Gochi Hand',cursive;color:var(--wf-acd,#0d8f8f);font-size:12px;line-height:1.25}
+.wf-sec{border-top:1.5px dashed #ccc;padding:14px 16px}
+.wf-h{font-size:17px;font-weight:700;color:#222}
+.wf-chip{display:inline-block;border:1.5px solid #333;border-radius:12px;padding:1px 9px;font-size:11.5px;white-space:nowrap;flex:none}
+.wf-card{border:1.5px solid #bbb;border-radius:8px;padding:10px}
+.wf-input{border:1.5px solid #bbb;border-radius:8px;padding:7px 10px;color:#aaa;font-size:13px;background:#fafafa}
+.wf-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
+</style></helmet>
+
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Training &amp; problems — hub (a–b), lesson (c), problems list (d), problem views (e–f), dashboard (g)</span></div>
+<div class="dv-opts">
+
+<!-- ============ 2a Training hub: quest map ============ -->
+<div class="dv-opt" id="2a">
+<div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Training hub A — quest map: modules as a path, progress-gated</div>
+<div class="dv-card wf" style="width:380px">
+  <div class="wf-top">
+    <div style="font-weight:700">⌘ Training · <span class="wf-chip" style="border-color:var(--wf-ac,#0fa3a3);color:var(--wf-acd,#0d8f8f)">Creators · Gr 5–6</span></div>
+    <div class="wf-img" style="width:30px;height:30px;border-radius:50%">👾</div>
+  </div>
+  <div style="padding:10px 16px;background:#fff8ef;border-top:1.5px dashed #e8c9a0;border-bottom:1.5px dashed #e8c9a0;display:flex;gap:10px;align-items:center">
+    <span style="font-size:20px">🔴</span>
+    <div style="flex:1"><b>LIVE kickoff meeting — Sat 18:00</b><div style="font-size:11.5px;color:#888">Meet the ATAST team · intro by level &amp; region</div></div>
+    <span class="wf-btn ac" style="font-size:12px">Join</span>
+  </div>
+  <div style="padding:12px 16px;display:flex;gap:8px;align-items:center">
+    <div style="flex:1;height:10px;border:1.5px solid #bbb;border-radius:6px;overflow:hidden"><div style="width:45%;height:100%;background:var(--wf-ac,#0fa3a3)"></div></div>
+    <span style="font-size:12px;font-weight:700">45% · 320 XP</span>
+  </div>
+  <div style="padding:0 16px 14px">
+    <div class="wf-card" style="background:var(--wf-acbg,#eafafa);border-color:var(--wf-ac,#0fa3a3);display:flex;gap:10px;align-items:center"><span style="font-size:20px">✅</span><div style="flex:1"><b>Module 1 · Python basics</b><div style="font-size:11.5px;color:#888">videos ✓ · PDF ✓ · quiz 9/10</div></div></div>
+    <div style="height:18px;border-left:2.5px dashed var(--wf-ac,#0fa3a3);margin-left:30px"></div>
+    <div class="wf-card" style="border-color:var(--wf-ac,#0fa3a3);display:flex;gap:10px;align-items:center"><span style="font-size:20px">▶️</span><div style="flex:1"><b>Module 2 · Loops &amp; logic</b><div style="display:flex;gap:5px;margin-top:4px;font-size:11px"><span class="wf-chip">3 videos</span><span class="wf-chip">PDF</span><span class="wf-chip">6 exercises</span><span class="wf-chip">quiz</span></div></div><span class="wf-btn ac" style="font-size:11.5px">Continue</span></div>
+    <div style="height:18px;border-left:2.5px dashed #ccc;margin-left:60px"></div>
+    <div class="wf-card" style="opacity:.55;display:flex;gap:10px;align-items:center"><span style="font-size:20px">🔒</span><div style="flex:1"><b>Module 3 · Functions</b><div style="font-size:11.5px;color:#888">unlocks at 60%</div></div></div>
+    <div style="height:18px;border-left:2.5px dashed #ccc;margin-left:30px"></div>
+    <div class="wf-card" style="opacity:.55;background:#fffbe8;display:flex;gap:10px;align-items:center"><span style="font-size:20px">🧪</span><div style="flex:1"><b>Self-test · Modules 1–3</b><div style="font-size:11.5px;color:#888">auto-graded checkpoint</div></div></div>
+    <div class="wf-note" style="margin-top:8px">one path per league; modules gate on progress; self-test after each module set</div>
+  </div>
+  <div class="wf-sec" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+    <b style="font-size:12.5px">My languages:</b>
+    <span class="wf-chip">🐍 Python</span><span class="wf-chip">🧩 Py-blocks</span><span class="wf-chip">🌐 Web</span>
+    <div class="wf-note" style="width:100%">league unlocks several languages — tabs switch the path</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 2b Training hub: coursera-style ============ -->
+<div class="dv-opt" id="2b">
+<div class="dv-olabel"><a class="dv-oid" href="#2b">2b</a>Training hub B — course catalog: language tracks as cards, syllabus inside</div>
+<div class="dv-card wf" style="width:380px">
+  <div class="wf-top">
+    <div style="font-weight:700">⌘ Training</div>
+    <div style="display:flex;gap:6px"><span class="wf-chip" style="background:#333;color:#fff">All</span><span class="wf-chip">In progress</span><span class="wf-chip">Done</span></div>
+  </div>
+  <div style="padding:10px 16px;display:flex;gap:10px;align-items:center;background:#fff8ef;border-top:1.5px dashed #e8c9a0;border-bottom:1.5px dashed #e8c9a0">
+    <span style="font-size:18px">📅</span><div style="flex:1;font-size:12.5px"><b>Next live session:</b> Wed 17:00 — Q&amp;A with trainers</div><span class="wf-btn gh" style="font-size:11px">Remind me</span>
+  </div>
+  <div style="padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="wf-card" style="border-color:var(--wf-ac,#0fa3a3)">
+      <div class="wf-img" style="height:44px">🧩 Scratch art</div>
+      <b style="font-size:13px">Scratch: first games</b>
+      <div style="height:7px;border:1px solid #bbb;border-radius:4px;margin-top:6px;overflow:hidden"><div style="width:80%;height:100%;background:var(--wf-ac,#0fa3a3)"></div></div>
+      <div style="font-size:11px;color:#888;margin-top:4px">8/10 lessons · quiz left</div>
+    </div>
+    <div class="wf-card">
+      <div class="wf-img" style="height:44px">🐍</div>
+      <b style="font-size:13px">Python: level 1</b>
+      <div style="height:7px;border:1px solid #bbb;border-radius:4px;margin-top:6px;overflow:hidden"><div style="width:30%;height:100%;background:var(--wf-ac,#0fa3a3)"></div></div>
+      <div style="font-size:11px;color:#888;margin-top:4px">3/12 lessons</div>
+    </div>
+    <div class="wf-card">
+      <div class="wf-img" style="height:44px">🤖</div>
+      <b style="font-size:13px">Arduino sim: intro</b>
+      <div style="height:7px;border:1px solid #bbb;border-radius:4px;margin-top:6px"></div>
+      <div style="font-size:11px;color:#888;margin-top:4px">not started</div>
+    </div>
+    <div class="wf-card" style="opacity:.55">
+      <div class="wf-img" style="height:44px">🔒</div>
+      <b style="font-size:13px">C++ competitive</b>
+      <div style="font-size:11px;color:#888;margin-top:4px">unlocks after Python L1</div>
+    </div>
+  </div>
+  <div class="wf-note" style="padding:0 16px 6px">each card = a track; a league offers several tracks (not caged to one language)</div>
+  <div class="wf-sec">
+    <b style="font-size:13px">Inside a track (expanded)</b>
+    <div class="wf-card" style="margin-top:8px;font-size:12px">▸ Week 1 · videos + PDF <span style="color:var(--wf-acd,#0d8f8f)">✓</span></div>
+    <div class="wf-card" style="margin-top:5px;font-size:12px">▸ Week 2 · exercises (4/6)</div>
+    <div class="wf-card" style="margin-top:5px;font-size:12px;background:#fffbe8">▸ Self-test · auto-graded 🧪</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 2c Lesson view ============ -->
+<div class="dv-opt" id="2c">
+<div class="dv-olabel"><a class="dv-oid" href="#2c">2c</a>Lesson view — video + materials + inline check, next gated</div>
+<div class="dv-card wf" style="width:380px">
+  <div class="wf-top">
+    <div style="font-size:12.5px">← Module 2 · <b>Lesson 3: While loops</b></div>
+    <span class="wf-chip">3/5</span>
+  </div>
+  <div style="display:flex;border-top:1.5px dashed #ccc">
+    <div style="flex:2.2;padding:12px">
+      <div class="wf-img" style="height:120px">▶ course video</div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <span class="wf-chip" style="background:#333;color:#fff">Video</span><span class="wf-chip">📄 PDF</span><span class="wf-chip">Transcript ع/EN</span>
+      </div>
+      <div style="margin-top:10px"><div class="wf-line"></div><div class="wf-line" style="margin-top:5px;width:85%"></div><div class="wf-line" style="margin-top:5px;width:60%"></div></div>
+      <div class="wf-card" style="margin-top:10px;background:var(--wf-acbg,#eafafa)">
+        <b style="font-size:12.5px">✏️ Quick check (auto-graded)</b>
+        <div style="font-size:12px;margin-top:5px">What does this loop print?</div>
+        <div style="display:flex;gap:5px;margin-top:6px"><span class="wf-chip">A</span><span class="wf-chip" style="border-color:var(--wf-ac,#0fa3a3)">B</span><span class="wf-chip">C</span></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:10px"><span class="wf-btn gh" style="font-size:12px">← Prev</span><span class="wf-btn ac" style="font-size:12px">Mark done → next</span></div>
+    </div>
+    <div style="flex:1;border-left:1.5px dashed #ccc;padding:10px;font-size:11.5px">
+      <b>Module 2</b>
+      <div style="margin-top:6px;display:flex;flex-direction:column;gap:5px">
+        <div>✅ 1. For loops</div><div>✅ 2. Ranges</div>
+        <div style="color:var(--wf-acd,#0d8f8f);font-weight:700">▶ 3. While loops</div>
+        <div style="opacity:.5">🔒 4. Nested</div><div style="opacity:.5">🔒 5. Exercises</div>
+        <div style="opacity:.5">🧪 Quiz</div>
+      </div>
+    </div>
+  </div>
+  <div class="wf-note" style="padding:8px 16px">"mark done" requires the quick check; sidebar mirrors module progress</div>
+</div>
+</div>
+
+<!-- ============ 2d Problems list ============ -->
+<div class="dv-opt" id="2d">
+<div class="dv-olabel"><a class="dv-oid" href="#2d">2d</a>Problems list — filterable practice arena, per-language &amp; difficulty</div>
+<div class="dv-card wf" style="width:380px">
+  <div class="wf-top">
+    <div style="font-weight:700">⌘ Problems</div>
+    <div style="font-size:12px">Solved: <b>23</b> · Streak 🔥 4</div>
+  </div>
+  <div style="padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;border-top:1.5px dashed #ccc">
+    <span class="wf-chip" style="background:#333;color:#fff">All</span><span class="wf-chip">🐍 Python</span><span class="wf-chip">🧩 Blocks</span><span class="wf-chip">🌐 Web</span><span class="wf-chip">⚙️ C++</span>
+    <span class="wf-chip" style="border-color:var(--wf-ac,#0fa3a3)">★ Easy</span><span class="wf-chip">★★</span><span class="wf-chip">★★★</span>
+  </div>
+  <div style="padding:10px 16px;display:flex;flex-direction:column;gap:7px">
+    <div class="wf-card" style="display:flex;gap:8px;align-items:center;font-size:12.5px"><span>✅</span><div style="flex:1"><b>Sum of candies</b> · ★ · 🐍</div><span style="color:#888">98%</span></div>
+    <div class="wf-card" style="display:flex;gap:8px;align-items:center;font-size:12.5px;border-color:var(--wf-ac,#0fa3a3)"><span>▶️</span><div style="flex:1"><b>Robot maze steps</b> · ★ · 🧩</div><span class="wf-btn ac" style="font-size:11px">Solve</span></div>
+    <div class="wf-card" style="display:flex;gap:8px;align-items:center;font-size:12.5px"><span>◻️</span><div style="flex:1"><b>Palindrome hunt</b> · ★★ · 🐍</div><span style="color:#888">64%</span></div>
+    <div class="wf-card" style="display:flex;gap:8px;align-items:center;font-size:12.5px"><span>◻️</span><div style="flex:1"><b>Traffic light page</b> · ★★ · 🌐</div><span style="color:#888">51%</span></div>
+    <div class="wf-card" style="display:flex;gap:8px;align-items:center;font-size:12.5px;opacity:.55"><span>🔒</span><div style="flex:1"><b>Binary rally</b> · ★★★ · ⚙️</div><span style="font-size:11px">finish Module 3</span></div>
+  </div>
+  <div class="wf-sec" style="display:flex;gap:10px;align-items:center;background:#fffbe8">
+    <span style="font-size:18px">🧪</span><div style="flex:1;font-size:12.5px"><b>Self-test open:</b> Modules 1–3 checkpoint · 45 min · auto-graded</div><span class="wf-btn" style="font-size:11.5px">Start</span>
+  </div>
+  <div class="wf-note" style="padding:8px 16px">list mixes judge problems, block puzzles &amp; MCQ; lock ties practice to training progress</div>
+</div>
+</div>
+
+<!-- ============ 2e Problem view: code judge ============ -->
+<div class="dv-opt" id="2e">
+<div class="dv-olabel"><a class="dv-oid" href="#2e">2e</a>Problem view A — statement + editor + auto-judge verdict (Gr 5–9)</div>
+<div class="dv-card wf" style="width:420px">
+  <div class="wf-top">
+    <div style="font-size:12.5px">← <b>Palindrome hunt</b> · ★★ · 🐍 Python</div>
+    <span class="wf-chip">2 attempts</span>
+  </div>
+  <div style="display:flex;border-top:1.5px dashed #ccc">
+    <div style="flex:1;padding:12px;font-size:12px">
+      <b>Statement</b>
+      <div style="margin-top:6px"><div class="wf-line"></div><div class="wf-line" style="margin-top:5px"></div><div class="wf-line" style="margin-top:5px;width:70%"></div></div>
+      <div class="wf-card" style="margin-top:8px;font-size:11px"><b>Example</b><br>in: level → out: YES</div>
+      <div style="margin-top:8px;display:flex;gap:5px"><span class="wf-chip" style="font-size:10.5px">💡 Hint 1</span><span class="wf-chip" style="font-size:10.5px">💡 Hint 2</span></div>
+      <div class="wf-note" style="margin-top:8px">hints cost a few XP; statement switchable EN/ع</div>
+    </div>
+    <div style="flex:1.2;border-left:1.5px dashed #ccc;display:flex;flex-direction:column">
+      <div style="padding:6px 10px;display:flex;gap:6px;border-bottom:1.5px dashed #ccc"><span class="wf-chip" style="font-size:10.5px;background:#333;color:#fff">main.py</span><span class="wf-chip" style="font-size:10.5px">console</span></div>
+      <div style="flex:1;padding:10px;background:#f7f7f7;font:11px ui-monospace,Menlo,monospace;color:#777">def is_pal(s):<br>&nbsp;&nbsp;# your code…<br>&nbsp;&nbsp;return …</div>
+      <div style="padding:8px 10px;display:flex;gap:6px;justify-content:flex-end;border-top:1.5px dashed #ccc"><span class="wf-btn gh" style="font-size:11px">Run</span><span class="wf-btn ac" style="font-size:11px">Submit</span></div>
+      <div style="padding:8px 10px;background:#eefbf2;border-top:1.5px solid #b7e4c3;font-size:11.5px">✅ 8/10 tests passed · <b>AI coach:</b> "check empty input!"</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 2f Problem view: block puzzle ============ -->
+<div class="dv-opt" id="2f">
+<div class="dv-olabel"><a class="dv-oid" href="#2f">2f</a>Problem view B — block puzzle for Gr 1–4: drag blocks, watch the robot</div>
+<div class="dv-card wf" style="width:420px">
+  <div class="wf-top">
+    <div style="font-size:12.5px">← <b>Robot maze steps</b> · ★ · 🧩</div>
+    <div style="display:flex;gap:4px"><span>⭐</span><span>⭐</span><span style="opacity:.3">⭐</span></div>
+  </div>
+  <div style="display:flex;border-top:1.5px dashed #ccc">
+    <div style="flex:1;padding:12px">
+      <div style="font-size:12.5px;margin-bottom:6px">🗣️ <b>Help Robo reach the star!</b> <span class="wf-chip" style="font-size:10px">🔊 read aloud</span></div>
+      <div class="wf-img" style="height:110px">maze grid · robot 🤖 → ⭐ animates on run</div>
+    </div>
+    <div style="flex:1;border-left:1.5px dashed #ccc;padding:12px;display:flex;flex-direction:column;gap:6px">
+      <b style="font-size:12px">My blocks</b>
+      <div class="wf-card" style="font-size:11.5px;background:var(--wf-acbg,#eafafa)">⬆ move forward</div>
+      <div class="wf-card" style="font-size:11.5px;background:var(--wf-acbg,#eafafa)">↻ turn right</div>
+      <div class="wf-card" style="font-size:11.5px;background:#fff3d6">🔁 repeat ×3 ▸ [ ⬆ ]</div>
+      <div style="border:1.5px dashed #bbb;border-radius:8px;padding:8px;font-size:11px;color:#999;text-align:center">drop blocks here</div>
+      <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:auto"><span class="wf-btn gh" style="font-size:11px">Reset</span><span class="wf-btn ac" style="font-size:11px">▶ Run</span></div>
+    </div>
+  </div>
+  <div class="wf-note" style="padding:8px 16px">stars = solution quality (fewer blocks); voice-over &amp; zero reading barriers for Gr 1–2</div>
+</div>
+</div>
+
+<!-- ============ 2g Dashboard ============ -->
+<div class="dv-opt" id="2g">
+<div class="dv-olabel"><a class="dv-oid" href="#2g">2g</a>My progress — dashboard: XP, path status, next live session, badges</div>
+<div class="dv-card wf" style="width:380px">
+  <div class="wf-top">
+    <div style="display:flex;gap:8px;align-items:center"><div class="wf-img" style="width:34px;height:34px;border-radius:50%">🦊</div><div><b>Youssef</b><div style="font-size:11px;color:#888">Champions · Gr 8</div></div></div>
+    <span class="wf-chip" style="border-color:var(--wf-ac,#0fa3a3);color:var(--wf-acd,#0d8f8f)">Lv 4 · 320 XP</span>
+  </div>
+  <div style="display:flex;text-align:center;border-top:1.5px dashed #ccc;border-bottom:1.5px dashed #ccc">
+    <div style="flex:1;padding:8px"><b style="font-size:15px">45%</b><br><span style="font-size:10.5px;color:#888">training</span></div>
+    <div style="flex:1;padding:8px;border-left:1.5px dashed #ccc"><b style="font-size:15px">23</b><br><span style="font-size:10.5px;color:#888">problems</span></div>
+    <div style="flex:1;padding:8px;border-left:1.5px dashed #ccc"><b style="font-size:15px">🔥 4</b><br><span style="font-size:10.5px;color:#888">streak</span></div>
+    <div style="flex:1;padding:8px;border-left:1.5px dashed #ccc"><b style="font-size:15px">7</b><br><span style="font-size:10.5px;color:#888">badges</span></div>
+  </div>
+  <div style="padding:12px 16px;display:flex;flex-direction:column;gap:8px">
+    <div class="wf-card" style="display:flex;gap:8px;align-items:center;background:#fff8ef"><span>🔴</span><div style="flex:1;font-size:12px"><b>Live session Sat 18:00</b> — regional meetup</div><span class="wf-btn" style="font-size:11px">Add</span></div>
+    <div class="wf-card" style="display:flex;gap:8px;align-items:center"><span>▶️</span><div style="flex:1;font-size:12px"><b>Continue: Module 2 · Lesson 3</b><div style="height:6px;border:1px solid #bbb;border-radius:4px;margin-top:4px;overflow:hidden"><div style="width:60%;height:100%;background:var(--wf-ac,#0fa3a3)"></div></div></div></div>
+    <div class="wf-card" style="display:flex;gap:8px;align-items:center;background:#fffbe8"><span>🧪</span><div style="flex:1;font-size:12px"><b>Self-test unlocked</b> · Modules 1–3</div><span class="wf-btn ac" style="font-size:11px">Start</span></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:2px">
+      <b style="font-size:12px">Badges:</b><span>🥇</span><span>🧩</span><span>🐍</span><span>🔥</span><span style="opacity:.3">🤖</span><span style="opacity:.3">🌐</span>
+    </div>
+    <div class="wf-note">selection-round countdown could sit here too — "next round in 12 days"</div>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "hi-fi <a class="dv-oid" href="#2a">2a</a> + <a class="dv-oid" href="#2e">2e</a>" · "merge <a class="dv-oid" href="#2a">2a</a>'s path with <a class="dv-oid" href="#2b">2b</a>'s track cards" · "wireframe the live-meeting room"</p>
+</section>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Million Coders — home page structures (a–d) &amp; sign-in flows (e–g)</span></div>
+<div class="dv-opts">
+
+<!-- ============ 1a Playful adventure ============ -->
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Playful adventure — kid-energy hero, mascot, playful copy</div>
+<div class="dv-card wf" style="width:380px">
+  <div class="wf-top">
+    <div style="font-weight:700">⌘ Million Coders</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="wf-chip">EN | ع</span>
+      <span class="wf-btn" style="padding:3px 10px;font-size:12px">Sign in</span>
+    </div>
+  </div>
+  <div style="padding:18px 16px;background:var(--wf-acbg,#eafafa);text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
+    <span class="wf-chip" style="border-color:var(--wf-ac,#0fa3a3);color:var(--wf-acd,#0d8f8f)">100% free to join!</span>
+    <div class="wf-h" style="font-size:22px">Code. Play. Compete.<br>Become one of a MILLION coders!</div>
+    <div class="wf-line" style="width:70%"></div>
+    <div class="wf-line" style="width:55%"></div>
+    <div class="wf-img" style="width:150px;height:110px">mascot / kids coding illustration</div>
+    <div style="display:flex;gap:8px"><span class="wf-btn ac">Start the adventure →</span><span class="wf-btn gh">How it works</span></div>
+    <div class="wf-note">big bouncy hero, mascot talks to the kid directly</div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">How it works</div>
+    <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
+      <div class="wf-card" style="flex:1;text-align:center">🎓<br>Learn<div class="wf-line" style="margin-top:6px"></div></div>
+      <div>→</div>
+      <div class="wf-card" style="flex:1;text-align:center">✅<br>Qualify<div class="wf-line" style="margin-top:6px"></div></div>
+      <div>→</div>
+      <div class="wf-card" style="flex:1;text-align:center">🏆<br>Compete<div class="wf-line" style="margin-top:6px"></div></div>
+    </div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">Pick your league (4 categories)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+      <div class="wf-card"><b>Cat 1</b> · Gr 1–2<div class="wf-line" style="margin-top:6px;width:80%"></div></div>
+      <div class="wf-card"><b>Cat 2</b> · Gr 3–4<div class="wf-line" style="margin-top:6px;width:80%"></div></div>
+      <div class="wf-card"><b>Cat 3</b> · Gr 5–6<div class="wf-line" style="margin-top:6px;width:80%"></div></div>
+      <div class="wf-card" style="border-color:var(--wf-ac,#0fa3a3)"><b>Cat 4</b> · Gr 7–9<div class="wf-line" style="margin-top:6px;width:80%"></div></div>
+    </div>
+    <div class="wf-note" style="margin-top:6px">cards as colorful "league badges" in hi-fi</div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">Win awesome prizes 🏅</div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <div class="wf-img" style="flex:1;height:60px">prize photo</div>
+      <div class="wf-img" style="flex:1;height:60px">prize photo</div>
+      <div class="wf-img" style="flex:1;height:60px">prize photo</div>
+    </div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">Coders say…</div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <div class="wf-card" style="flex:1"><div class="wf-line"></div><div class="wf-line" style="margin-top:5px;width:70%"></div><div style="margin-top:6px;font-size:12px">— kid, Gr 4</div></div>
+      <div class="wf-card" style="flex:1"><div class="wf-line"></div><div class="wf-line" style="margin-top:5px;width:70%"></div><div style="margin-top:6px;font-size:12px">— kid, Gr 8</div></div>
+    </div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">FAQ</div>
+    <div class="wf-card" style="margin-top:8px">Is it really free? ▾</div>
+    <div class="wf-card" style="margin-top:6px">What age can join? ▾</div>
+    <div class="wf-card" style="margin-top:6px">Do I need experience? ▾</div>
+  </div>
+  <div class="wf-sec" style="background:#f6f6f6;text-align:center">
+    <div class="wf-h">Become a sponsor</div>
+    <div class="wf-line" style="width:60%;margin:8px auto"></div>
+    <span class="wf-btn gh">Partner with us</span>
+    <div style="margin-top:10px;font-size:12px;color:#888">Organized by ATAST · Tunisia 🇹🇳</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 1b Parent-first credible ============ -->
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Credible — national-program tone, stats &amp; timeline up front</div>
+<div class="dv-card wf" style="width:380px">
+  <div class="wf-top" style="border-bottom:1.5px solid #eee">
+    <div style="font-weight:700">Million Coders <span style="font-size:11px;color:#888">by ATAST</span></div>
+    <div style="display:flex;gap:10px;align-items:center;font-size:12px">
+      <span>Program</span><span>Categories</span><span>FAQ</span><span class="wf-chip">ع</span><span class="wf-btn" style="padding:3px 10px;font-size:12px">Sign in</span>
+    </div>
+  </div>
+  <div style="padding:18px 16px;display:flex;gap:12px;align-items:center">
+    <div style="flex:1.2;display:flex;flex-direction:column;gap:8px">
+      <div class="wf-h" style="font-size:19px">Tunisia's national coding challenge for kids 6–15</div>
+      <div class="wf-line"></div><div class="wf-line" style="width:80%"></div>
+      <div style="display:flex;gap:8px"><span class="wf-btn ac">Join free — start training</span></div>
+      <div style="font-size:12px;color:#888">✓ Free entry ✓ Online training ✓ National finals</div>
+    </div>
+    <div class="wf-img" style="flex:1;height:120px">kid at laptop, real photo</div>
+  </div>
+  <div style="display:flex;border-top:1.5px solid #eee;border-bottom:1.5px solid #eee;text-align:center">
+    <div style="flex:1;padding:10px"><b style="font-size:17px">1M</b><br><span style="font-size:11px;color:#888">goal coders</span></div>
+    <div style="flex:1;padding:10px;border-left:1.5px solid #eee"><b style="font-size:17px">4</b><br><span style="font-size:11px;color:#888">categories</span></div>
+    <div style="flex:1;padding:10px;border-left:1.5px solid #eee"><b style="font-size:17px">Gr 1–9</b><br><span style="font-size:11px;color:#888">eligible</span></div>
+    <div style="flex:1;padding:10px;border-left:1.5px solid #eee"><b style="font-size:17px">0 DT</b><br><span style="font-size:11px;color:#888">entry fee</span></div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">The journey: learn → qualify → compete</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+      <div class="wf-card" style="display:flex;gap:10px;align-items:center"><span class="wf-chip">1</span><div style="flex:1"><b>Online training</b><div class="wf-line" style="margin-top:5px;width:85%"></div></div></div>
+      <div class="wf-card" style="display:flex;gap:10px;align-items:center"><span class="wf-chip">2</span><div style="flex:1"><b>Selection rounds</b><div class="wf-line" style="margin-top:5px;width:85%"></div></div></div>
+      <div class="wf-card" style="display:flex;gap:10px;align-items:center"><span class="wf-chip">3</span><div style="flex:1"><b>National finals + awards</b><div class="wf-line" style="margin-top:5px;width:85%"></div></div></div>
+    </div>
+    <div class="wf-note" style="margin-top:6px">vertical steps = visitors scan the whole funnel</div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">Categories by grade</div>
+    <div style="margin-top:8px;border:1.5px solid #bbb;border-radius:8px;overflow:hidden;font-size:12.5px">
+      <div style="display:flex;background:#f3f3f3;padding:6px 10px;font-weight:700"><div style="flex:1">Category</div><div style="flex:1">Grades</div><div style="flex:1.4">Focus</div></div>
+      <div style="display:flex;padding:6px 10px;border-top:1px solid #ddd"><div style="flex:1">Explorers</div><div style="flex:1">1–2</div><div style="flex:1.4"><div class="wf-line" style="width:90%"></div></div></div>
+      <div style="display:flex;padding:6px 10px;border-top:1px solid #ddd"><div style="flex:1">Builders</div><div style="flex:1">3–4</div><div style="flex:1.4"><div class="wf-line" style="width:90%"></div></div></div>
+      <div style="display:flex;padding:6px 10px;border-top:1px solid #ddd"><div style="flex:1">Creators</div><div style="flex:1">5–6</div><div style="flex:1.4"><div class="wf-line" style="width:90%"></div></div></div>
+      <div style="display:flex;padding:6px 10px;border-top:1px solid #ddd"><div style="flex:1">Champions</div><div style="flex:1">7–9</div><div style="flex:1.4"><div class="wf-line" style="width:90%"></div></div></div>
+    </div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">Key dates</div>
+    <div style="display:flex;gap:6px;margin-top:10px;align-items:center;font-size:11.5px;text-align:center">
+      <div style="flex:1"><b>●</b><br>Registration</div><div style="flex:.4;border-top:1.5px dashed #bbb"></div>
+      <div style="flex:1"><b>●</b><br>Training</div><div style="flex:.4;border-top:1.5px dashed #bbb"></div>
+      <div style="flex:1"><b>●</b><br>Selection</div><div style="flex:.4;border-top:1.5px dashed #bbb"></div>
+      <div style="flex:1"><b>●</b><br>Finals</div>
+    </div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">Awards</div>
+    <div style="display:flex;gap:8px;margin-top:8px"><div class="wf-img" style="flex:1;height:55px">awards photo</div><div style="flex:1.2"><div class="wf-line"></div><div class="wf-line" style="margin-top:5px;width:80%"></div><div class="wf-line" style="margin-top:5px;width:60%"></div></div></div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">Common questions</div>
+    <div class="wf-card" style="margin-top:8px;font-size:12.5px">How much time per week? ▾</div>
+    <div class="wf-card" style="margin-top:6px;font-size:12.5px">Is it safe online? ▾</div>
+  </div>
+  <div class="wf-sec" style="display:flex;gap:10px;align-items:center;background:#f6f6f6">
+    <div style="flex:1"><b>Partners &amp; sponsors</b><div style="display:flex;gap:6px;margin-top:6px"><div class="wf-img" style="width:44px;height:24px">logo</div><div class="wf-img" style="width:44px;height:24px">logo</div><div class="wf-img" style="width:44px;height:24px">logo</div></div></div>
+    <span class="wf-btn gh" style="font-size:12px">Become a sponsor</span>
+  </div>
+</div>
+</div>
+
+<!-- ============ 1c Journey map ============ -->
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Journey map — whole page is a game-map path from Gr 1 → finals</div>
+<div class="dv-card wf" style="width:380px">
+  <div class="wf-top">
+    <div style="font-weight:700">⌘ Million Coders</div>
+    <div style="display:flex;gap:8px;align-items:center"><span class="wf-chip">EN | ع</span><span class="wf-btn ac" style="padding:3px 10px;font-size:12px">Join free</span></div>
+  </div>
+  <div style="padding:16px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center">
+    <div class="wf-h" style="font-size:20px">Your coding quest starts here 🗺️</div>
+    <div class="wf-line" style="width:60%"></div>
+    <div class="wf-note">hero = start of the map; scrolling follows the path down the page</div>
+  </div>
+  <div style="padding:0 16px 16px;position:relative">
+    <div style="display:flex;gap:10px;align-items:center;margin-top:6px">
+      <div class="wf-card" style="flex:1;background:var(--wf-acbg,#eafafa);border-color:var(--wf-ac,#0fa3a3)"><b>① Pick your league</b><div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap"><span class="wf-chip">Gr 1–2</span><span class="wf-chip">Gr 3–4</span><span class="wf-chip">Gr 5–6</span><span class="wf-chip">Gr 7–9</span></div><div class="wf-note" style="margin-top:5px">grade slider picks category for you</div></div>
+    </div>
+    <div style="height:26px;border-left:2.5px dashed var(--wf-ac,#0fa3a3);margin-left:40px"></div>
+    <div class="wf-card"><b>② Train online</b> — Scratch, Python, algorithms…<div style="display:flex;gap:6px;margin-top:6px"><div class="wf-img" style="flex:1;height:40px">lesson</div><div class="wf-img" style="flex:1;height:40px">lesson</div><div class="wf-img" style="flex:1;height:40px">lesson</div></div></div>
+    <div style="height:26px;border-left:2.5px dashed var(--wf-ac,#0fa3a3);margin-left:70px"></div>
+    <div class="wf-card"><b>③ Selection rounds</b><div class="wf-line" style="margin-top:6px;width:75%"></div><div class="wf-line" style="margin-top:5px;width:55%"></div></div>
+    <div style="height:26px;border-left:2.5px dashed var(--wf-ac,#0fa3a3);margin-left:40px"></div>
+    <div class="wf-card" style="background:#fffbe8"><b>④ National finals 🏆</b><div style="display:flex;gap:6px;margin-top:6px;align-items:center"><div class="wf-img" style="width:70px;height:45px">trophy</div><div style="flex:1"><div class="wf-line"></div><div class="wf-line" style="margin-top:5px;width:70%"></div></div></div><div class="wf-note" style="margin-top:5px">prizes revealed at the end of the path = reward for scrolling</div></div>
+    <div style="text-align:center;margin-top:14px"><span class="wf-btn ac">Start my quest — it's free</span></div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">Voices from the quest</div>
+    <div style="display:flex;gap:8px;margin-top:8px;overflow:hidden"><div class="wf-card" style="min-width:45%"><div class="wf-line"></div><div class="wf-line" style="margin-top:5px;width:65%"></div></div><div class="wf-card" style="min-width:45%"><div class="wf-line"></div><div class="wf-line" style="margin-top:5px;width:65%"></div></div><div class="wf-card" style="min-width:20%"></div></div>
+  </div>
+  <div class="wf-sec" style="display:flex;gap:10px">
+    <div style="flex:1"><div class="wf-h" style="font-size:15px">FAQ</div><div class="wf-card" style="margin-top:6px;font-size:12px">Free? ▾</div><div class="wf-card" style="margin-top:5px;font-size:12px">Ages? ▾</div></div>
+    <div style="flex:1"><div class="wf-h" style="font-size:15px">Sponsors</div><div class="wf-line" style="margin-top:8px"></div><span class="wf-btn gh" style="margin-top:8px;font-size:12px">Sponsor us</span></div>
+  </div>
+  <div style="padding:10px 16px;background:#f6f6f6;font-size:12px;color:#888;text-align:center">ATAST · Tunisia</div>
+</div>
+</div>
+
+<!-- ============ 1d Split dual-audience ============ -->
+<div class="dv-opt" id="1d">
+<div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Dual-audience — split hero, elementary &amp; middle-school paths side by side</div>
+<div class="dv-card wf" style="width:380px">
+  <div class="wf-top">
+    <div style="font-weight:700">⌘ Million Coders</div>
+    <div style="display:flex;gap:8px;align-items:center"><span class="wf-chip">EN | ع</span><span class="wf-btn" style="padding:3px 10px;font-size:12px">Sign in</span></div>
+  </div>
+  <div style="display:flex;text-align:center;border-top:1.5px dashed #ccc">
+    <div style="flex:1;padding:16px 12px;background:var(--wf-acbg,#eafafa);display:flex;flex-direction:column;gap:8px;align-items:center">
+      <div class="wf-h" style="font-size:16px">I'm in elementary 👾</div>
+      <div class="wf-line" style="width:80%"></div>
+      <div class="wf-img" style="width:80px;height:60px">mascot</div>
+      <span class="wf-btn ac" style="font-size:12px">Play &amp; learn</span>
+    </div>
+    <div style="flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:8px;align-items:center;border-left:1.5px dashed #ccc">
+      <div class="wf-h" style="font-size:16px">I'm in middle school 🚀</div>
+      <div class="wf-line" style="width:80%"></div>
+      <div class="wf-img" style="width:80px;height:60px">photo</div>
+      <span class="wf-btn" style="font-size:12px">Level up</span>
+    </div>
+  </div>
+  <div class="wf-note" style="padding:6px 16px">split hero routes each audience; copy tone changes per column</div>
+  <div class="wf-sec">
+    <div class="wf-h">One program, two views</div>
+    <div style="display:flex;gap:8px;margin-top:10px;font-size:12.5px">
+      <div class="wf-card" style="flex:1"><b>Young coders see:</b><div class="wf-line" style="margin-top:6px"></div><div class="wf-line" style="margin-top:5px;width:70%"></div><div style="margin-top:6px">games · badges · levels</div></div>
+      <div class="wf-card" style="flex:1"><b>Teens see:</b><div class="wf-line" style="margin-top:6px"></div><div class="wf-line" style="margin-top:5px;width:70%"></div><div style="margin-top:6px">real code · rankings · algorithms</div></div>
+    </div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">Learn → Qualify → Compete</div>
+    <div style="display:flex;gap:8px;margin-top:8px"><div class="wf-card" style="flex:1;text-align:center;font-size:12px">Learn</div><div class="wf-card" style="flex:1;text-align:center;font-size:12px">Qualify</div><div class="wf-card" style="flex:1;text-align:center;font-size:12px">Compete</div></div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">4 categories · free entry</div>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><span class="wf-chip">Gr 1–2</span><span class="wf-chip">Gr 3–4</span><span class="wf-chip">Gr 5–6</span><span class="wf-chip" style="border-color:var(--wf-ac,#0fa3a3);color:var(--wf-acd,#0d8f8f)">Gr 7–9</span></div>
+    <div class="wf-line" style="margin-top:8px;width:80%"></div>
+  </div>
+  <div class="wf-sec" style="display:flex;gap:10px">
+    <div class="wf-img" style="flex:1;height:60px">awards</div>
+    <div style="flex:1.3"><b>Finalists win big</b><div class="wf-line" style="margin-top:6px"></div><div class="wf-line" style="margin-top:5px;width:70%"></div></div>
+  </div>
+  <div class="wf-sec">
+    <div class="wf-h">Testimonials + FAQ + Sponsors</div>
+    <div class="wf-line" style="margin-top:8px"></div><div class="wf-line" style="margin-top:5px;width:85%"></div>
+    <div class="wf-note" style="margin-top:6px">compressed lower page — hero does the heavy lifting</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 1e Sign-in: role picker ============ -->
+<div class="dv-opt" id="1e">
+<div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Sign-in A — grade picker first, login method matches age</div>
+<div class="dv-card wf" style="width:300px">
+  <div style="padding:20px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
+    <div style="font-weight:700">⌘ Million Coders</div>
+    <div class="wf-h">Pick your grade to sign in</div>
+    <div class="wf-card" style="width:100%;display:flex;gap:10px;align-items:center;background:var(--wf-acbg,#eafafa);border-color:var(--wf-ac,#0fa3a3)"><div class="wf-img" style="width:40px;height:40px;border-radius:50%">🐣</div><div style="text-align:left"><b>Grades 1–2</b><div style="font-size:11.5px;color:#888">picture code, no typing</div></div></div>
+    <div class="wf-card" style="width:100%;display:flex;gap:10px;align-items:center"><div class="wf-img" style="width:40px;height:40px;border-radius:50%">👾</div><div style="text-align:left"><b>Grades 3–6</b><div style="font-size:11.5px;color:#888">username + PIN</div></div></div>
+    <div class="wf-card" style="width:100%;display:flex;gap:10px;align-items:center"><div class="wf-img" style="width:40px;height:40px;border-radius:50%">🚀</div><div style="text-align:left"><b>Grades 7–9</b><div style="font-size:11.5px;color:#888">email + password</div></div></div>
+    <div class="wf-note">every account is a student account; login method matches age — youngest never type</div>
+    <div style="font-size:12px">New here? <u>Create a free account</u></div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 1f Sign-in: tabbed one-form ============ -->
+<div class="dv-opt" id="1f">
+<div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Sign-in B — one card, picture-code / password tabs by age</div>
+<div class="dv-card wf" style="width:300px">
+  <div style="padding:20px 18px;display:flex;flex-direction:column;gap:10px">
+    <div style="font-weight:700;text-align:center">⌘ Million Coders</div>
+    <div style="display:flex;border:1.5px solid #333;border-radius:16px;overflow:hidden;text-align:center;font-size:13px">
+      <div style="flex:1;background:var(--wf-ac,#0fa3a3);color:#fff;padding:5px">Picture code 👾</div>
+      <div style="flex:1;padding:5px">Password</div>
+    </div>
+    <div class="wf-input">My username…</div>
+    <div>
+      <div style="font-size:12.5px;margin-bottom:5px">Tap your 3 secret pictures:</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+        <div class="wf-img" style="height:38px">🐱</div><div class="wf-img" style="height:38px">🚀</div><div class="wf-img" style="height:38px">🍕</div><div class="wf-img" style="height:38px">⚽</div>
+        <div class="wf-img" style="height:38px">🎈</div><div class="wf-img" style="height:38px">🐸</div><div class="wf-img" style="height:38px">🌟</div><div class="wf-img" style="height:38px">🎮</div>
+      </div>
+      <div class="wf-note" style="margin-top:5px">picture password for early graders; password tab for older students</div>
+    </div>
+    <span class="wf-btn ac" style="text-align:center">Let's go!</span>
+    <div style="font-size:12px;text-align:center">Forgot? Reset with your recovery code · <u>New account</u></div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 1g Sign-in: parent hub + kid profiles ============ -->
+<div class="dv-opt" id="1g">
+<div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>Sign-in C — coder-code card; one short code, no email needed</div>
+<div class="dv-card wf" style="width:300px">
+  <div style="padding:20px 18px;display:flex;flex-direction:column;gap:10px">
+    <div style="font-weight:700;text-align:center">⌘ Million Coders</div>
+    <div class="wf-h" style="text-align:center;font-size:15px">Sign in with your coder code</div>
+    <div style="display:flex;gap:6px;justify-content:center">
+      <div class="wf-input" style="width:26px;text-align:center">M</div>
+      <div class="wf-input" style="width:26px;text-align:center">7</div>
+      <div class="wf-input" style="width:26px;text-align:center">K</div>
+      <div class="wf-input" style="width:26px;text-align:center">·</div>
+      <div class="wf-input" style="width:26px;text-align:center">·</div>
+      <div class="wf-input" style="width:26px;text-align:center">·</div>
+    </div>
+    <div style="text-align:center"><div class="wf-img" style="width:52px;height:52px;border-radius:50%;margin:0 auto">👾</div><div style="font-size:12px;margin-top:4px">Hi Youssef! Is this you?</div></div>
+    <span class="wf-btn ac" style="text-align:center">Yes, let's code!</span>
+    <div style="font-size:12px;text-align:center">Lost your card? <u>Get a new code</u></div>
+    <div class="wf-note">every student gets a printable coder-code card at registration; avatar confirm prevents typos; no email for young grades</div>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "hi-fi <a class="dv-oid" href="#1a">1a</a> with sign-in <a class="dv-oid" href="#1f">1f</a>" · "mix <a class="dv-oid" href="#1b">1b</a>'s structure with <a class="dv-oid" href="#1c">1c</a>'s journey map" · "show the Arabic RTL version of one"</p>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accentPalette&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:[&quot;#0fa3a3&quot;,&quot;#0d8f8f&quot;,&quot;#eafafa&quot;],&quot;options&quot;:[[&quot;#0fa3a3&quot;,&quot;#0d8f8f&quot;,&quot;#eafafa&quot;],[&quot;#2a6fdb&quot;,&quot;#1f56b0&quot;,&quot;#e8f0fc&quot;],[&quot;#e07a2f&quot;,&quot;#b35f1f&quot;,&quot;#fdf0e4&quot;],[&quot;#7c5cd6&quot;,&quot;#5f43ad&quot;,&quot;#f0ebfc&quot;]],&quot;tsType&quot;:&quot;string[]&quot;,&quot;section&quot;:&quot;Wireframe style&quot;},&quot;showNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Wireframe style&quot;}}">
+class Component extends DCLogic {
+  applyTweaks() {
+    const fallback = ['#0fa3a3', '#0d8f8f', '#eafafa'];
+    let pal = this.props.accentPalette ?? fallback;
+    if (!Array.isArray(pal)) pal = [pal, pal, fallback[2]];
+    const s = document.body.style;
+    s.setProperty('--wf-ac', pal[0] ?? fallback[0]);
+    s.setProperty('--wf-acd', pal[1] ?? pal[0] ?? fallback[1]);
+    s.setProperty('--wf-acbg', pal[2] ?? fallback[2]);
+    s.setProperty('--wf-note-d', (this.props.showNotes ?? true) ? 'block' : 'none');
+  }
+  componentDidMount() { this.applyTweaks(); }
+  componentDidUpdate() { this.applyTweaks(); }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

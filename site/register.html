@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register — Million Coders</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/mc.css">
+</head>
+<body>
+<div class="auth-wrap" style="background:radial-gradient(900px 500px at 50% -10%,#ffe9d1 0%,#f2fbfb 60%)">
+  <header class="auth-hdr">
+    <a href="index.html" class="mc-logo"><div class="mc-logo-tile" style="width:36px;height:36px;font-size:18px">M</div><span class="mc-logo-name" style="font-size:20px" id="brand"></span></a>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="lang-btn" onclick="MC.toggleLang()" id="langBtn"></button>
+      <a href="signin.html" style="font-weight:800;font-size:14px" id="haveAcc"></a>
+    </div>
+  </header>
+  <main class="auth-main">
+    <div style="width:min(480px,100%);display:flex;flex-direction:column;gap:18px">
+      <div style="text-align:center;display:flex;flex-direction:column;gap:6px">
+        <div id="freeBadge" style="align-self:center;color:#BF5D00;background:#FFAB4D;border-radius:999px;padding:5px 16px;font:800 13px var(--body);transform:rotate(-2deg);box-shadow:0 3px 0 #d98a2b"></div>
+        <h1 style="margin:8px 0 0;font:800 34px var(--display)" id="heading"></h1>
+        <p style="margin:0;font-size:16px;font-weight:600;color:var(--muted)" id="subheading"></p>
+      </div>
+      <div id="stepBox"></div>
+    </div>
+  </main>
+  <footer class="auth-foot" id="foot"></footer>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var ar = MC.ar;
+  var t = ar ? {
+    haveAccount: 'لديك حساب؟ سجّل الدخول', freeBadge: '🎉 التسجيل مجاني', arrow: '←',
+    fullName: 'الاسم الكامل', fullNamePh: 'مثال: آية بن صالح', myGrade: 'سنتي الدراسية',
+    pickAvatar: 'اختر صورتك الرمزية', chooseUsername: 'اختر اسم مستخدم', usernamePh: 'مثال: نينجا-الكود-7',
+    choosePictures: 'اختر 3 صور سرية — هذا رمزك للدخول 🤫', choosePin: 'اختر رمزًا سريًا من 4 أرقام',
+    email: 'البريد الإلكتروني', password: 'كلمة المرور', createBtn: 'أنشئ حسابي', notMyGrade: 'ليست سنتي →',
+    doneTitle: 'مرحبًا بك بين المبرمجين!',
+    doneBody: 'تم إنشاء حسابك. سجّل الدخول الآن وابدأ أول درس في رحلتك نحو النهائيات الوطنية.',
+    doneCta: 'تسجيل الدخول', picked: 'اخترت ', gradeWord: 'السنة',
+    errFill: 'أكمل كل الخانات المطلوبة أولًا.', errPics: 'اختر 3 صور سرية.', errPin: 'الرمز السري يجب أن يكون 4 أرقام.',
+    errTaken: 'هذا الاسم/البريد مستعمل — اختر غيره.',
+    headings: { picker: ['انضم إلى المغامرة!', 'اختر سنتك الدراسية للبدء'], form: ['أنشئ حسابك', 'دقيقة واحدة وتنطلق 🚀'] },
+    grades: [
+      ['🐣', 'السنوات 1–2', 'المستكشفون', '#ffe9d1', 'young'],
+      ['👾', 'السنوات 3–6', 'البنّاؤون والمبدعون', '#e6f6f6', 'mid'],
+      ['🚀', 'السنوات 7–9', 'الأبطال', '#dbe7e8', 'older']
+    ]
+  } : {
+    haveAccount: 'Have an account? Sign in', freeBadge: '🎉 Registration is free', arrow: '→',
+    fullName: 'Full name', fullNamePh: 'e.g. Aya Ben Salah', myGrade: 'My grade',
+    pickAvatar: 'Pick your avatar', chooseUsername: 'Choose a username', usernamePh: 'e.g. code-ninja-7',
+    choosePictures: 'Pick 3 secret pictures — this is your login code 🤫', choosePin: 'Choose a 4-digit secret PIN',
+    email: 'Email', password: 'Password', createBtn: 'Create my account', notMyGrade: '← Not my grade',
+    doneTitle: 'Welcome, coder!',
+    doneBody: 'Your account is ready. Sign in now and start your first lesson on the road to the national finals.',
+    doneCta: 'Sign in', picked: 'Picked ', gradeWord: 'Grade',
+    errFill: 'Please fill in all the required fields first.', errPics: 'Pick 3 secret pictures.', errPin: 'The PIN must be 4 digits.',
+    errTaken: 'That username/email is already used — pick another.',
+    headings: { picker: ['Join the adventure!', 'Pick your grade to get started'], form: ['Create your account', 'One minute and you’re in 🚀'] },
+    grades: [
+      ['🐣', 'Grades 1–2', 'Explorers', '#ffe9d1', 'young'],
+      ['👾', 'Grades 3–6', 'Builders & Creators', '#e6f6f6', 'mid'],
+      ['🚀', 'Grades 7–9', 'Champions', '#dbe7e8', 'older']
+    ]
+  };
+  var PICS = ['🐱', '🚀', '🍕', '⚽', '🎈', '🐸', '🌟', '🎮'];
+  var AVATARS = ['🦊', '🐼', '🦁', '🐙', '🦄', '🤖'];
+  var TIER_GRADES = { young: [1, 2], mid: [3, 4, 5, 6], older: [7, 8, 9] };
+  var s = { step: 'picker', tier: null, grade: null, avatar: null, picks: [] };
+
+  document.getElementById('brand').textContent = MC.tr(MC.T.brand);
+  document.getElementById('langBtn').textContent = ar ? 'ع | EN' : 'EN | ع';
+  document.getElementById('haveAcc').textContent = t.haveAccount;
+  document.getElementById('freeBadge').textContent = t.freeBadge;
+  document.getElementById('foot').textContent = MC.tr(MC.T.footerOrg);
+
+  window.pickTier = function (tier) { s = { step: 'form', tier: tier, grade: null, avatar: null, picks: [] }; render(); };
+  window.backToPicker = function () { s.step = 'picker'; render(); };
+  window.pickGradeChip = function (g) { s.grade = g; render(); };
+  window.pickAvatar = function (i) { s.avatar = AVATARS[i]; render(); };
+  window.tapPic = function (i) {
+    var e = PICS[i], at = s.picks.indexOf(e);
+    if (at >= 0) s.picks.splice(at, 1); else if (s.picks.length < 3) s.picks.push(e);
+    render();
+  };
+  window.pinKey = function (el, i) { if (el.value.length === 1 && i < 3) document.getElementById('p' + (i + 1)).focus(); };
+
+  function err(msg) { var b = document.getElementById('err'); b.textContent = msg; b.style.display = 'block'; }
+  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+  window.submitForm = function () {
+    var name = val('inpName');
+    if (!name || !s.grade) return err(t.errFill);
+    var acc = { id: 'u' + Date.now(), name: name, grade: s.grade, tier: s.tier, createdAt: new Date().toISOString() };
+    if (s.tier === 'young') {
+      var u1 = val('inpUser');
+      if (!u1 || !s.avatar) return err(t.errFill);
+      if (s.picks.length !== 3) return err(t.errPics);
+      if (MC.findAccount(function (a) { return a.username === u1; })) return err(t.errTaken);
+      acc.username = u1; acc.avatar = s.avatar; acc.pics = s.picks.slice();
+    } else if (s.tier === 'mid') {
+      var u2 = val('inpUser');
+      var pin = ['p0', 'p1', 'p2', 'p3'].map(function (id) { return val(id); }).join('');
+      if (!u2) return err(t.errFill);
+      if (!/^\d{4}$/.test(pin)) return err(t.errPin);
+      if (MC.findAccount(function (a) { return a.username === u2; })) return err(t.errTaken);
+      acc.username = u2; acc.pin = pin; acc.avatar = '👾';
+    } else {
+      var em = val('inpEmail').toLowerCase(), pw = document.getElementById('inpPw').value;
+      if (!em || !pw) return err(t.errFill);
+      if (MC.findAccount(function (a) { return a.email === em; })) return err(t.errTaken);
+      acc.email = em; acc.password = pw; acc.avatar = '🚀';
+    }
+    MC.addAccount(acc);
+    s.step = 'done'; render();
+  };
+
+  function render() {
+    var box = document.getElementById('stepBox');
+    var showHead = s.step !== 'done';
+    document.getElementById('heading').textContent = showHead ? t.headings[s.step][0] : '';
+    document.getElementById('subheading').textContent = showHead ? t.headings[s.step][1] : '';
+
+    if (s.step === 'picker') {
+      box.innerHTML = '<div class="pop" style="display:flex;flex-direction:column;gap:12px">' +
+        t.grades.map(function (g) {
+          return '<button class="grade-opt" onclick="pickTier(\'' + g[4] + '\')">' +
+            '<div style="width:52px;height:52px;border-radius:50%;background:' + g[3] + ';display:flex;align-items:center;justify-content:center;font-size:26px;flex:none">' + g[0] + '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:2px"><span style="font:800 19px var(--display)">' + g[1] + '</span><span style="font-size:13.5px;font-weight:700;color:var(--muted)">' + g[2] + '</span></div>' +
+            '<span style="margin-inline-start:auto;color:#BF5D00;font-size:22px;font-weight:800">' + t.arrow + '</span></button>';
+        }).join('') + '</div>';
+      return;
+    }
+    if (s.step === 'done') {
+      box.innerHTML = '<div class="auth-card pop" style="padding:36px 28px;align-items:center;text-align:center;gap:14px">' +
+        '<div style="font-size:56px">🎉</div>' +
+        '<h2 style="margin:0;font:800 26px var(--display)">' + t.doneTitle + '</h2>' +
+        '<p style="margin:0;font-size:15.5px;line-height:1.6;font-weight:600;color:var(--muted)">' + t.doneBody + '</p>' +
+        '<a href="signin.html" class="btn btn-orange" style="padding:14px 28px;font-size:17px;color:#7a4200;box-shadow:0 5px 0 #d98a2b">' + t.doneCta + '</a></div>';
+      return;
+    }
+
+    // form step — preserve typed values across re-renders
+    var keep = {};
+    ['inpName', 'inpUser', 'inpEmail', 'inpPw', 'p0', 'p1', 'p2', 'p3'].forEach(function (id) {
+      var el = document.getElementById(id); if (el) keep[id] = el.value;
+    });
+
+    var html = '<div class="auth-card pop">' +
+      '<label class="field">' + t.fullName + '<input id="inpName" class="mc-input" placeholder="' + t.fullNamePh + '"></label>' +
+      '<div style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:800;font-size:15px">' + t.myGrade + '</span>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      TIER_GRADES[s.tier].map(function (g) {
+        var on = s.grade === g;
+        return '<button onclick="pickGradeChip(' + g + ')" style="border:2.5px solid ' + (on ? '#BF5D00' : 'var(--border)') + ';background:' + (on ? '#FFAB4D' : '#fff') + ';color:' + (on ? '#7a4200' : 'var(--ink)') + ';border-radius:999px;padding:8px 18px;font:800 15px var(--body);cursor:pointer">' + t.gradeWord + ' ' + g + '</button>';
+      }).join('') + '</div></div>';
+
+    if (s.tier === 'young') {
+      html += '<div style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:800;font-size:15px">' + t.pickAvatar + '</span>' +
+        '<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">' +
+        AVATARS.map(function (a, i) {
+          var on = s.avatar === a;
+          return '<button onclick="pickAvatar(' + i + ')" style="aspect-ratio:1;border:2.5px solid ' + (on ? '#BF5D00' : 'var(--border)') + ';background:' + (on ? '#ffe9d1' : '#f8fdfd') + ';border-radius:50%;font-size:24px;cursor:pointer">' + a + '</button>';
+        }).join('') + '</div></div>';
+    }
+    if (s.tier === 'young' || s.tier === 'mid') {
+      html += '<label class="field">' + t.chooseUsername + '<input id="inpUser" class="mc-input" placeholder="' + t.usernamePh + '"></label>';
+    }
+    if (s.tier === 'young') {
+      html += '<div style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:800;font-size:15px">' + t.choosePictures + '</span>' +
+        '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">' +
+        PICS.map(function (e, i) {
+          return '<button class="pic-btn' + (s.picks.indexOf(e) >= 0 ? ' on' : '') + '" onclick="tapPic(' + i + ')">' + e + '</button>';
+        }).join('') + '</div>' +
+        '<span style="font-size:13px;font-weight:700;color:var(--muted);text-align:center">' + t.picked + s.picks.length + ' / 3</span></div>';
+    }
+    if (s.tier === 'mid') {
+      html += '<div style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:800;font-size:15px">' + t.choosePin + '</span>' +
+        '<div style="display:flex;gap:10px;justify-content:center" dir="ltr">' +
+        [0, 1, 2, 3].map(function (i) { return '<input id="p' + i + '" maxlength="1" inputmode="numeric" class="pin-box" oninput="pinKey(this,' + i + ')">'; }).join('') +
+        '</div></div>';
+    }
+    if (s.tier === 'older') {
+      html += '<label class="field">' + t.email + '<input id="inpEmail" type="email" class="mc-input" placeholder="you@example.com"></label>' +
+        '<label class="field">' + t.password + '<input id="inpPw" type="password" class="mc-input" placeholder="••••••••"></label>';
+    }
+    html += '<div id="err" class="form-err" style="display:none"></div>' +
+      '<button class="btn btn-teal" style="padding:15px;font-size:18px;box-shadow:0 5px 0 var(--teal-dark)" onclick="submitForm()">' + t.createBtn + '</button>' +
+      '<button class="btn-ghost" onclick="backToPicker()">' + t.notMyGrade + '</button></div>';
+    box.innerHTML = html;
+    Object.keys(keep).forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.value = keep[id];
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

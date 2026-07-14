@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  Django-ready static page — generated from site/ on 2026-07-14.
+  All auth / progress / storage JS has been removed; the sample content below is
+  what the client JS rendered for a signed-in demo student (Youssef, grade 8).
+  Replace sample values with Django template variables. Reference behavior lives
+  in ../site/assets/js/ (app.js = auth+progress, judge.js = Pyodide judge).
+  Source: site/register.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register — Million Coders</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/mc.css">
+</head>
+<body>
+<div class="auth-wrap" style="background:radial-gradient(900px 500px at 50% -10%,#ffe9d1 0%,#f2fbfb 60%)">
+  <header class="auth-hdr">
+    <a href="index.html" class="mc-logo"><div class="mc-logo-tile" style="width:36px;height:36px;font-size:18px">M</div><span class="mc-logo-name" style="font-size:20px" id="brand">Million Coders</span></a>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="lang-btn" id="langBtn">EN | ع</button>
+      <a href="signin.html" style="font-weight:800;font-size:14px" id="haveAcc">Have an account? Sign in</a>
+    </div>
+  </header>
+  <main class="auth-main">
+    <div style="width:min(480px,100%);display:flex;flex-direction:column;gap:18px">
+      <div style="text-align:center;display:flex;flex-direction:column;gap:6px">
+        <div id="freeBadge" style="align-self:center;color:#BF5D00;background:#FFAB4D;border-radius:999px;padding:5px 16px;font:800 13px var(--body);transform:rotate(-2deg);box-shadow:0 3px 0 #d98a2b">🎉 Registration is free</div>
+        <h1 style="margin:8px 0 0;font:800 34px var(--display)" id="heading">Create your account</h1>
+        <p style="margin:0;font-size:16px;font-weight:600;color:var(--muted)" id="subheading">One minute and you’re in 🚀</p>
+      </div>
+      <div id="stepBox"><div class="auth-card pop"><label class="field">Full name<input id="inpName" class="mc-input" placeholder="e.g. Aya Ben Salah"></label><div style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:800;font-size:15px">My grade</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button style="border:2.5px solid var(--border);background:#fff;color:var(--ink);border-radius:999px;padding:8px 18px;font:800 15px var(--body);cursor:pointer">Grade 3</button><button style="border:2.5px solid var(--border);background:#fff;color:var(--ink);border-radius:999px;padding:8px 18px;font:800 15px var(--body);cursor:pointer">Grade 4</button><button style="border:2.5px solid var(--border);background:#fff;color:var(--ink);border-radius:999px;padding:8px 18px;font:800 15px var(--body);cursor:pointer">Grade 5</button><button style="border:2.5px solid var(--border);background:#fff;color:var(--ink);border-radius:999px;padding:8px 18px;font:800 15px var(--body);cursor:pointer">Grade 6</button></div></div><label class="field">Choose a username<input id="inpUser" class="mc-input" placeholder="e.g. code-ninja-7"></label><div style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:800;font-size:15px">Choose a 4-digit secret PIN</span><div style="display:flex;gap:10px;justify-content:center" dir="ltr"><input id="p0" maxlength="1" inputmode="numeric" class="pin-box"><input id="p1" maxlength="1" inputmode="numeric" class="pin-box"><input id="p2" maxlength="1" inputmode="numeric" class="pin-box"><input id="p3" maxlength="1" inputmode="numeric" class="pin-box"></div></div><div id="err" class="form-err" style="display:none"></div><button class="btn btn-teal" style="padding:15px;font-size:18px;box-shadow:0 5px 0 var(--teal-dark)">Create my account</button><button class="btn-ghost">← Not my grade</button></div></div>
+    </div>
+  </main>
+  <footer class="auth-foot" id="foot">Organized by ATAST · Tunisia 🇹🇳</footer>
+</div>
+</body>
+</html>

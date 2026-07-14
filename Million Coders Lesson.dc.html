@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Baloo+Bhaijaan+2:wght@500;600;700;800&amp;family=Nunito:wght@500;600;700;800&amp;family=Cairo:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito','Cairo',sans-serif;background:#f2fbfb;color:#123a3f}
+a{color:#0d8f8f;text-decoration:none}a:hover{color:#0a6f6f}
+</style>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:50;background:rgba(242,251,251,.94);backdrop-filter:blur(8px);border-bottom:2px solid #d5efef">
+  <div style="max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="Million Coders Training.dc.html" style="display:flex;align-items:center;gap:12px;color:#123a3f;font-weight:800;font-size:14.5px">
+      <div style="width:38px;height:38px;background:#0fa3a3;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 19px 'Baloo 2','Baloo Bhaijaan 2',cursive;transform:rotate(-6deg);box-shadow:0 3px 0 #0a6f6f">M</div>
+      {{ t.backTrack }}
+    </a>
+    <div style="font:800 17px 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.crumb }}</div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="background:#e6f6f6;color:#0a6f6f;border-radius:999px;padding:5px 13px;font:800 13px 'Nunito','Cairo',sans-serif">{{ t.lessonPos }}</span>
+      <button onClick="{{ toggleLang }}" style="border:2px solid #0fa3a3;background:#fff;color:#0d8f8f;border-radius:999px;padding:5px 12px;font:700 13px 'Nunito','Cairo',sans-serif;cursor:pointer">{{ langLabel }}</button>
+    </div>
+  </div>
+</header>
+
+<main style="max-width:1120px;margin:0 auto;padding:28px 24px 72px;display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start">
+
+  <div style="display:flex;flex-direction:column;gap:18px">
+    <h1 style="margin:0;font:800 30px 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.lessonTitle }}</h1>
+
+    <!-- video -->
+    <div style="background:#123a3f;border-radius:22px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 120%,#0fa3a3 0%,transparent 60%);opacity:.4"></div>
+      <button onClick="{{ noop }}" style="width:84px;height:84px;border-radius:50%;background:#FFAB4D;border:none;color:#7a4200;font-size:32px;cursor:pointer;box-shadow:0 6px 0 #d98a2b;position:relative" style-hover="transform:scale(1.06)">▶</button>
+      <span style="position:absolute;bottom:16px;inset-inline-start:20px;color:#9fd4d4;font:700 13px 'Nunito','Cairo',sans-serif">{{ t.videoMeta }}</span>
+    </div>
+
+    <!-- materials row -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="#" style="background:#fff;border:2px solid #d5efef;border-radius:999px;padding:9px 18px;font:800 14px 'Nunito','Cairo',sans-serif;color:#123a3f" style-hover="border-color:#FFAB4D">📄 {{ t.pdfLesson }}</a>
+      <a href="#" style="background:#fff;border:2px solid #d5efef;border-radius:999px;padding:9px 18px;font:800 14px 'Nunito','Cairo',sans-serif;color:#123a3f" style-hover="border-color:#FFAB4D">🗒️ {{ t.transcript }}</a>
+      <a href="#" style="background:#ffe9d1;border:2px solid #FFAB4D;border-radius:999px;padding:9px 18px;font:800 14px 'Nunito','Cairo',sans-serif;color:#BF5D00" style-hover="transform:translateY(-2px)">👪 {{ t.parentGuide }}</a>
+    </div>
+
+    <p style="margin:0;font-size:16px;line-height:1.7;font-weight:600;color:#3b6367;max-width:640px">{{ t.lessonBody }}</p>
+
+    <!-- quick check -->
+    <div style="background:#fff;border:2.5px solid #d5efef;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:22px">✏️</span>
+        <span style="font:800 18px 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.quickCheck }}</span>
+        <span style="background:#e6f6f6;color:#0a6f6f;border-radius:999px;padding:3px 11px;font:800 11.5px 'Nunito','Cairo',sans-serif">{{ t.autoGraded }}</span>
+      </div>
+      <div style="font-size:15.5px;font-weight:700">{{ t.question }}</div>
+      <div style="background:#f7f9f9;border-radius:14px;padding:14px 18px;font:600 14px ui-monospace,Menlo,monospace;color:#265055" dir="ltr">i = 0<br>while i &lt; 3:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("go")<br>&nbsp;&nbsp;&nbsp;&nbsp;i = i + 1</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ answers }}" as="a" hint-placeholder-count="3">
+          <button onClick="{{ a.pick }}" style="text-align:start;background:{{ a.bg }};border:2.5px solid {{ a.border }};border-radius:14px;padding:13px 18px;font:700 15px 'Nunito','Cairo',sans-serif;color:#123a3f;cursor:pointer" style-hover="border-color:#0fa3a3">{{ a.label }}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ feedback }}" hint-placeholder-val="{{ false }}">
+        <div style="background:{{ fbBg }};border:2px solid {{ fbBorder }};border-radius:14px;padding:12px 18px;font-weight:800;font-size:14.5px;color:{{ fbColor }}">{{ fbText }}</div>
+      </sc-if>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px">
+      <a href="#" style="background:#fff;border:2.5px solid #123a3f;color:#123a3f;border-radius:999px;padding:12px 24px;font:800 15px 'Nunito','Cairo',sans-serif" style-hover="background:#123a3f;color:#fff">{{ t.prev }}</a>
+      <a href="Million Coders Training.dc.html" style="background:{{ nextBg }};color:{{ nextFg }};border-radius:999px;padding:12px 26px;font:800 15px 'Nunito','Cairo',sans-serif;box-shadow:0 4px 0 {{ nextShadow }};pointer-events:{{ nextPe }}" style-hover="transform:translateY(2px)">{{ t.next }}</a>
+    </div>
+  </div>
+
+  <!-- sidebar -->
+  <aside style="background:#fff;border:2.5px solid #d5efef;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px;position:sticky;top:84px">
+    <div style="font:800 17px 'Baloo 2','Baloo Bhaijaan 2',cursive;margin-bottom:8px">{{ t.moduleTitle }}</div>
+    <sc-for list="{{ sidebar }}" as="it" hint-placeholder-count="6">
+      <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:{{ it.bg }};font-weight:{{ it.weight }};font-size:14px;color:{{ it.color }};opacity:{{ it.opacity }}">
+        <span>{{ it.icon }}</span><span>{{ it.label }}</span>
+      </div>
+    </sc-for>
+    <div style="border-top:2px dashed #d5efef;margin-top:10px;padding-top:12px;font-size:12.5px;font-weight:700;color:#3b6367">{{ t.gateNote }}</div>
+  </aside>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { picked: null, lang: localStorage.getItem('mc-lang') || 'en' };
+  applyLang() {
+    document.documentElement.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = this.state.lang;
+  }
+  componentDidMount() { this.applyLang(); }
+  componentDidUpdate() { this.applyLang(); }
+  renderVals() {
+    const ar = this.state.lang === 'ar';
+    const picked = this.state.picked;
+    const correct = picked === 1;
+    const t = ar ? {
+      backTrack: '→ بايثون · المستوى 1', crumb: 'الوحدة 2 · الحلقات والمنطق', lessonPos: 'الدرس 3/5',
+      lessonTitle: 'الدرس 3 · حلقات while', videoMeta: '🎬 08:42 · بالعربية مع ترجمة',
+      pdfLesson: 'ملف الدرس PDF', transcript: 'النص الكامل', parentGuide: 'دليل الولي',
+      lessonBody: 'حلقة while تعيد تنفيذ الكود ما دام الشرط صحيحًا. في هذا الدرس نتعلم متى نستخدمها بدل for، وكيف نتجنب الحلقات اللانهائية.',
+      quickCheck: 'تحقق سريع', autoGraded: 'تصحيح آلي', question: 'كم مرة سيُطبع "go"؟',
+      prev: '→ السابق', next: 'أنهيت → التالي',
+      moduleTitle: 'الوحدة 2 · الحلقات', gateNote: '🔒 "التالي" يتطلب إجابة صحيحة على التحقق السريع.',
+    } : {
+      backTrack: '← Python · Level 1', crumb: 'Module 2 · Loops & logic', lessonPos: 'Lesson 3/5',
+      lessonTitle: 'Lesson 3 · While loops', videoMeta: '🎬 08:42 · Arabic with subtitles',
+      pdfLesson: 'Lesson PDF', transcript: 'Transcript', parentGuide: 'Parent guide',
+      lessonBody: 'A while loop repeats code as long as a condition is true. In this lesson you\u2019ll learn when to prefer it over for — and how to avoid infinite loops.',
+      quickCheck: 'Quick check', autoGraded: 'Auto-graded', question: 'How many times will "go" be printed?',
+      prev: '← Previous', next: 'Mark done → next',
+      moduleTitle: 'Module 2 · Loops', gateNote: '🔒 "Next" unlocks after a correct quick-check answer.',
+    };
+    const labels = ['2', '3', ar ? 'إلى ما لا نهاية' : 'Forever'];
+    return {
+      t,
+      langLabel: ar ? 'ع | EN' : 'EN | ع',
+      toggleLang: () => { const lang = ar ? 'en' : 'ar'; localStorage.setItem('mc-lang', lang); this.setState({ lang }); },
+      noop: () => {},
+      answers: labels.map((label, i) => ({
+        label,
+        pick: () => this.setState({ picked: i }),
+        border: picked === i ? (i === 1 ? '#0fa3a3' : '#e0442c') : '#d5efef',
+        bg: picked === i ? (i === 1 ? '#e6f6f6' : '#ffe4e0') : '#fff',
+      })),
+      feedback: picked !== null,
+      fbText: correct ? (ar ? '✅ صحيح! الشرط يفشل عندما i = 3.' : '✅ Correct! The condition fails when i reaches 3.') : (ar ? '❌ ليس تمامًا — تتبّع قيمة i في كل دورة وحاول مجددًا.' : '❌ Not quite — trace the value of i each round and try again.'),
+      fbBg: correct ? '#e6f6f6' : '#ffe4e0',
+      fbBorder: correct ? '#0fa3a3' : '#e0442c',
+      fbColor: correct ? '#0a6f6f' : '#a03e22',
+      nextBg: correct ? '#0fa3a3' : '#cfe0e0',
+      nextFg: correct ? '#fff' : '#7d9a9c',
+      nextShadow: correct ? '#0a6f6f' : '#b7cccc',
+      nextPe: correct ? 'auto' : 'none',
+      sidebar: [
+        { icon: '✅', label: ar ? '1 · حلقات for' : '1 · For loops', bg: 'transparent', weight: '700', color: '#3b6367', opacity: '1' },
+        { icon: '✅', label: ar ? '2 · المجالات' : '2 · Ranges', bg: 'transparent', weight: '700', color: '#3b6367', opacity: '1' },
+        { icon: '▶️', label: ar ? '3 · حلقات while' : '3 · While loops', bg: '#e6f6f6', weight: '800', color: '#0a6f6f', opacity: '1' },
+        { icon: '🔒', label: ar ? '4 · الحلقات المتداخلة' : '4 · Nested loops', bg: 'transparent', weight: '700', color: '#3b6367', opacity: '.5' },
+        { icon: '🔒', label: ar ? '5 · تمارين' : '5 · Exercises', bg: 'transparent', weight: '700', color: '#3b6367', opacity: '.5' },
+        { icon: '🧪', label: ar ? 'اختبار الوحدة' : 'Module quiz', bg: 'transparent', weight: '700', color: '#3b6367', opacity: '.5' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

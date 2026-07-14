@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code judge — Million Coders</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/mc.css">
+<style>
+.judge-grid{display:grid;grid-template-columns:5fr 6fr;gap:22px;align-items:start}
+@media (max-width:900px){.judge-grid{grid-template-columns:1fr}}
+#code{display:block;width:100%;box-sizing:border-box;height:280px;background:transparent;border:none;outline:none;resize:vertical;color:#e8f7f7;padding:16px 18px;font:600 14.5px/1.6 ui-monospace,monospace;direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<header class="mc-hdr" id="hdr"></header>
+<main class="page wide" style="padding-top:26px" id="main"></main>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/judge.js"></script>
+<script>
+(function () {
+  MC.requireAuth();
+  MC.touchActivity();
+  document.getElementById('hdr').innerHTML = MC.appHeader('problems', true);
+
+  var ar = MC.ar, tr = MC.tr, esc = MC.esc;
+  var id = new URLSearchParams(location.search).get('id');
+  var prob = id && MC_HELP.findProblem(id);
+  if (!prob || prob.kind !== 'judge') { location.replace('404.html'); return; }
+  if (!MC_HELP.problemUnlocked(prob)) { location.href = 'problems.html'; return; } // locked isn't an error
+
+  var t = ar ? {
+    back: '→ كل المسائل', judgeTag: 'حكم آلي', statementH: 'المطلوب',
+    inputH: 'مثال إدخال', outputH: 'مثال إخراج', hintsH: 'تلميحات',
+    hintShow: 'أظهر تلميحًا (يكلف 5 XP)', hintNext: 'التلميح ظاهر ✓',
+    coachH: 'المدرب (آلي)', run: 'جرّب', submit: 'سلّم الحل',
+    loadingEngine: '⏳ يتم تحميل بايثون في متصفحك… (أول مرة قد تستغرق نصف دقيقة)',
+    running: '⚙️ يعمل…',
+    offline: 'تعذر تحميل مشغّل بايثون — تحتاج اتصالًا بالإنترنت في أول مرة.',
+    runOk: 'تم التشغيل ✓', runOkSub: 'الإخراج على المثال:',
+    runErr: 'خطأ في الكود 🐛', wrong: 'ليس بعد… حاول مجددًا!', okT: 'مقبول! 🎉',
+    testWord: 'اختبار', passedWord: 'نجحت', expected: 'المتوقع', got: 'إخراجك', already: '(محلولة سابقًا — دون XP إضافي)',
+    coachErr: 'برنامجك توقف بخطأ — اقرأ آخر سطر في الرسالة، غالبًا يخبرك بالسطر والمشكلة بالضبط.',
+    coachWrong: 'قارن إخراجك بالمتوقع حرفًا حرفًا — الفرق غالبًا في الفراغات أو سطر ناقص.',
+    coachOk: 'ممتاز! استعملت الحلقة بشكل صحيح. جرّب مسألة أصعب الآن؟'
+  } : {
+    back: '← All problems', judgeTag: 'Code judge', statementH: 'The task',
+    inputH: 'Sample input', outputH: 'Sample output', hintsH: 'Hints',
+    hintShow: 'Show a hint (costs 5 XP)', hintNext: 'Hint shown ✓',
+    coachH: 'Coach (automatic)', run: 'Run', submit: 'Submit',
+    loadingEngine: '⏳ Loading Python in your browser… (first time can take ~30s)',
+    running: '⚙️ Running…',
+    offline: 'Could not load the Python engine — you need internet the first time.',
+    runOk: 'Run finished ✓', runOkSub: 'Output on the sample:',
+    runErr: 'Your code crashed 🐛', wrong: 'Not yet… try again!', okT: 'Accepted! 🎉',
+    testWord: 'Test', passedWord: 'passed', expected: 'Expected', got: 'Your output', already: '(already solved — no extra XP)',
+    coachErr: 'Your program stopped with an error — read the last line of the message; it usually tells you the exact line and problem.',
+    coachWrong: 'Compare your output with the expected one character by character — the difference is usually a space or a missing line.',
+    coachOk: 'Excellent! Your loop works perfectly. Ready for a harder one?'
+  };
+
+  var hintShown = false;
+  var busy = false;
+
+  var mono = 'style="margin:0;background:var(--teal-tint);border-radius:12px;padding:12px 14px;font:700 14px ui-monospace,monospace;direction:ltr;text-align:left;white-space:pre-wrap"';
+
+  document.getElementById('main').innerHTML =
+    '<a href="problems.html" style="font:800 14.5px var(--body);text-decoration:underline">' + t.back + '</a>' +
+    '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0 20px">' +
+    '<h1 style="margin:0;font:800 30px var(--display)">' + prob.icon + ' ' + tr(prob.title) + '</h1>' +
+    '<span class="tag tag-teal">' + t.judgeTag + '</span>' +
+    '<span class="stars" style="font-size:15px">' + '★'.repeat(prob.diff) + '☆'.repeat(3 - prob.diff) + '</span>' +
+    '<span class="league-chip" style="font-size:12px;padding:4px 12px">Python</span></div>' +
+
+    '<div class="judge-grid pop">' +
+    '<div style="display:flex;flex-direction:column;gap:16px">' +
+      '<div class="card"><h2 style="margin:0 0 10px;font:800 18px var(--display)">' + t.statementH + '</h2>' +
+      '<p style="margin:0 0 14px;font-size:15px;line-height:1.65;font-weight:600;color:var(--muted)">' + tr(prob.statement) + '</p>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
+      '<div style="display:flex;flex-direction:column;gap:6px"><span style="font:800 12.5px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em">' + t.inputH + '</span><pre ' + mono + '>' + esc(prob.sampleIn) + '</pre></div>' +
+      '<div style="display:flex;flex-direction:column;gap:6px"><span style="font:800 12.5px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em">' + t.outputH + '</span><pre ' + mono + '>' + esc(prob.sampleOut) + '</pre></div></div></div>' +
+
+      '<div style="background:var(--yellow-tint);border:2.5px solid var(--border);border-radius:22px;padding:18px 22px;display:flex;flex-direction:column;gap:10px">' +
+      '<span style="font:800 15px var(--body)">💡 ' + t.hintsH + '</span>' +
+      '<p id="hintText" style="margin:0;font-size:14px;line-height:1.6;font-weight:600;color:var(--muted);display:none">' + tr(prob.hint) + '</p>' +
+      '<button id="hintBtn" style="align-self:start;border:2px solid var(--orange);background:#fff;color:var(--orange-text);border-radius:999px;padding:7px 16px;font:800 13px var(--body);cursor:pointer">' + t.hintShow + '</button></div>' +
+
+      '<div id="coach" style="display:none;background:var(--teal-tint);border:2.5px solid var(--teal);border-radius:22px;padding:18px 22px;gap:12px" class="pop">' +
+      '<span style="font-size:24px;flex:none">🤖</span>' +
+      '<div style="display:flex;flex-direction:column;gap:3px">' +
+      '<span style="font:800 14px var(--body);color:var(--teal-dark)">' + t.coachH + '</span>' +
+      '<p id="coachLine" style="margin:0;font-size:14px;line-height:1.6;font-weight:600;color:var(--ink)"></p></div></div>' +
+    '</div>' +
+
+    '<div style="display:flex;flex-direction:column;gap:14px">' +
+      '<div style="background:var(--dark);border-radius:22px;overflow:hidden;box-shadow:0 5px 0 var(--dark-shadow)">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--dark2)">' +
+      '<span style="font:800 13px var(--body);color:var(--dark-muted)">main.py</span>' +
+      '<span style="font:700 12px var(--body);color:#5f8f93">Python 3 · Pyodide</span></div>' +
+      '<textarea id="code" spellcheck="false"></textarea></div>' +
+      '<div style="display:flex;gap:12px">' +
+      '<button id="runBtn" class="btn btn-outline" style="flex:1;padding:12px;font-size:15px">▶ ' + t.run + '</button>' +
+      '<button id="submitBtn" class="btn btn-orange" style="flex:1;padding:12px;font-size:15px">🚀 ' + t.submit + '</button></div>' +
+      '<div id="status" style="display:none;font-weight:800;font-size:14px;color:var(--muted)"></div>' +
+      '<div id="verdict" style="display:none" class="pop"></div>' +
+    '</div></div>';
+
+  var codeEl = document.getElementById('code');
+  codeEl.value = prob.starter || '';
+
+  document.getElementById('hintBtn').onclick = function () {
+    if (hintShown) return;
+    hintShown = true;
+    MC.addXp(-5);
+    document.getElementById('hintText').style.display = 'block';
+    this.textContent = t.hintNext;
+    refreshXp();
+  };
+
+  function refreshXp() {
+    var chip = document.querySelector('.xp-chip');
+    if (chip) chip.textContent = '⚡ ' + MC.xp() + ' XP';
+  }
+  function status(msg) {
+    var el = document.getElementById('status');
+    if (!msg) { el.style.display = 'none'; return; }
+    el.style.display = 'block'; el.textContent = msg;
+  }
+  function onStatus(k) { status(k === 'loading-engine' ? t.loadingEngine : t.running); }
+
+  function verdict(icon, title, subHtml, bg, border) {
+    var v = document.getElementById('verdict');
+    v.style.display = 'block';
+    v.innerHTML = '<div style="background:' + bg + ';border:2.5px solid ' + border + ';border-radius:22px;padding:18px 22px;display:flex;gap:14px">' +
+      '<span style="font-size:30px;flex:none">' + icon + '</span>' +
+      '<div style="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1">' +
+      '<span style="font:800 17px var(--display)">' + title + '</span>' +
+      '<div style="font-size:13.5px;font-weight:700;color:var(--muted)">' + subHtml + '</div></div></div>';
+  }
+  function coach(line) {
+    var c = document.getElementById('coach');
+    c.style.display = 'flex';
+    document.getElementById('coachLine').textContent = line;
+  }
+  function fail(e) {
+    busy = false; status(null);
+    verdict('📡', t.runErr, esc(e && e.message === 'offline' ? t.offline : String(e)), 'var(--red-tint)', 'var(--red)');
+  }
+
+  document.getElementById('runBtn').onclick = function () {
+    if (busy) return; busy = true;
+    MCJudge.run(codeEl.value, prob.sampleIn, onStatus).then(function (r) {
+      busy = false; status(null);
+      if (r.err) {
+        verdict('🐛', t.runErr, '<pre ' + mono + '>' + esc(r.err) + '</pre>', 'var(--red-tint)', 'var(--red)');
+        coach(t.coachErr);
+      } else {
+        verdict('🖥️', t.runOk, t.runOkSub + '<pre ' + mono + '>' + esc(r.out || '') + '</pre>', '#fff', 'var(--border)');
+      }
+    }).catch(fail);
+  };
+
+  document.getElementById('submitBtn').onclick = function () {
+    if (busy) return; busy = true;
+    MCJudge.judge(codeEl.value, prob.tests, onStatus).then(function (res) {
+      busy = false; status(null);
+      if (res.passed === res.total) {
+        var was = MC.isSolved(prob.id);
+        MC.markSolved(prob.id, prob.xp, prob.diff);
+        refreshXp();
+        verdict('🏆', t.okT + (was ? ' ' + t.already : ' +' + prob.xp + ' XP'),
+          res.total + '/' + res.total + ' ' + t.testWord + ' ' + t.passedWord, 'var(--teal-tint)', 'var(--teal)');
+        coach(t.coachOk);
+      } else {
+        var f = res.firstFail;
+        var detail = t.testWord + ' ' + f.index + '/' + res.total;
+        if (f.err) detail += '<pre ' + mono + '>' + esc(f.err) + '</pre>';
+        else detail += '<div style="margin-top:6px">' + t.expected + ':<pre ' + mono + '>' + esc(f.expected) + '</pre>' +
+          t.got + ':<pre ' + mono + '>' + esc(f.got || '') + '</pre></div>';
+        verdict('🙈', t.wrong, detail, 'var(--red-tint)', 'var(--red)');
+        coach(f.err ? t.coachErr : t.coachWrong);
+      }
+    }).catch(fail);
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar — Million Coders</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/mc.css">
+<style>
+.cal-grid{display:grid;grid-template-columns:7fr 5fr;gap:22px;align-items:start}
+@media (max-width:900px){.cal-grid{grid-template-columns:1fr}}
+.nav-btn{width:34px;height:34px;border:2px solid var(--border);background:#fff;border-radius:12px;font:800 15px var(--body);color:var(--muted);cursor:pointer}
+</style>
+</head>
+<body>
+<header class="mc-hdr" id="hdr"></header>
+<main class="page pop" id="main"></main>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/data.js"></script>
+<script>
+(function () {
+  MC.requireAuth();
+  MC.touchActivity();
+  document.getElementById('hdr').innerHTML = MC.appHeader('calendar');
+
+  var ar = MC.ar, tr = MC.tr;
+  var user = MC.currentUser();
+  var league = MC.leagueOf(user.grade);
+
+  var t = ar ? {
+    title: 'الرزنامة',
+    sub: 'كل مواعيدك: اللقاءات المباشرة حسب الفئة والجهة، نوافذ الاختبارات، جولات الاختيار والنهائي.',
+    upcomingH: 'المواعيد القادمة', today: 'اليوم', noUpcoming: 'لا مواعيد قادمة.',
+    legLive: 'لقاء مباشر', legTest: 'اختبار ذاتي', legRound: 'جولة اختيار', legFinals: 'النهائي',
+    months: ['جانفي','فيفري','مارس','أفريل','ماي','جوان','جويلية','أوت','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+    monthsShort: ['جان','فيف','مار','أفر','ماي','جوا','جوي','أوت','سبت','أكت','نوف','ديس'],
+    weekdays: ['الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
+  } : {
+    title: 'Calendar',
+    sub: 'All your dates: live meetings by league & region, self-test windows, selection rounds and the finals.',
+    upcomingH: 'Coming up', today: 'Today', noUpcoming: 'No upcoming events.',
+    legLive: 'Live meeting', legTest: 'Self-test window', legRound: 'Selection round', legFinals: 'Finals',
+    months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+    monthsShort: ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],
+    weekdays: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+  };
+  var DOTS = { live: '🔴', test: '🧪', round: '🏁', finals: '🏆' };
+  var now = new Date();
+  var view = { y: now.getFullYear(), m: now.getMonth() };
+
+  function pad(n) { return ('0' + n).slice(-2); }
+  function evDate(e) { return new Date(e.date + 'T' + (e.time || '00:00') + ':00'); }
+
+  /* Google Calendar + ICS links */
+  function gcalStamp(d) {
+    return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' +
+      pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00Z';
+  }
+  window.gcal = function (id) {
+    var e = MC_DATA.events.find(function (x) { return x.id === id; });
+    var start = evDate(e);
+    var end = new Date(start.getTime() + (e.durMin || 60) * 60000);
+    var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent('Million Coders — ' + tr(e.title)) +
+      '&dates=' + gcalStamp(start) + '/' + gcalStamp(end) +
+      '&details=' + encodeURIComponent(tr(e.meta));
+    window.open(url, '_blank');
+  };
+  window.downloadIcs = function (id) {
+    var e = MC_DATA.events.find(function (x) { return x.id === id; });
+    var start = evDate(e);
+    var end = new Date(start.getTime() + (e.durMin || 60) * 60000);
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Million Coders//EN', 'BEGIN:VEVENT',
+      'UID:' + e.id + '@millioncoders',
+      'DTSTAMP:' + gcalStamp(new Date()),
+      'DTSTART:' + gcalStamp(start),
+      'DTEND:' + gcalStamp(end),
+      'SUMMARY:Million Coders — ' + tr(e.title).replace(/[,;]/g, ' '),
+      'DESCRIPTION:' + tr(e.meta).replace(/[,;]/g, ' '),
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = 'million-coders-' + e.id + '.ics';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  window.calNav = function (d) {
+    view.m += d;
+    if (view.m < 0) { view.m = 11; view.y--; }
+    if (view.m > 11) { view.m = 0; view.y++; }
+    render();
+  };
+
+  function monthGrid() {
+    var first = new Date(view.y, view.m, 1);
+    var daysInMonth = new Date(view.y, view.m + 1, 0).getDate();
+    var offset = (first.getDay() + 6) % 7; // Monday-first
+    var todayStr = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    var byDay = {};
+    MC_DATA.events.forEach(function (e) {
+      var d = e.date.split('-');
+      if (+d[0] === view.y && +d[1] === view.m + 1) byDay[+d[2]] = e;
+    });
+    var cells = '';
+    for (var i = 0; i < offset; i++) cells += '<div></div>';
+    for (var d = 1; d <= daysInMonth; d++) {
+      var dateStr = view.y + '-' + pad(view.m + 1) + '-' + pad(d);
+      var isToday = dateStr === todayStr;
+      var e = byDay[d];
+      var past = dateStr < todayStr;
+      cells += '<div title="' + (isToday ? t.today : e ? tr(e.title) : '') + '" style="min-height:58px;border-radius:12px;background:' +
+        (isToday ? 'var(--teal)' : e ? 'var(--teal-tint)' : '#f7fcfc') + ';border:' +
+        (e && !isToday ? '2px solid var(--border)' : '2px solid transparent') +
+        ';padding:6px 7px;display:flex;flex-direction:column;gap:3px;opacity:' + (past && !e ? '.5' : '1') + '">' +
+        '<span style="font:800 12.5px var(--body);color:' + (isToday ? '#fff' : 'var(--ink)') + '">' + d + '</span>' +
+        '<span style="font-size:12px;line-height:1">' + (e ? DOTS[e.kind] : '') + (isToday && !e ? '🟢' : '') + '</span></div>';
+    }
+    return cells;
+  }
+
+  function upcomingList() {
+    var upcoming = MC_DATA.events.filter(function (e) {
+      return evDate(e).getTime() >= new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    });
+    if (!upcoming.length) return '<div style="font-weight:700;color:var(--muted)">' + t.noUpcoming + '</div>';
+    return upcoming.map(function (e) {
+      var d = e.date.split('-');
+      var dark = !!e.dark;
+      var fg = dark ? 'var(--dark-fg)' : 'var(--ink)';
+      var btn = dark ? 'border:2px solid #2b5a5f;color:var(--dark-muted)' : 'border:2px solid var(--teal);color:var(--teal-link)';
+      return '<div style="background:' + (dark ? 'var(--dark)' : '#fff') + ';border:2.5px solid ' +
+        (dark ? 'var(--dark)' : e.kind === 'live' ? 'var(--orange)' : 'var(--border)') +
+        ';border-radius:20px;padding:16px 18px;display:flex;gap:14px;color:' + fg + '">' +
+        '<div style="flex:none;width:52px;display:flex;flex-direction:column;align-items:center;background:' + (dark ? 'var(--dark2)' : 'var(--teal-tint)') + ';border-radius:14px;padding:8px 0;align-self:start">' +
+        '<span style="font:800 20px var(--display);line-height:1;color:' + (dark ? 'var(--orange)' : 'var(--teal-dark)') + '">' + d[2] + '</span>' +
+        '<span style="font:800 10.5px var(--body);text-transform:uppercase;color:' + (dark ? 'var(--orange)' : 'var(--teal-dark)') + '">' + t.monthsShort[+d[1] - 1] + '</span></div>' +
+        '<div style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0">' +
+        '<span style="font:800 15.5px var(--body)">' + e.icon + ' ' + tr(e.title) + '</span>' +
+        '<span style="font-size:13px;font-weight:700;opacity:.75">' + tr(e.meta) + '</span>' +
+        '<div style="display:flex;gap:8px;margin-top:7px;flex-wrap:wrap">' +
+        '<button onclick="gcal(\'' + e.id + '\')" style="' + btn + ';background:transparent;border-radius:999px;padding:5px 13px;font:800 12px var(--body);cursor:pointer">📅 Google Calendar</button>' +
+        '<button onclick="downloadIcs(\'' + e.id + '\')" style="' + btn + ';background:transparent;border-radius:999px;padding:5px 13px;font:800 12px var(--body);cursor:pointer">⬇ ICS</button>' +
+        '</div></div></div>';
+    }).join('');
+  }
+
+  function render() {
+    document.getElementById('main').innerHTML =
+      '<div class="title-row"><h1 class="page-title">' + t.title + '</h1>' +
+      '<span class="league-chip">' + league.icon + ' ' + tr(league.name) + '</span></div>' +
+      '<p class="page-sub">' + t.sub + '</p>' +
+      '<div class="cal-grid">' +
+      '<div class="card" style="border-radius:24px">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">' +
+        '<span style="font:800 20px var(--display)">' + t.months[view.m] + ' ' + view.y + '</span>' +
+        '<div style="display:flex;gap:8px"><button class="nav-btn" onclick="calNav(-1)">‹</button><button class="nav-btn" onclick="calNav(1)">›</button></div></div>' +
+        '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:6px">' +
+        t.weekdays.map(function (w) { return '<span style="text-align:center;font:800 12px var(--body);color:var(--faint);padding:4px 0">' + w + '</span>'; }).join('') + '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px">' + monthGrid() + '</div>' +
+        '<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;font-weight:800;color:var(--muted)">' +
+        '<span>🔴 ' + t.legLive + '</span><span>🧪 ' + t.legTest + '</span><span>🏁 ' + t.legRound + '</span><span>🏆 ' + t.legFinals + '</span></div></div>' +
+      '<div style="display:flex;flex-direction:column;gap:14px">' +
+        '<span style="font:800 13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em">' + t.upcomingH + '</span>' +
+        upcomingList() + '</div></div>';
+  }
+  render();
+})();
+</script>
+</body>
+</html>

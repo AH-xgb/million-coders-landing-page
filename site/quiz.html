@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Million Coders</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/mc.css">
+</head>
+<body>
+<header class="mc-hdr" id="hdr"></header>
+<main class="page" style="max-width:760px" id="main"></main>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/data.js"></script>
+<script>
+(function () {
+  MC.requireAuth();
+  MC.touchActivity();
+  document.getElementById('hdr').innerHTML = MC.appHeader('problems');
+
+  var ar = MC.ar, tr = MC.tr, esc = MC.esc;
+  var id = new URLSearchParams(location.search).get('id');
+  var prob = id && MC_HELP.findProblem(id);
+  if (!prob || prob.kind !== 'mcq') { location.replace('404.html'); return; }
+
+  var t = ar ? {
+    back: '→ كل المسائل', quizTag: 'أسئلة', check: 'صحّح إجاباتي',
+    scoreT: 'نتيجتك', perfect: 'كامل العلامة! 🏆', good: 'قريب من الكمال — راجع الأخطاء وأعد المحاولة!',
+    retry: 'أعد المحاولة', already: '(محلولة سابقًا)', answerAll: 'أجب عن كل الأسئلة أولًا.'
+  } : {
+    back: '← All problems', quizTag: 'Quiz', check: 'Check my answers',
+    scoreT: 'Your score', perfect: 'Perfect score! 🏆', good: 'Almost there — review the misses and retry!',
+    retry: 'Try again', already: '(already solved)', answerAll: 'Answer every question first.'
+  };
+
+  var picked = {};
+  var checked = false;
+
+  window.pick = function (qi, ai) { if (!checked) { picked[qi] = ai; render(); } };
+  window.checkAll = function () {
+    if (Object.keys(picked).length < prob.questions.length) {
+      document.getElementById('msg').textContent = t.answerAll;
+      return;
+    }
+    checked = true;
+    var score = prob.questions.reduce(function (n, q, i) { return n + (picked[i] === q.correct ? 1 : 0); }, 0);
+    if (score === prob.questions.length) {
+      var was = MC.isSolved(prob.id);
+      MC.markSolved(prob.id, prob.xp, prob.diff);
+      window._mcQuizNote = was ? t.already : '+' + prob.xp + ' XP';
+    }
+    render();
+  };
+  window.retry = function () { picked = {}; checked = false; window._mcQuizNote = ''; render(); };
+
+  function render() {
+    var qs = prob.questions.map(function (q, qi) {
+      var answers = q.answers.map(function (a, ai) {
+        var label = typeof a === 'string' ? esc(a) : tr(a);
+        var on = picked[qi] === ai;
+        var border = 'var(--border)', bg = '#fff';
+        if (on && !checked) { border = 'var(--teal)'; bg = 'var(--teal-tint)'; }
+        if (checked) {
+          if (ai === q.correct) { border = 'var(--teal)'; bg = 'var(--teal-tint)'; }
+          else if (on) { border = 'var(--red)'; bg = 'var(--red-tint)'; }
+        }
+        return '<button onclick="pick(' + qi + ',' + ai + ')" style="text-align:start;background:' + bg + ';border:2.5px solid ' + border + ';border-radius:14px;padding:12px 18px;font:700 15px var(--body);color:var(--ink);cursor:pointer" dir="auto">' + label + '</button>';
+      }).join('');
+      return '<div class="card" style="display:flex;flex-direction:column;gap:12px">' +
+        '<div style="font-size:15.5px;font-weight:800">' + (qi + 1) + '. ' + tr(q.q) + '</div>' +
+        '<div style="display:flex;flex-direction:column;gap:8px">' + answers + '</div></div>';
+    }).join('');
+
+    var footer;
+    if (!checked) {
+      footer = '<div id="msg" style="font-weight:800;color:#a03e22;min-height:20px"></div>' +
+        '<button class="btn btn-orange" style="padding:14px;font-size:16px" onclick="checkAll()">✅ ' + t.check + '</button>';
+    } else {
+      var score = prob.questions.reduce(function (n, q, i) { return n + (picked[i] === q.correct ? 1 : 0); }, 0);
+      var full = score === prob.questions.length;
+      footer = '<div class="card" style="background:' + (full ? 'var(--teal-tint)' : 'var(--yellow-tint)') + ';border-color:' + (full ? 'var(--teal)' : 'var(--orange)') + ';display:flex;align-items:center;gap:14px">' +
+        '<span style="font-size:34px">' + (full ? '🏆' : '🤔') + '</span>' +
+        '<div style="display:flex;flex-direction:column;gap:2px">' +
+        '<span style="font:800 18px var(--display)">' + t.scoreT + ': ' + score + '/' + prob.questions.length + ' ' + (window._mcQuizNote || '') + '</span>' +
+        '<span style="font-size:14px;font-weight:700;color:var(--muted)">' + (full ? t.perfect : t.good) + '</span></div></div>' +
+        (full ? '' : '<button class="btn btn-outline" style="padding:12px" onclick="retry()">↺ ' + t.retry + '</button>');
+    }
+
+    document.getElementById('main').innerHTML =
+      '<a href="problems.html" style="font:800 14.5px var(--body);text-decoration:underline">' + t.back + '</a>' +
+      '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0 20px">' +
+      '<h1 style="margin:0;font:800 30px var(--display)">' + prob.icon + ' ' + tr(prob.title) + '</h1>' +
+      '<span class="tag tag-teal">' + t.quizTag + '</span>' +
+      '<span class="stars" style="font-size:15px">' + '★'.repeat(prob.diff) + '☆'.repeat(3 - prob.diff) + '</span></div>' +
+      '<div class="pop" style="display:flex;flex-direction:column;gap:16px">' + qs + footer + '</div>';
+  }
+  render();
+})();
+</script>
+</body>
+</html>

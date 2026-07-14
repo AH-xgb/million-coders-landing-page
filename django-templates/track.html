@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!--
+  Django-ready static page — generated from site/ on 2026-07-14.
+  All auth / progress / storage JS has been removed; the sample content below is
+  what the client JS rendered for a signed-in demo student (Youssef, grade 8).
+  Replace sample values with Django template variables. Reference behavior lives
+  in ../site/assets/js/ (app.js = auth+progress, judge.js = Pyodide judge).
+  Source: site/training.html with ?track=py1
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training — Million Coders</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/mc.css">
+<style>
+.track-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:900px){.track-grid{grid-template-columns:1fr}}
+.track-card{text-align:start;font-family:var(--body);background:#fff;border:2.5px solid var(--border);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:all .18s;color:var(--ink)}
+.track-card:hover{border-color:var(--orange);transform:translateY(-4px)}
+.track-card.locked{opacity:.55;cursor:default;pointer-events:none}
+</style>
+</head>
+<body>
+<header class="mc-hdr" id="hdr"><div class="mc-hdr-in"><a href="index.html" class="mc-logo"><div class="mc-logo-tile">M</div><div style="display:flex;flex-direction:column"><span class="mc-logo-name">Million Coders</span><span class="mc-logo-tag">An ATAST program</span></div></a><nav class="mc-nav"><a href="dashboard.html">Dashboard</a><a href="training.html" class="active">Training</a><a href="problems.html">Problems</a><a href="calendar.html">Calendar</a></nav><div class="mc-hdr-side"><span class="xp-chip">⚡ 320 XP</span><button class="lang-btn">EN | ع</button><div class="avatar-chip" title="Youssef Ben Ali">🦊</div><button class="btn-ghost" style="font-size:12px">Sign out</button></div></div></header>
+<main class="page" id="main"><div class="banner"><span class="live-dot"></span><div style="flex:1;display:flex;flex-direction:column"><span style="font:800 16px var(--body)">LIVE kickoff meeting — Sat 18:00</span><span style="font-size:13.5px;font-weight:700;color:var(--muted)">Meet the ATAST team · general intro by league & region</span></div><a href="calendar.html" class="btn btn-teal" style="padding:10px 22px;font-size:14.5px">Details</a></div><div class="pop"><a href="training.html" class="btn-ghost" style="color:var(--teal-link);padding:0;margin-bottom:14px;display:inline-block;font-weight:800">← All tracks</a><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:8px"><h1 class="page-title" style="font-size:34px">🐍 Python · Level 1</h1><div style="flex:1;min-width:200px;display:flex;align-items:center;gap:10px"><div class="progress-bar" style="flex:1;height:12px"><div style="width:60%"></div></div><span style="font:800 14px var(--body);color:var(--teal-dark)">60%</span></div></div><p class="page-sub" style="margin-bottom:30px">Each module: videos + PDF + exercises + a quick quiz. Modules unlock as you progress.</p><div style="max-width:680px;display:flex;flex-direction:column"><div style="display:flex;flex-direction:column"><div style="background:var(--teal-tint);border:2.5px solid var(--teal);border-radius:22px;padding:18px 22px;display:flex;align-items:center;gap:16px;opacity:1"><span style="font-size:28px;flex:none">✅</span><div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:800 18px var(--display)">Module 1 · Python basics</span><span style="font-size:13px;font-weight:700;color:var(--muted)">2/2 lessons · quick quiz per lesson</span></div></div><div style="height:26px;border-inline-start:3px dashed var(--teal);margin-inline-start:36px"></div></div><div style="display:flex;flex-direction:column"><div style="background:#fff;border:2.5px solid var(--orange);border-radius:22px;padding:18px 22px;display:flex;align-items:center;gap:16px;opacity:1"><span style="font-size:28px;flex:none">▶️</span><div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:800 18px var(--display)">Module 2 · Loops & logic</span><span style="font-size:13px;font-weight:700;color:var(--muted)">1/3 lessons · quick quiz per lesson</span></div><a href="lesson.html?id=py1-m2-l2" class="btn btn-teal" style="padding:9px 20px;font-size:14px;flex:none">Continue</a></div><div style="height:26px;border-inline-start:3px dashed var(--border);margin-inline-start:36px"></div></div><div style="display:flex;flex-direction:column"><div style="background:#fff;border:2.5px solid var(--border);border-radius:22px;padding:18px 22px;display:flex;align-items:center;gap:16px;opacity:.55"><span style="font-size:28px;flex:none">🔒</span><div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:800 18px var(--display)">Module 3 · Functions</span><span style="font-size:13px;font-weight:700;color:var(--muted)">Content coming soon — stay tuned!</span></div></div><div style="height:26px;border-inline-start:3px dashed var(--border);margin-inline-start:36px"></div></div><div style="background:var(--yellow-tint);border:2.5px solid var(--border);border-radius:22px;padding:18px 22px;display:flex;align-items:center;gap:16px;opacity:.7"><span style="font-size:28px;flex:none">🧪</span><div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:800 18px var(--display)">Self-test · Modules 1–3</span><span style="font-size:13px;font-weight:700;color:var(--muted)">auto-graded checkpoint · 45 min</span></div></div></div></div></main>
+</body>
+</html>

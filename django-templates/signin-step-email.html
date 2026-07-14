@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!--
+  Django-ready static page — generated from site/ on 2026-07-14.
+  All auth / progress / storage JS has been removed; the sample content below is
+  what the client JS rendered for a signed-in demo student (Youssef, grade 8).
+  Replace sample values with Django template variables. Reference behavior lives
+  in ../site/assets/js/ (app.js = auth+progress, judge.js = Pyodide judge).
+  Source: site/signin.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Million Coders</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/mc.css">
+</head>
+<body>
+<div class="auth-wrap" style="background:radial-gradient(900px 500px at 50% -10%,#cdf1f1 0%,#f2fbfb 60%)">
+  <header class="auth-hdr">
+    <a href="index.html" class="mc-logo"><div class="mc-logo-tile" style="width:36px;height:36px;font-size:18px">M</div><span class="mc-logo-name" style="font-size:20px" id="brand">Million Coders</span></a>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="lang-btn" id="langBtn">EN | ع</button>
+      <a href="index.html" style="font-weight:800;font-size:14px" id="backHome">← Back home</a>
+    </div>
+  </header>
+  <main class="auth-main">
+    <div style="width:min(460px,100%);display:flex;flex-direction:column;gap:18px">
+      <div style="text-align:center;display:flex;flex-direction:column;gap:6px">
+        <h1 style="margin:0;font:800 34px var(--display)" id="heading">Welcome back, champion! 🚀</h1>
+        <p style="margin:0;font-size:16px;font-weight:600;color:var(--muted)" id="subheading">Sign in with your email</p>
+      </div>
+      <div id="stepBox"><div class="auth-card pop"><label class="field">Email<input id="inpEmail" type="email" class="mc-input" placeholder="you@example.com"></label><label class="field">Password<input id="inpPw" type="password" class="mc-input" placeholder="••••••••"></label><div id="err" class="form-err" style="display:none"></div><button class="btn btn-teal" style="padding:15px;font-size:18px;box-shadow:0 5px 0 var(--teal-dark)">Sign in</button><div style="text-align:center;font-size:13.5px;font-weight:700;color:var(--muted)"><a href="register.html" style="text-decoration:underline;color:#BF5D00">Create a free account</a></div><button class="btn-ghost">← Not my grade</button></div></div>
+    </div>
+  </main>
+  <footer class="auth-foot" id="foot">Organized by ATAST · Tunisia 🇹🇳</footer>
+</div>
+</body>
+</html>

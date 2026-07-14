@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Baloo+Bhaijaan+2:wght@500;600;700;800&amp;family=Nunito:wght@500;600;700;800&amp;family=Cairo:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito','Cairo',sans-serif;background:#f2fbfb;color:#123a3f}
+a{color:#0d8f8f;text-decoration:none}a:hover{color:#0a6f6f}
+@keyframes mc-pop{0%{transform:scale(.97);opacity:0}100%{transform:scale(1);opacity:1}}
+</style>
+</helmet>
+
+<!-- ===== app nav ===== -->
+<header style="position:sticky;top:0;z-index:50;background:rgba(242,251,251,.94);backdrop-filter:blur(8px);border-bottom:2px solid #d5efef">
+  <div style="max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="Million Coders Home.dc.html" style="display:flex;align-items:center;gap:10px;color:#123a3f">
+      <div style="width:38px;height:38px;background:#0fa3a3;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 19px 'Baloo 2','Baloo Bhaijaan 2',cursive;transform:rotate(-6deg);box-shadow:0 3px 0 #0a6f6f">M</div>
+      <div style="display:flex;flex-direction:column">
+        <span style="font:800 19px/1.1 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.brand }}</span>
+        <span style="font:800 9.5px 'Nunito','Cairo',sans-serif;color:#BF5D00;letter-spacing:.08em;text-transform:uppercase">{{ t.byAtast }}</span>
+      </div>
+    </a>
+    <nav style="display:flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px">
+      <a href="Million Coders Dashboard.dc.html" style="padding:8px 16px;border-radius:999px;background:#0fa3a3;color:#fff">{{ t.navDash }}</a>
+      <a href="Million Coders Training.dc.html" style="padding:8px 16px;border-radius:999px;color:#3b6367">{{ t.navTraining }}</a>
+      <a href="Million Coders Problems.dc.html" style="padding:8px 16px;border-radius:999px;color:#3b6367">{{ t.navProblems }}</a>
+      <a href="Million Coders Calendar.dc.html" style="padding:8px 16px;border-radius:999px;color:#3b6367">{{ t.navCalendar }}</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="background:#ffe9d1;color:#BF5D00;border-radius:999px;padding:5px 13px;font:800 13px 'Nunito','Cairo',sans-serif">⚡ 320 XP</span>
+      <button onClick="{{ toggleLang }}" style="border:2px solid #0fa3a3;background:#fff;color:#0d8f8f;border-radius:999px;padding:5px 12px;font:700 13px 'Nunito','Cairo',sans-serif;cursor:pointer">{{ langLabel }}</button>
+      <div style="width:36px;height:36px;border-radius:50%;background:#ffe9d1;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #FFAB4D">🦊</div>
+    </div>
+  </div>
+</header>
+
+<main style="max-width:1120px;margin:0 auto;padding:32px 24px 72px;animation:mc-pop .25s ease">
+
+  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px">
+    <h1 style="margin:0;font:800 34px 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.hello }}</h1>
+    <span style="background:#dbe7e8;color:#123a3f;border-radius:999px;padding:6px 16px;font:800 13.5px 'Nunito','Cairo',sans-serif">🚀 {{ t.myLeague }}</span>
+  </div>
+  <p style="margin:0 0 26px;font-size:16px;font-weight:600;color:#3b6367">{{ t.sub }}</p>
+
+  <!-- stats strip -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px">
+    <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+      <div style="background:#fff;border:2.5px solid #d5efef;border-radius:20px;padding:16px 20px;display:flex;align-items:center;gap:14px">
+        <span style="font-size:28px;flex:none">{{ s.icon }}</span>
+        <div style="display:flex;flex-direction:column">
+          <span style="font:800 22px 'Baloo 2','Baloo Bhaijaan 2',cursive;color:#0a6f6f">{{ s.value }}</span>
+          <span style="font-size:12.5px;font-weight:800;color:#3b6367">{{ s.label }}</span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display:grid;grid-template-columns:7fr 5fr;gap:20px;align-items:start">
+
+    <!-- left column -->
+    <div style="display:flex;flex-direction:column;gap:18px">
+
+      <!-- live session -->
+      <div style="background:#fff;border:2.5px solid #FFAB4D;border-radius:22px;padding:18px 22px;display:flex;align-items:center;gap:16px">
+        <span style="width:12px;height:12px;border-radius:50%;background:#e0442c;box-shadow:0 0 0 4px #ffe4e0;flex:none"></span>
+        <div style="flex:1;display:flex;flex-direction:column">
+          <span style="font:800 16px 'Nunito','Cairo',sans-serif">{{ t.liveTitle }}</span>
+          <span style="font-size:13.5px;font-weight:700;color:#3b6367">{{ t.liveSub }}</span>
+        </div>
+        <a href="Million Coders Calendar.dc.html" style="background:#0fa3a3;color:#fff;border-radius:999px;padding:10px 22px;font:800 14.5px 'Nunito','Cairo',sans-serif;box-shadow:0 4px 0 #0a6f6f;flex:none" style-hover="transform:translateY(2px);box-shadow:0 2px 0 #0a6f6f;color:#fff">{{ t.liveCta }}</a>
+      </div>
+
+      <!-- continue lesson -->
+      <div style="background:#fff;border:2.5px solid #d5efef;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px">
+        <span style="font:800 13px 'Nunito','Cairo',sans-serif;color:#3b6367;text-transform:uppercase;letter-spacing:.06em">{{ t.continueH }}</span>
+        <div style="display:flex;align-items:center;gap:16px">
+          <span style="font-size:34px;flex:none">🐍</span>
+          <div style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0">
+            <span style="font:800 19px 'Baloo 2','Baloo Bhaijaan 2',cursive">{{ t.lessonTitle }}</span>
+            <span style="font-size:13.5px;font-weight:700;color:#3b6367">{{ t.lessonMeta }}</span>
+            <div style="height:10px;background:#e6f6f6;border-radius:6px;overflow:hidden;margin-top:4px"><div style="width:45%;height:100%;background:#0fa3a3;border-radius:6px"></div></div>
+          </div>
+          <a href="Million Coders Lesson.dc.html" style="background:#FFAB4D;color:#123a3f;border-radius:999px;padding:11px 24px;font:800 15px 'Nunito','Cairo',sans-serif;box-shadow:0 4px 0 #d98a2b;flex:none" style-hover="transform:translateY(2px);box-shadow:0 2px 0 #d98a2b;color:#123a3f">▶ {{ t.continueCta }}</a>
+        </div>
+      </div>
+
+      <!-- self-test unlocked -->
+      <div style="background:#fffbe8;border:2.5px solid #d5efef;border-radius:22px;padding:18px 22px;display:flex;align-items:center;gap:16px">
+        <span style="font-size:28px;flex:none">🧪</span>
+        <div style="flex:1;display:flex;flex-direction:column">
+          <span style="font:800 16px 'Nunito','Cairo',sans-serif">{{ t.selfTestTitle }}</span>
+          <span style="font-size:13.5px;font-weight:700;color:#3b6367">{{ t.selfTestSub }}</span>
+        </div>
+        <a href="Million Coders Problems.dc.html" style="border:2px solid #0fa3a3;background:#fff;color:#0d8f8f;border-radius:999px;padding:9px 20px;font:800 14px 'Nunito','Cairo',sans-serif;flex:none" style-hover="background:#e6f6f6">{{ t.selfTestCta }}</a>
+      </div>
+
+      <!-- badges -->
+      <div style="background:#fff;border:2.5px solid #d5efef;border-radius:22px;padding:22px">
+        <span style="font:800 13px 'Nunito','Cairo',sans-serif;color:#3b6367;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:14px">{{ t.badgesH }}</span>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <sc-for list="{{ badges }}" as="b" hint-placeholder-count="5">
+            <div title="{{ b.name }}" style="display:flex;flex-direction:column;align-items:center;gap:6px;width:86px;opacity:{{ b.opacity }}">
+              <div style="width:58px;height:58px;border-radius:50%;background:{{ b.bg }};border:2.5px solid {{ b.border }};display:flex;align-items:center;justify-content:center;font-size:26px;transform:rotate({{ b.rot }})">{{ b.icon }}</div>
+              <span style="font-size:11.5px;font-weight:800;color:#3b6367;text-align:center">{{ b.name }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- right column -->
+    <div style="display:flex;flex-direction:column;gap:18px">
+
+      <!-- selection countdown -->
+      <div style="background:#123a3f;border-radius:24px;padding:24px;color:#e8f7f7;box-shadow:0 5px 0 #0a2528">
+        <span style="font:800 13px 'Nunito','Cairo',sans-serif;color:#8fd4d4;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:8px">🏁 {{ t.countdownH }}</span>
+        <span style="font:800 22px 'Baloo 2','Baloo Bhaijaan 2',cursive;display:block;margin-bottom:14px">{{ t.countdownTitle }}</span>
+        <div style="display:flex;gap:10px;direction:ltr;justify-content:center">
+          <sc-for list="{{ countdown }}" as="c" hint-placeholder-count="3">
+            <div style="background:#0d2c30;border-radius:14px;padding:10px 0;width:74px;display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span style="font:800 26px 'Baloo 2','Baloo Bhaijaan 2',cursive;color:#FFAB4D">{{ c.n }}</span>
+              <span style="font-size:11px;font-weight:800;color:#8fd4d4">{{ c.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin:14px 0 0;font-size:13px;line-height:1.6;font-weight:600;color:#8fd4d4;text-align:center">{{ t.countdownSub }}</p>
+      </div>
+
+      <!-- eligibility checklist -->
+      <div style="background:#fff;border:2.5px solid #d5efef;border-radius:22px;padding:22px">
+        <span style="font:800 13px 'Nunito','Cairo',sans-serif;color:#3b6367;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:14px">{{ t.checklistH }}</span>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ checklist }}" as="c" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:17px;flex:none">{{ c.icon }}</span>
+              <span style="flex:1;font-size:14px;font-weight:700;color:{{ c.fg }}">{{ c.label }}</span>
+              <span style="font:800 12px 'Nunito','Cairo',sans-serif;color:#0a6f6f">{{ c.pct }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:950}}">
+class Component extends DCLogic {
+  state = { lang: localStorage.getItem('mc-lang') || 'en' };
+  applyLang() {
+    document.documentElement.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = this.state.lang;
+  }
+  componentDidMount() { this.applyLang(); }
+  componentDidUpdate() { this.applyLang(); }
+  renderVals() {
+    const ar = this.state.lang === 'ar';
+    const t = ar ? {
+      brand: 'مليون مبرمج', byAtast: 'برنامج من ATAST',
+      navDash: 'لوحتي', navTraining: 'التدريب', navProblems: 'المسائل', navCalendar: 'الرزنامة',
+      hello: 'أهلًا يوسف! 👋', myLeague: 'الأبطال · السنوات 7–9',
+      sub: 'أنت على الطريق الصحيح — واصل حتى جولة الاختيار!',
+      liveTitle: 'لقاء مباشر — السبت 18:00', liveSub: 'الأبطال · جهة تونس الكبرى · Google Meet', liveCta: 'التفاصيل',
+      continueH: 'واصل من حيث توقفت', lessonTitle: 'بايثون م1 · الوحدة 2 · الحلقات والمنطق', lessonMeta: 'بقي فيديوهان + الاختبار القصير', continueCta: 'واصل',
+      selfTestTitle: 'الاختبار الذاتي · الوحدات 1–3 مفتوح!', selfTestSub: '45 دقيقة · يحسب في تأهلك', selfTestCta: 'ابدأ',
+      badgesH: 'شاراتي',
+      countdownH: 'جولة الاختيار الوطنية', countdownTitle: 'التصفية عبر الإنترنت',
+      countdownSub: 'أكمل التدريب والاختبار الذاتي قبل هذا الموعد لتضمن مشاركتك.',
+      checklistH: 'شروط التأهل', d: 'يوم', h: 'ساعة', m: 'دق',
+    } : {
+      brand: 'Million Coders', byAtast: 'An ATAST program',
+      navDash: 'Dashboard', navTraining: 'Training', navProblems: 'Problems', navCalendar: 'Calendar',
+      hello: 'Hi Youssef! 👋', myLeague: 'Champions · Grades 7–9',
+      sub: 'You\u2019re on track — keep going until the selection round!',
+      liveTitle: 'LIVE meeting — Sat 18:00', liveSub: 'Champions · Greater Tunis region · Google Meet', liveCta: 'Details',
+      continueH: 'Continue where you left off', lessonTitle: 'Python L1 · Module 2 · Loops & logic', lessonMeta: '2 videos + the quick quiz left', continueCta: 'Continue',
+      selfTestTitle: 'Self-test · Modules 1–3 is unlocked!', selfTestSub: '45 min · counts toward qualification', selfTestCta: 'Start',
+      badgesH: 'My badges',
+      countdownH: 'National selection round', countdownTitle: 'Online qualifier',
+      countdownSub: 'Finish your training and self-test before this date to secure your spot.',
+      checklistH: 'Qualification checklist', d: 'days', h: 'hrs', m: 'min',
+    };
+    const stats = [
+      { icon: '⚡', value: '320', label: 'XP' },
+      { icon: '🔥', value: '6', label: ar ? 'أيام متتالية' : 'day streak' },
+      { icon: '✅', value: '11', label: ar ? 'مسألة محلولة' : 'problems solved' },
+      { icon: '🎖️', value: '4', label: ar ? 'شارات' : 'badges' },
+    ];
+    const badges = [
+      { icon: '🐣', name: ar ? 'أول خطوة' : 'First steps', bg: '#e6f6f6', border: '#0fa3a3', rot: '-4deg', opacity: '1' },
+      { icon: '🐍', name: ar ? 'مروّض بايثون' : 'Python tamer', bg: '#e6f6f6', border: '#0fa3a3', rot: '3deg', opacity: '1' },
+      { icon: '🔥', name: ar ? 'أسبوع متواصل' : 'Week streak', bg: '#ffe9d1', border: '#FFAB4D', rot: '-3deg', opacity: '1' },
+      { icon: '🌙', name: ar ? 'بومة الليل' : 'Night owl', bg: '#ffe9d1', border: '#FFAB4D', rot: '4deg', opacity: '1' },
+      { icon: '🧪', name: ar ? 'نجم الاختبار' : 'Test ace', bg: '#eee', border: '#d5efef', rot: '0deg', opacity: '.45' },
+      { icon: '🏆', name: ar ? 'متأهل' : 'Qualifier', bg: '#eee', border: '#d5efef', rot: '0deg', opacity: '.45' },
+    ];
+    const countdown = [
+      { n: '24', label: t.d }, { n: '07', label: t.h }, { n: '52', label: t.m },
+    ];
+    const checklist = [
+      { icon: '✅', label: ar ? 'الوحدة 0 · دليل المنصة' : 'Module 0 · Platform guide', pct: '100%', fg: '#123a3f' },
+      { icon: '🟠', label: ar ? 'بايثون · المستوى 1' : 'Python · Level 1', pct: '45%', fg: '#123a3f' },
+      { icon: '⬜', label: ar ? 'الاختبار الذاتي · الوحدات 1–3' : 'Self-test · Modules 1–3', pct: '—', fg: '#8aa4a7' },
+    ];
+    return {
+      t,
+      langLabel: ar ? 'ع | EN' : 'EN | ع',
+      toggleLang: () => { const lang = ar ? 'en' : 'ar'; localStorage.setItem('mc-lang', lang); this.setState({ lang }); },
+      stats, badges, countdown, checklist,
+    };
+  }
+}
+</script>
+</body>
+</html>
